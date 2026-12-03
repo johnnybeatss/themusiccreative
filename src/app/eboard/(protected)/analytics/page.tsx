@@ -9,9 +9,12 @@ function formatNumber(n: number): string {
 
 function formatDay(timestamp: string | undefined): string {
   if (!timestamp) return "";
+  // Vercel's day buckets are UTC midnights; format in UTC so a server or
+  // browser in Eastern time doesn't shift every label back a day.
   return new Date(timestamp).toLocaleDateString(undefined, {
     month: "short",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -189,10 +192,15 @@ async function AnalyticsData() {
     );
   }
 
-  const { totals, daily, topPages, topReferrers, devices } = result.data;
+  const { totals, daily, topPages, topReferrers, devices, since, until } = result.data;
 
   return (
     <div className="mt-6 space-y-4">
+      <p className="text-xs text-steel-light">
+        {formatDay(`${since}T00:00:00Z`)} – {formatDay(`${until}T00:00:00Z`)} (days
+        are UTC). Public pages only — E-Board and login pages are excluded.
+        Updates every 5 minutes.
+      </p>
       <div className="grid gap-4 sm:grid-cols-2">
         <SummaryCard label="Page Views" value={totals.pageviews} />
         <SummaryCard label="Unique Visitors" value={totals.visitors} />

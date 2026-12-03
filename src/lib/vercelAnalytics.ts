@@ -12,10 +12,10 @@ import "server-only";
 //   VERCEL_TEAM_ID_OR_SLUG  - only if the project lives under a Vercel Team;
 //                             leave unset for a personal-account project
 //
-// Not yet live-verified against a real Vercel account/token as of writing
-// this (no way to reach api.vercel.com from this sandbox) — implemented
-// directly from Vercel's own current docs, but flagging this so it gets a
-// real end-to-end check once the env vars are set.
+// Verified against the live API (Dec 2026). Behaviors this file relies on:
+//   - `since` and `until` are whole UTC days and BOTH are inclusive.
+//   - `visits/aggregate` returns only 10 rows unless `limit` is passed.
+//   - `filter` takes OData-style expressions, e.g. not startswith(route,'/x').
 
 const VERCEL_API_BASE = "https://api.vercel.com/v1/query/web-analytics";
 
@@ -92,11 +92,41 @@ async function queryVercel<T>(path: string, extraParams: Record<string, string>)
   return { ok: true, data: json.data as T };
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Exactly `days` UTC days ending today. Both ends are inclusive in Vercel's
+// API, so going back `days` (not `days - 1`) would return one day too many.
 function dateRange(days: number) {
   const until = new Date();
-  const since = new Date(until.getTime() - days * 24 * 60 * 60 * 1000);
+  const since = new Date(until.getTime() - (days - 1) * DAY_MS);
   const fmt = (d: Date) => d.toISOString().slice(0, 10);
   return { since: fmt(since), until: fmt(until) };
+}
+
+// E-Board pages and the login/auth flow are the club's own admin usage, not
+// site visitors. Excluded server-side so totals, the daily chart, referrers
+// and devices only count the public site (~30% of raw page views were admin).
+const PUBLIC_PAGES_FILTER = "not startswith(route,'/eboard') and not startswith(route,'/auth')";
+
+// When `limit` is set, the API appends an "Others" row (everything past the
+// limit) in no particular position. It isn't a page/referrer/device, and it
+// pushed real rows out of the ranked lists, so drop it and sort by views.
+function topN(rows: VisitsAggregateRow[], key: "route" | "referrerHostname" | "deviceType", n: number) {
+  return rows
+    .filter((r) => r[key] !== "Others")
+    .sort((a, b) => b.pageviews - a.pageviews)
+    .slice(0, n);
+}
+
+// Fill any day the API leaves out with zeros so the chart's spacing always
+// matches the calendar.
+function fillDays(rows: VisitsAggregateRow[], since: string, days: number): VisitsAggregateRow[] {
+  const byDay = new Map(rows.map((r) => [r.timestamp?.slice(0, 10), r]));
+  const start = new Date(`${since}T00:00:00.000Z`).getTime();
+  return Array.from({ length: days }, (_, i) => {
+    const timestamp = new Date(start + i * DAY_MS).toISOString();
+    return byDay.get(timestamp.slice(0, 10)) ?? { timestamp, pageviews: 0, visitors: 0 };
+  });
 }
 
 export type SiteAnalytics = {
@@ -105,6 +135,9 @@ export type SiteAnalytics = {
   topPages: VisitsAggregateRow[];
   topReferrers: VisitsAggregateRow[];
   devices: VisitsAggregateRow[];
+  /** Inclusive UTC date range actually queried (YYYY-MM-DD). */
+  since: string;
+  until: string;
 };
 
 // One 30-day window for everything, matching the Hobby-plan reporting
@@ -114,18 +147,16 @@ const WINDOW_DAYS = 30;
 
 export async function getSiteAnalytics(): Promise<AnalyticsResult<SiteAnalytics>> {
   const { since, until } = dateRange(WINDOW_DAYS);
+  const base = { since, until, filter: PUBLIC_PAGES_FILTER };
 
   const [totals, daily, topPages, topReferrers, devices] = await Promise.all([
-    queryVercel<VisitsCount>("visits/count", { since, until }),
-    queryVercel<VisitsAggregateRow[]>("visits/aggregate", { since, until, by: "day" }),
-    queryVercel<VisitsAggregateRow[]>("visits/aggregate", { since, until, by: "route", limit: "8" }),
-    queryVercel<VisitsAggregateRow[]>("visits/aggregate", {
-      since,
-      until,
-      by: "referrerHostname",
-      limit: "6",
-    }),
-    queryVercel<VisitsAggregateRow[]>("visits/aggregate", { since, until, by: "deviceType", limit: "5" }),
+    queryVercel<VisitsCount>("visits/count", base),
+    // limit is required here: without it the API returns only the first 10
+    // days of the window, so the chart showed stale dates.
+    queryVercel<VisitsAggregateRow[]>("visits/aggregate", { ...base, by: "day", limit: String(WINDOW_DAYS + 1) }),
+    queryVercel<VisitsAggregateRow[]>("visits/aggregate", { ...base, by: "route", limit: "8" }),
+    queryVercel<VisitsAggregateRow[]>("visits/aggregate", { ...base, by: "referrerHostname", limit: "6" }),
+    queryVercel<VisitsAggregateRow[]>("visits/aggregate", { ...base, by: "deviceType", limit: "5" }),
   ]);
 
   const firstError = [totals, daily, topPages, topReferrers, devices].find(
@@ -137,10 +168,12 @@ export async function getSiteAnalytics(): Promise<AnalyticsResult<SiteAnalytics>
     ok: true,
     data: {
       totals: (totals as { ok: true; data: VisitsCount }).data,
-      daily: (daily as { ok: true; data: VisitsAggregateRow[] }).data,
-      topPages: (topPages as { ok: true; data: VisitsAggregateRow[] }).data,
-      topReferrers: (topReferrers as { ok: true; data: VisitsAggregateRow[] }).data,
-      devices: (devices as { ok: true; data: VisitsAggregateRow[] }).data,
+      daily: fillDays((daily as { ok: true; data: VisitsAggregateRow[] }).data, since, WINDOW_DAYS),
+      topPages: topN((topPages as { ok: true; data: VisitsAggregateRow[] }).data, "route", 8),
+      topReferrers: topN((topReferrers as { ok: true; data: VisitsAggregateRow[] }).data, "referrerHostname", 6),
+      devices: topN((devices as { ok: true; data: VisitsAggregateRow[] }).data, "deviceType", 5),
+      since,
+      until,
     },
   };
 }
