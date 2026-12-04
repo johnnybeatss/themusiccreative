@@ -19,6 +19,9 @@ import {
   Swords,
   Handshake,
   QrCode,
+  ListChecks,
+  ClipboardCheck,
+  Palette,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import { canManage, isOwner, type MyProfile } from "@/lib/supabase/role";
@@ -73,6 +76,8 @@ const NAV_GROUPS = [
     label: "Communication",
     links: [
       { href: "/eboard/weekly-email", label: "Weekly Email", icon: Mail },
+      { href: "/eboard/delegation", label: "Delegation", icon: ListChecks },
+      { href: "/eboard/delegation/tabling", label: "Tabling", icon: ClipboardCheck },
       { href: "/eboard/reports", label: "Weekly Reports", icon: FileText },
       { href: "/eboard/notes", label: "Leadership Notes", icon: StickyNote },
     ],
@@ -82,6 +87,7 @@ const NAV_GROUPS = [
     links: [
       { href: "/eboard/calendar", label: "Meeting Calendar", icon: Calendar },
       { href: "/eboard/resources", label: "Drive Resources", icon: FolderOpen },
+      { href: "/eboard/brand-kit", label: "Brand Kit", icon: Palette },
       { href: "/eboard/analytics", label: "Analytics", icon: BarChart3 },
     ],
   },
