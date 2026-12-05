@@ -11,10 +11,11 @@ type FeedVideo = {
   caption: string;
   instagram_url: string;
   sort_order: number;
+  cover_path?: string | null;
 };
 
 async function getFeedVideos(): Promise<
-  (FeedVideo & { video_url: string })[]
+  (FeedVideo & { video_url: string; cover_url: string | null })[]
 > {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -29,6 +30,9 @@ async function getFeedVideos(): Promise<
     ...v,
     video_url: supabase.storage.from(BUCKET).getPublicUrl(v.storage_path)
       .data.publicUrl,
+    cover_url: v.cover_path
+      ? supabase.storage.from(BUCKET).getPublicUrl(v.cover_path).data.publicUrl
+      : null,
   }));
 }
 

@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import MemberForm from "./MemberForm";
 import MemberListItem from "./MemberListItem";
+import MemberLinks from "./MemberLinks";
 
 type Member = {
   id: string;
@@ -12,6 +13,9 @@ type Member = {
   instagram_url: string | null;
   linkedin_url: string | null;
   sort_order: number;
+  pair_id?: string | null;
+  pair_name?: string | null;
+  profile_id?: string | null;
 };
 
 async function getMembers(): Promise<Member[]> {
@@ -35,6 +39,18 @@ async function getMembers(): Promise<Member[]> {
 export default async function TeamAdminPage() {
   const [members, role] = await Promise.all([getMembers(), getEffectiveRole()]);
   const editable = canManage(role);
+
+  // Logins for the Pairs and Logins panel (profiles are readable by every
+  // signed-in member, 0005). Labelled by the name each person set.
+  let logins: { id: string; label: string }[] = [];
+  if (editable) {
+    const supabase = await createClient();
+    const { data } = await supabase.from("profiles").select("id, display_name, role").order("display_name", { ascending: true });
+    logins = (data ?? []).map((p: { id: string; display_name: string | null; role: string }) => ({
+      id: p.id,
+      label: `${p.display_name?.trim() || `Unnamed login ${p.id.slice(0, 6)}`} (${p.role})`,
+    }));
+  }
 
   // Each member's edit form only shows that one person's order value, so
   // two people can end up with the same number without either admin
@@ -70,6 +86,13 @@ export default async function TeamAdminPage() {
       </p>
 
       {editable && <MemberForm nextOrder={nextOrder} />}
+
+      {editable && members.length > 0 && (
+        <MemberLinks
+          members={members.map((m) => ({ id: m.id, name: m.name, pair_id: m.pair_id ?? null, pair_name: m.pair_name ?? null, profile_id: m.profile_id ?? null }))}
+          logins={logins}
+        />
+      )}
 
       {members.length === 0 ? (
         <p className="mt-6 text-steel-light">No team members yet.</p>

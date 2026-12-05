@@ -6,6 +6,7 @@ import { motion, useMotionValue, useAnimationFrame } from "framer-motion";
 export type FeedVideo = {
   id: string;
   video_url: string;
+  cover_url?: string | null;
   caption: string;
   instagram_url: string;
 };
@@ -55,8 +56,15 @@ function VideoCard({
     // actually starts. Nudging currentTime forward a hair once metadata is
     // available forces a decode+paint of that frame as a de facto poster,
     // without downloading the whole file the way preload="auto" would.
+    // 0.1s was landing on black fade-ins and title slates, so the card
+    // looked empty. ~1s in is past most intros (clamped for short clips).
+    // Skipped entirely when the video has a real cover image (poster).
     const showFirstFrame = () => {
-      if (el.currentTime === 0) el.currentTime = 0.1;
+      if (video.cover_url) return;
+      if (el.currentTime === 0) {
+        const d = Number.isFinite(el.duration) ? el.duration : 0;
+        el.currentTime = d > 0 ? Math.min(1, d / 3) : 1;
+      }
     };
     el.addEventListener("loadedmetadata", showFirstFrame);
 
@@ -68,12 +76,13 @@ function VideoCard({
       observer.unobserve(el);
       el.pause();
     };
-  }, [observer]);
+  }, [observer, video.cover_url]);
 
   return (
     <video
       ref={videoRef}
       src={video.video_url}
+      poster={video.cover_url ?? undefined}
       muted
       loop
       playsInline
