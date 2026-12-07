@@ -17,6 +17,9 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 //   * src/lib/battles.ts — signs URLs for approved entries only.
 //   * src/app/checkin/[code]/actions.ts — check-ins, same reasoning as votes.
 //   * src/lib/discardUpload.ts — removes orphaned public uploads (guarded).
+//   * src/lib/delegationNotify.ts — reads one assignee's member row and
+//     login email to send a task email, only after the RLS-checked insert
+//     in delegation/actions.ts createDelegation succeeded. Read-only.
 //   * src/lib/instagram/autoReply.ts — Instagram DM bot. Only reached from
 //     src/app/api/instagram/webhook after Meta's HMAC signature is verified.
 export function createServiceClient() {

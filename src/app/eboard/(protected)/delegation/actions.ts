@@ -4,12 +4,14 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyRole, canManage } from "@/lib/supabase/role";
 import { isDelegationStatus } from "@/lib/delegations";
+import { emailAssignee } from "@/lib/delegationNotify";
 
 // Who can do what is enforced by RLS in 0049_delegations.sql and
 // 0051_delegation_v2.sql. These actions validate input and turn "RLS
 // changed zero rows" into a clear message.
 
-export type DelegationActionResult = { error: string | null };
+// notice: a non-error line shown under the form (e.g. who got emailed).
+export type DelegationActionResult = { error: string | null; notice?: string | null };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PATH = "/eboard/delegation";
@@ -106,7 +108,22 @@ export async function createDelegation(
 
   const uploadErr = await uploadFiles(row.id, files, user.id);
   revalidatePath(PATH);
-  return { error: uploadErr ? `Task added, but ${uploadErr}` : null };
+  if (uploadErr) return { error: `Task added, but ${uploadErr}` };
+
+  // Email the assignee so the task reaches them without a text. Skipped
+  // when you assign yourself. A failed email never undoes the task.
+  let notice: string | null = null;
+  if (assigneeRaw) {
+    const { data: me } = await supabase.rpc("my_member_id");
+    if (me !== assigneeRaw) {
+      const { data: meRow } = me
+        ? await supabase.from("e_board_members").select("name").eq("id", me).maybeSingle()
+        : { data: null };
+      const sent = await emailAssignee({ assigneeId: assigneeRaw, task, details, assignedBy: meRow?.name ?? null });
+      notice = sent.sent ? "Task added and emailed to the assignee." : sent.note ? `Task added, but ${sent.note}` : null;
+    }
+  }
+  return { error: null, notice };
 }
 
 export async function setDelegationStatus(id: string, status: string): Promise<DelegationActionResult> {

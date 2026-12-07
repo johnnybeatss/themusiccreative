@@ -119,11 +119,16 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         Private
       </label>
       <p className="text-xs text-steel-light md:col-span-3">
-        Private tasks are only visible to you, the assignee and admins. Images or PDFs, up to 15MB each.
+        Whoever you assign gets an email with the task. Private tasks are only visible to you, the assignee and admins. Images or PDFs, up to 15MB each.
       </p>
       {state.error && (
         <p role="alert" className="text-sm text-red-300 md:col-span-3">
           {state.error}
+        </p>
+      )}
+      {!state.error && state.notice && (
+        <p role="status" className="text-sm text-steel-light md:col-span-3">
+          {state.notice}
         </p>
       )}
     </form>
