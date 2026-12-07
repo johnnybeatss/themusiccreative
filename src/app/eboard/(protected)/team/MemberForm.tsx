@@ -2,11 +2,13 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { createMember, updateMember, type MemberFormState } from "./actions";
+import { TEAM_AREAS, AREA_META } from "@/lib/delegations";
 
 type Member = {
   id: string;
   name: string;
   role: string;
+  area?: string | null;
   bio: string | null;
   photo_url: string | null;
   instagram_url: string | null;
@@ -82,6 +84,24 @@ export default function MemberForm({
           />
         </label>
       </div>
+      <label className="block text-sm">
+        <span className="text-steel-light">Team</span>
+        <select
+          name="area"
+          defaultValue={member?.area ?? ""}
+          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none sm:w-64"
+        >
+          <option value="">No team yet</option>
+          {TEAM_AREAS.map((a) => (
+            <option key={a} value={a}>
+              {AREA_META[a].label}
+            </option>
+          ))}
+        </select>
+        <span className="mt-1 block text-xs text-steel-light">
+          Decides which tasks they see first on the Delegation board. The title above stays as written.
+        </span>
+      </label>
       <label className="block text-sm">
         <span className="text-steel-light">Bio (optional)</span>
         <textarea
