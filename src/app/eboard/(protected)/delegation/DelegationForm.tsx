@@ -1,10 +1,10 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { STATUS_META, DELEGATION_STATUSES } from "@/lib/delegations";
+import { STATUS_META, DELEGATION_STATUSES, TEAM_AREAS, AREA_META, type TeamArea } from "@/lib/delegations";
 import { createDelegation, type DelegationActionResult } from "./actions";
 
-type Member = { id: string; name: string; role: string };
+type Member = { id: string; name: string; role: string; area: TeamArea | null };
 
 const field =
   "mt-1 block w-full rounded-lg border border-navy-800 bg-navy-900 px-3 py-2 text-sm font-normal normal-case tracking-normal text-ivory placeholder:text-steel focus:border-gold focus:outline-none";
@@ -16,6 +16,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
     error: null,
   });
   const [kind, setKind] = useState<"task" | "flyer_request">("task");
+  const [area, setArea] = useState<TeamArea | "">("");
   const formRef = useRef<HTMLFormElement>(null);
   const submitted = useRef(false);
 
@@ -23,10 +24,15 @@ export default function DelegationForm({ members }: { members: Member[] }) {
     if (submitted.current && !pending && !state.error) {
       formRef.current?.reset();
       setKind("task");
+      setArea("");
     }
   }, [pending, state]);
 
   const flyer = kind === "flyer_request";
+  // Flyer requests always belong to Flyers.
+  const taskArea: TeamArea | "" = flyer ? "flyers" : area;
+  const inArea = taskArea ? members.filter((m) => m.area === taskArea) : [];
+  const others = taskArea ? members.filter((m) => m.area !== taskArea) : members;
 
   return (
     <form
@@ -35,9 +41,9 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         submitted.current = true;
         action(fd);
       }}
-      className="mt-6 grid gap-3 rounded-[18px] border border-navy-800 bg-navy-950 p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end"
+      className="mt-6 grid gap-3 rounded-[18px] border border-navy-800 bg-navy-950 p-4 md:grid-cols-4 md:items-end"
     >
-      <div role="radiogroup" aria-label="Type" className="flex gap-2 md:col-span-3">
+      <div role="radiogroup" aria-label="Type" className="flex gap-2 md:col-span-4">
         {(
           [
             ["task", "Task"],
@@ -55,7 +61,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
           </label>
         ))}
       </div>
-      <label className={`${label} md:col-span-3`}>
+      <label className={`${label} md:col-span-4`}>
         {flyer ? "What's the flyer for?" : "Task"}
         <input
           name="task"
@@ -65,7 +71,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
           className={field}
         />
       </label>
-      <label className={`${label} md:col-span-3`}>
+      <label className={`${label} md:col-span-4`}>
         {flyer ? "The idea" : "Description (optional)"}
         <textarea
           name="details"
@@ -77,14 +83,55 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         />
       </label>
       <label className={label}>
-        Assignee
-        <select name="assignee_id" defaultValue="" className={field}>
-          <option value="">Unassigned</option>
-          {members.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.name} ({m.role})
+        Role
+        <select
+          name="area"
+          value={taskArea}
+          disabled={flyer}
+          onChange={(e) => setArea(e.target.value as TeamArea | "")}
+          className={field}
+        >
+          <option value="">No role</option>
+          {TEAM_AREAS.map((a) => (
+            <option key={a} value={a}>
+              {AREA_META[a].label}
             </option>
           ))}
+        </select>
+        {flyer && <input type="hidden" name="area" value="flyers" />}
+      </label>
+      <label className={label}>
+        Due (optional)
+        <input type="date" name="due_on" className={field} />
+      </label>
+      <label className={label}>
+        Assignee (one person)
+        <select name="assignee_id" defaultValue="" className={field}>
+          <option value="">Unassigned</option>
+          {inArea.length > 0 && (
+            <optgroup label={AREA_META[taskArea as TeamArea].label}>
+              {inArea.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name} ({m.role})
+                </option>
+              ))}
+            </optgroup>
+          )}
+          {inArea.length > 0 ? (
+            <optgroup label="Everyone else">
+              {others.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name} ({m.role})
+                </option>
+              ))}
+            </optgroup>
+          ) : (
+            others.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name} ({m.role})
+              </option>
+            ))
+          )}
         </select>
       </label>
       <label className={label}>
@@ -118,16 +165,16 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         <input type="checkbox" name="is_private" className="h-4 w-4 accent-[#2436db]" />
         Private
       </label>
-      <p className="text-xs text-steel-light md:col-span-3">
+      <p className="text-xs text-steel-light md:col-span-4">
         Whoever you assign gets an email with the task. Private tasks are only visible to you, the assignee and admins. Images or PDFs, up to 15MB each.
       </p>
       {state.error && (
-        <p role="alert" className="text-sm text-red-300 md:col-span-3">
+        <p role="alert" className="text-sm text-red-300 md:col-span-4">
           {state.error}
         </p>
       )}
       {!state.error && state.notice && (
-        <p role="status" className="text-sm text-steel-light md:col-span-3">
+        <p role="status" className="text-sm text-steel-light md:col-span-4">
           {state.notice}
         </p>
       )}

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyRole, canManage } from "@/lib/supabase/role";
-import { isDelegationStatus } from "@/lib/delegations";
+import { isDelegationStatus, isTeamArea, DATE_RE } from "@/lib/delegations";
 import { emailAssignee } from "@/lib/delegationNotify";
 
 // Who can do what is enforced by RLS in 0049_delegations.sql and
@@ -68,12 +68,16 @@ export async function createDelegation(
   const status = (formData.get("status") as string) || "not_started";
   const kind = formData.get("kind") === "flyer_request" ? "flyer_request" : "task";
   const isPrivate = formData.get("is_private") === "on";
+  const areaRaw = kind === "flyer_request" ? "flyers" : ((formData.get("area") as string) || "").trim();
+  const dueRaw = ((formData.get("due_on") as string) || "").trim();
 
   if (!task) return { error: "Describe the task." };
   if (task.length > 200) return { error: "Keep the task under 200 characters." };
   if (details && details.length > 2000) return { error: "Keep the description under 2,000 characters." };
   if (assigneeRaw && !UUID_RE.test(assigneeRaw)) return { error: "Pick a valid assignee." };
   if (!isDelegationStatus(status)) return { error: "Pick a valid status." };
+  if (areaRaw && !isTeamArea(areaRaw)) return { error: "Pick a valid role." };
+  if (dueRaw && (!DATE_RE.test(dueRaw) || Number.isNaN(Date.parse(dueRaw)))) return { error: "Pick a valid due date." };
   const { files, error: fileErr } = pickFiles(formData);
   if (fileErr) return { error: fileErr };
 
@@ -98,6 +102,8 @@ export async function createDelegation(
       kind,
       is_private: isPrivate,
       assignee_id: assigneeRaw || null,
+      area: areaRaw || null,
+      due_on: dueRaw || null,
       status,
       sort_order: (last?.sort_order ?? 0) + 1,
       created_by: user.id,
@@ -119,7 +125,7 @@ export async function createDelegation(
       const { data: meRow } = me
         ? await supabase.from("e_board_members").select("name").eq("id", me).maybeSingle()
         : { data: null };
-      const sent = await emailAssignee({ assigneeId: assigneeRaw, task, details, assignedBy: meRow?.name ?? null });
+      const sent = await emailAssignee({ assigneeId: assigneeRaw, task, details, dueOn: dueRaw || null, assignedBy: meRow?.name ?? null });
       notice = sent.sent ? "Task added and emailed to the assignee." : sent.note ? `Task added, but ${sent.note}` : null;
     }
   }
@@ -214,6 +220,6 @@ export async function setMeetingCaller(formData: FormData): Promise<void> {
   const supabase = await createClient();
   await supabase
     .from("eboard_settings")
-    .upsert({ key: "meeting", value: { day: "monday", caller_id: callerId || null }, updated_at: new Date().toISOString() });
+    .upsert({ key: "meeting", value: { day: "wednesday", caller_id: callerId || null }, updated_at: new Date().toISOString() });
   revalidatePath(PATH);
 }

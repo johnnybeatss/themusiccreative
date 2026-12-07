@@ -4,6 +4,10 @@ import { useActionState, useEffect, useMemo, useRef, useState, useTransition, ty
 import { Reorder, useDragControls } from "framer-motion";
 import { ChevronDown, FileText, Lock, Paperclip, Trash2, UserPlus } from "lucide-react";
 import {
+  AREA_META,
+  TEAM_AREAS,
+  formatDueDate,
+  type TeamArea,
   KIND_META,
   STATUS_META,
   nextStatus,
@@ -42,6 +46,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
   const [order, setOrder] = useState<string[]>(() => initialRows.map((r) => r.id));
   const [sort, setSort] = useState<SortMode>("manual");
   const [filter, setFilter] = useState<"all" | "mine">("all");
+  const [areaFilter, setAreaFilter] = useState<TeamArea | "all">("all");
   const rowCanEdit = (id: string) => canEdit || Boolean(rows[id]?.canEdit);
   const rowCanDelete = (id: string) => canEdit || Boolean(rows[id]?.canDelete);
   const [grabbed, setGrabbed] = useState<string | null>(null);
@@ -56,10 +61,12 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
   const lastSaved = useRef(order.join());
 
   const manual = sort === "manual";
-  const reorderable = manual && canEdit && filter === "all";
+  const reorderable = manual && canEdit && filter === "all" && areaFilter === "all";
 
   const visible = useMemo(() => {
-    const base = filter === "mine" ? order.filter((id) => rows[id].mine) : order;
+    const base = order.filter(
+      (id) => (filter !== "mine" || rows[id].mine) && (areaFilter === "all" || rows[id].area === areaFilter)
+    );
     if (manual) return base;
     const ids = [...base];
     if (sort === "assignee") {
@@ -70,7 +77,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
       ids.sort((a, b) => STATUS_RANK[rows[a].status] - STATUS_RANK[rows[b].status]);
     }
     return ids;
-  }, [filter, manual, order, rows, sort]);
+  }, [areaFilter, filter, manual, order, rows, sort]);
 
   function persistOrder(next: string[]) {
     if (next.join() === lastSaved.current) return;
@@ -237,6 +244,24 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
             ))}
           </div>
         )}
+        <div role="group" aria-label="Role" className="inline-flex flex-wrap rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold uppercase tracking-wide">
+          {(["all", ...TEAM_AREAS] as const).map((a) => (
+            <button
+              key={a}
+              type="button"
+              aria-pressed={areaFilter === a}
+              onClick={() => {
+                setAreaFilter(a);
+                setGrabbed(null);
+              }}
+              className={`rounded-full px-3 py-1.5 transition-colors ${
+                areaFilter === a ? "bg-gold text-white" : "text-steel-light hover:text-ivory"
+              }`}
+            >
+              {a === "all" ? "All roles" : AREA_META[a].label}
+            </button>
+          ))}
+        </div>
         <div className="flex items-center gap-4 text-xs text-steel-light">
           {(["in_progress", "not_started", "done"] as const).map((s) => (
             <span key={s} className="inline-flex items-center gap-1.5">
@@ -252,7 +277,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
           ? "Click a status to update tasks that are yours. Take any unassigned task with “I'll take it”. Owners and admins set the priority order."
           : reorderable
             ? "Drag the handle to reorder, or focus it and press Space, then the arrow keys. Click a status to change it."
-            : "Switch to All tasks in Manual order to reorder."}
+            : "Switch to All tasks, All roles and Manual order to reorder."}
         {pending && <span className="ml-2 text-accent">Saving…</span>}
         {!pending && savedAt && !error && <span className="ml-2 text-emerald-300">{onSaveOrder ? "Saved." : "Updated (preview, not saved)."}</span>}
       </p>
@@ -267,7 +292,11 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
 
       {visible.length === 0 ? (
         <p className="mt-6 rounded-[18px] border border-dashed border-navy-800 p-8 text-center text-sm text-steel-light">
-          {filter === "mine" ? "Nothing assigned to you right now." : "No tasks yet."}
+          {filter === "mine"
+            ? "Nothing assigned to you right now."
+            : areaFilter !== "all"
+              ? `No ${AREA_META[areaFilter].label} tasks right now.`
+              : "No tasks yet."}
         </p>
       ) : reorderable ? (
         <Reorder.Group
@@ -434,8 +463,18 @@ function RowCard({
             Pair: <span className="text-accent">{row.assignee.pair.name}</span>
           </p>
         )}
-        {(kind || row.isPrivate || row.eventName) && (
+        {(kind || row.isPrivate || row.eventName || row.area || row.dueOn) && (
           <p className="mt-1 flex flex-wrap items-center gap-1.5">
+            {row.area && row.kind !== "flyer_request" && (
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${AREA_META[row.area].badge}`}>
+                {AREA_META[row.area].label}
+              </span>
+            )}
+            {row.dueOn && (
+              <span className="rounded-full bg-navy-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ivory">
+                Due {formatDueDate(row.dueOn)}
+              </span>
+            )}
             {kind && (
               <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${kind.badge}`}>{kind.label}</span>
             )}

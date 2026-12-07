@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { createServiceClient } from "@/lib/supabase/serviceClient";
+import { formatDueDate } from "@/lib/delegations";
 
 // Emails a member when someone else assigns them a delegation task, so
 // tasks reach people without a separate text. Called from createDelegation
@@ -19,6 +20,7 @@ export async function emailAssignee(opts: {
   assigneeId: string;
   task: string;
   details: string | null;
+  dueOn?: string | null;
   assignedBy: string | null;
 }): Promise<NotifyResult> {
   const apiKey = process.env.RESEND_API_KEY;
@@ -53,12 +55,14 @@ export async function emailAssignee(opts: {
 
   const link = `${siteUrl}/eboard/delegation`;
   const by = opts.assignedBy ? ` from ${opts.assignedBy}` : "";
+  const due = opts.dueOn ? `Due ${formatDueDate(opts.dueOn)}` : null;
   const subject = `New TMC task: ${opts.task}`.slice(0, 150);
   const text = [
     `Hey ${first},`,
     ``,
     `You've got a new task${by}:`,
     opts.task,
+    due ?? "",
     opts.details ? `\n${opts.details}` : "",
     ``,
     `Open it here: ${link}`,
@@ -68,6 +72,7 @@ export async function emailAssignee(opts: {
   const html = `<p>Hey ${esc(first)},</p>
 <p>You've got a new task${esc(by)}:</p>
 <p style="font-size:16px"><strong>${esc(opts.task)}</strong></p>
+${due ? `<p>${esc(due)}</p>` : ""}
 ${opts.details ? `<p style="white-space:pre-wrap">${esc(opts.details)}</p>` : ""}
 <p><a href="${esc(link)}">Open the Delegation board</a></p>
 <p>The Music Creative</p>`;
