@@ -14,6 +14,7 @@ const links = [
   { href: "/calendar", label: "Calendar" },
   { href: "/team", label: "Team" },
   { href: "/merch", label: "Merch" },
+  { href: "/donate", label: "Donate" },
   { href: "/feedback", label: "Feedback" },
 ];
 

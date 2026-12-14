@@ -19,6 +19,7 @@ import {
   Swords,
   Handshake,
   QrCode,
+  HeartHandshake,
 } from "lucide-react";
 import SignOutButton from "@/components/SignOutButton";
 import { canManage, isOwner, type MyProfile } from "@/lib/supabase/role";
@@ -67,6 +68,7 @@ const NAV_GROUPS = [
       },
       { href: "/eboard/collab", label: "Collab Board", icon: Handshake },
       { href: "/eboard/feedback", label: "Feedback", icon: MessageSquare },
+      { href: "/eboard/donations", label: "Donations", icon: HeartHandshake },
     ],
   },
   {
@@ -136,6 +138,8 @@ export default function EboardNav({
     "/eboard/battles",
     "/eboard/checkin",
     "/eboard/collab",
+    // 0053 — donations are owner/admin-only at the RLS level.
+    "/eboard/donations",
   ];
   // Stricter than OWNER_ADMIN_ONLY — site traffic data, owner account only
   // (see src/app/eboard/(protected)/analytics/page.tsx).

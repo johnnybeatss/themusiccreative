@@ -19,6 +19,8 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 //   * src/lib/discardUpload.ts — removes orphaned public uploads (guarded).
 //   * src/lib/instagram/autoReply.ts — Instagram DM bot. Only reached from
 //     src/app/api/instagram/webhook after Meta's HMAC signature is verified.
+//   * src/app/api/stripe/webhook — records donations, only after Stripe's
+//     signature is verified (donations has no write policies).
 export function createServiceClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
