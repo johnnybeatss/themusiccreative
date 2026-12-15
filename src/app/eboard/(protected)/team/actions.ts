@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { uploadContentImage } from "@/lib/supabase/uploadContentImage";
 import { getMyRole, canManage } from "@/lib/supabase/role";
+import { isTeamArea } from "@/lib/delegations";
 
 export type MemberFormState = { error: string | null };
 
@@ -54,6 +55,7 @@ function parseMemberForm(formData: FormData) {
   const name = ((formData.get("name") as string) || "").trim();
   const role = ((formData.get("role") as string) || "").trim();
   const bio = ((formData.get("bio") as string) || "").trim() || null;
+  const areaRaw = ((formData.get("area") as string) || "").trim();
   const instagramUrl =
     ((formData.get("instagram_url") as string) || "").trim() || null;
   const linkedinUrl =
@@ -67,12 +69,16 @@ function parseMemberForm(formData: FormData) {
   if (Number.isNaN(sortOrder)) {
     return { error: "Order must be a number.", values: null };
   }
+  if (areaRaw && !isTeamArea(areaRaw)) {
+    return { error: "Pick a valid team.", values: null };
+  }
 
   return {
     error: null,
     values: {
       name,
       role,
+      area: areaRaw || null,
       bio,
       instagram_url: instagramUrl,
       linkedin_url: linkedinUrl,

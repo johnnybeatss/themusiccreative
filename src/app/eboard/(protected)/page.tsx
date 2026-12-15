@@ -16,6 +16,9 @@ import {
   Swords,
   Handshake,
   QrCode,
+  ListChecks,
+  ClipboardCheck,
+  Palette,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { getEffectiveRole, canManage, isOwner } from "@/lib/supabase/role";
@@ -93,6 +96,24 @@ const sections = [
     label: "Weekly Email",
     description: "Review and send the auto-drafted weekly events email.",
     icon: Mail,
+  },
+  {
+    href: "/eboard/delegation",
+    label: "Delegation",
+    description: "Who owns what, in priority order. Claim tasks, add files, request flyers.",
+    icon: ListChecks,
+  },
+  {
+    href: "/eboard/delegation/tabling",
+    label: "Tabling",
+    description: "This semester's tabling requirement and who has met it.",
+    icon: ClipboardCheck,
+  },
+  {
+    href: "/eboard/brand-kit",
+    label: "Brand Kit",
+    description: "Logo, colors, fonts and graphics for flyers and merch.",
+    icon: Palette,
   },
   {
     href: "/eboard/reports",

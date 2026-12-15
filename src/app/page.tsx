@@ -20,7 +20,8 @@ async function getFeedVideos(): Promise<FeedVideo[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("feed_videos")
-    .select("id, storage_path, caption, instagram_url")
+    // "*" so this keeps working before 0050 adds cover_path.
+    .select("*")
     .order("sort_order", { ascending: true });
   if (error) {
     console.error("Failed to load feed videos:", error.message);
@@ -32,6 +33,9 @@ async function getFeedVideos(): Promise<FeedVideo[]> {
     instagram_url: v.instagram_url,
     video_url: supabase.storage.from(BUCKET).getPublicUrl(v.storage_path)
       .data.publicUrl,
+    cover_url: v.cover_path
+      ? supabase.storage.from(BUCKET).getPublicUrl(v.cover_path).data.publicUrl
+      : null,
   }));
 }
 
