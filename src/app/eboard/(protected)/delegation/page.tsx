@@ -3,7 +3,7 @@ import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import { signedUrlMap } from "@/lib/dbAggregates";
 import DelegationBoard from "@/components/delegation/DelegationBoard";
 import LiveRefresh from "@/components/delegation/LiveRefresh";
-import type { DelegationKind, DelegationRow, DelegationStatus } from "@/lib/delegations";
+import { isTeamArea, type DelegationKind, type DelegationRow, type DelegationStatus, type TeamArea } from "@/lib/delegations";
 import DelegationForm from "./DelegationForm";
 import DelegationTabs from "./DelegationTabs";
 import {
@@ -15,7 +15,7 @@ import {
   setMeetingCaller,
 } from "./actions";
 
-type Member = { id: string; name: string; role: string; photo_url: string | null; pair_id: string | null; pair_name: string | null };
+type Member = { id: string; name: string; role: string; area: string | null; photo_url: string | null; pair_id: string | null; pair_name: string | null };
 type Raw = {
   id: string;
   task: string;
@@ -24,6 +24,8 @@ type Raw = {
   sort_order: number;
   kind: DelegationKind;
   is_private: boolean;
+  area: string | null;
+  due_on: string | null;
   assignee_id: string | null;
   created_by: string | null;
   event: { name: string } | { name: string }[] | null;
@@ -50,11 +52,11 @@ export default async function DelegationPage() {
     supabase
       .from("delegations")
       .select(
-        "id, task, details, status, sort_order, kind, is_private, assignee_id, created_by, event:events(name), files:delegation_files(id, storage_path, file_name, content_type)"
+        "id, task, details, status, sort_order, kind, is_private, area, due_on, assignee_id, created_by, event:events(name), files:delegation_files(id, storage_path, file_name, content_type)"
       )
       .order("sort_order", { ascending: true })
       .order("created_at", { ascending: true }),
-    supabase.from("e_board_members").select("id, name, role, photo_url, pair_id, pair_name").order("sort_order", { ascending: true }),
+    supabase.from("e_board_members").select("id, name, role, area, photo_url, pair_id, pair_name").order("sort_order", { ascending: true }),
     supabase.from("eboard_settings").select("value").eq("key", "meeting").maybeSingle(),
   ]);
 
@@ -86,9 +88,11 @@ export default async function DelegationPage() {
       sort_order: r.sort_order,
       kind: r.kind,
       isPrivate: r.is_private,
+      area: isTeamArea(r.area) ? r.area : null,
+      dueOn: r.due_on,
       eventName: (Array.isArray(r.event) ? r.event[0]?.name : r.event?.name) ?? null,
       assignee: a
-        ? { id: a.id, name: a.name, role: a.role, photo_url: a.photo_url, pair: pair ? { id: pair.id, name: pair.name } : a.pair_name ? { id: `name:${a.pair_name}`, name: a.pair_name } : null }
+        ? { id: a.id, name: a.name, role: a.role, area: isTeamArea(a.area) ? a.area : null, photo_url: a.photo_url, pair: pair ? { id: pair.id, name: pair.name } : a.pair_name ? { id: `name:${a.pair_name}`, name: a.pair_name } : null }
         : null,
       files: (r.files ?? []).map((f) => ({
         id: f.id,
@@ -104,6 +108,8 @@ export default async function DelegationPage() {
 
   const meeting = (settings.data?.value ?? null) as { day?: string; caller_id?: string | null } | null;
   const caller = meeting?.caller_id ? byId.get(meeting.caller_id) : undefined;
+  const day = meeting?.day || "wednesday";
+  const meetingDay = day.charAt(0).toUpperCase() + day.slice(1);
 
   return (
     <div>
@@ -116,7 +122,7 @@ export default async function DelegationPage() {
       {loadError && (
         <p role="alert" className="mt-4 rounded-lg border border-red-400/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
           Couldn&apos;t load the board: {loadError}. If this says a table or column doesn&apos;t exist, run
-          supabase/migrations/0049_delegations.sql and 0051_delegation_v2.sql in the Supabase SQL editor.
+          supabase/migrations/0049_delegations.sql, 0051_delegation_v2.sql and 0052_team_roles_and_due_dates.sql in the Supabase SQL editor.
         </p>
       )}
 
@@ -129,13 +135,16 @@ export default async function DelegationPage() {
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-steel-light">
         <span>
-          Meetings: <span className="text-ivory">Mondays</span> · called by{" "}
+          Team call: <span className="text-ivory">{meetingDay}s, daytime</span> · called by{" "}
           <span className="text-ivory">{caller?.name ?? "nobody yet"}</span>
+        </span>
+        <span>
+          GBM: <span className="text-ivory">monthly, start of the month</span>
         </span>
         {manager && (
           <form action={setMeetingCaller} className="flex items-center gap-2">
             <label className="sr-only" htmlFor="caller_id">
-              Who calls the weekly meeting
+              Who calls the weekly team call
             </label>
             <select
               key={meeting?.caller_id ?? "none"}
@@ -158,7 +167,7 @@ export default async function DelegationPage() {
         )}
       </div>
 
-      <DelegationForm members={roster.map(({ id, name, role }) => ({ id, name, role }))} />
+      <DelegationForm members={roster.map(({ id, name, role, area }) => ({ id, name, role, area: (isTeamArea(area) ? area : null) as TeamArea | null }))} />
 
       <div className="mt-8">
         <DelegationBoard

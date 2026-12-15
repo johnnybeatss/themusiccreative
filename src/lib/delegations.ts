@@ -20,6 +20,7 @@ export type DelegationAssignee = {
   name: string;
   role: string;
   photo_url: string | null;
+  area?: TeamArea | null;
   // Marketing pair: the helping hand who can cover this person's tasks.
   pair?: { id: string; name: string } | null;
 };
@@ -42,6 +43,8 @@ export type DelegationRow = {
   kind?: DelegationKind;
   isPrivate?: boolean;
   eventName?: string | null;
+  area?: TeamArea | null;
+  dueOn?: string | null;
   createdByName?: string | null;
   files?: DelegationFile[];
   // What the signed-in viewer may do with this card (RLS enforces the same).
@@ -87,3 +90,32 @@ export function nextStatus(s: DelegationStatus): DelegationStatus {
 export function isDelegationStatus(v: unknown): v is DelegationStatus {
   return typeof v === "string" && (DELEGATION_STATUSES as readonly string[]).includes(v);
 }
+
+// Team roles (2026-12-06). Each member has at most one; each task is tagged
+// with the role whose work it is and is still owned by exactly one person.
+export const TEAM_AREAS = ["marketing", "event_coordinator", "flyers", "operations"] as const;
+export type TeamArea = (typeof TEAM_AREAS)[number];
+
+export const AREA_META: Record<TeamArea, { label: string; badge: string }> = {
+  marketing: { label: "Marketing", badge: "bg-rose-500/15 text-rose-200" },
+  event_coordinator: { label: "Event Coordinator", badge: "bg-emerald-500/15 text-emerald-200" },
+  flyers: { label: "Flyers", badge: "bg-fuchsia-500/15 text-fuchsia-200" },
+  operations: { label: "Operations", badge: "bg-indigo-500/15 text-indigo-200" },
+};
+
+export function isTeamArea(v: unknown): v is TeamArea {
+  return typeof v === "string" && (TEAM_AREAS as readonly string[]).includes(v);
+}
+
+// "2027-01-19" -> "Tue, Jan 19". Parsed as a calendar date, never shifted by timezone.
+export function formatDueDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

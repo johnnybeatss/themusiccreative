@@ -8,6 +8,7 @@ type Member = {
   id: string;
   name: string;
   role: string;
+  area?: string | null;
   bio: string | null;
   photo_url: string | null;
   instagram_url: string | null;

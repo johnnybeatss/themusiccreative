@@ -4,11 +4,13 @@ import { useState } from "react";
 import { Instagram } from "lucide-react";
 import MemberForm from "./MemberForm";
 import { deleteMember } from "./actions";
+import { AREA_META, isTeamArea } from "@/lib/delegations";
 
 type Member = {
   id: string;
   name: string;
   role: string;
+  area?: string | null;
   bio: string | null;
   photo_url: string | null;
   instagram_url: string | null;
@@ -51,7 +53,14 @@ export default function MemberListItem({
       )}
       <div className="flex-1">
         <p className="font-semibold text-ivory">{member.name}</p>
-        <p className="text-xs text-steel-light">{member.role}</p>
+        <p className="text-xs text-steel-light">
+          {member.role}
+          {isTeamArea(member.area) && (
+            <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${AREA_META[member.area].badge}`}>
+              {AREA_META[member.area].label}
+            </span>
+          )}
+        </p>
       </div>
       {/* Lets an admin see every member's display order at a glance instead
           of opening each edit form one at a time — flags in red when
