@@ -63,8 +63,8 @@ export default async function PastEventsPage() {
       </Link>
       <h1 className="mt-3 hub-title">Past events</h1>
       <p className="lede mt-4 text-steel-light">
-        Everything that&apos;s already happened, newest first. Edit an event to
-        add its recap and photos.
+        Everything that&apos;s already happened, newest first.
+        {editable && " Add a recap and photos to any of them, and they show on that event's public page."}
       </p>
 
       {list.length === 0 ? (

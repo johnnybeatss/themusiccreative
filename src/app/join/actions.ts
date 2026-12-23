@@ -1,6 +1,9 @@
 "use server";
 
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { recordQrResult } from "@/lib/qrLinks";
+import { sendWelcome } from "@/lib/sendClubEmail";
 import { looksLikeSpam, isValidEmail } from "@/lib/formGuard";
 
 export type JoinFormState = { error: string | null };
@@ -123,5 +126,7 @@ export async function submitJoinForm(
     return { error: error.message };
   }
 
+  await recordQrResult("join");
+  after(() => sendWelcome({ name: fullName, email: fiuEmail }));
   return { error: null };
 }

@@ -13,11 +13,12 @@ export const HUB_GROUPS: { label: string; links: HubLink[] }[] = [
   {
     label: "Website",
     links: [
-      { href: "/eboard/events", label: "Events", about: "What shows on the public Events page, plus RSVPs." },
+      { href: "/eboard/events", label: "Events", about: "What shows on the public Events page and calendar, plus RSVPs and recaps." },
       { href: "/eboard/team", label: "Team", about: "Photos, bios and order for the public Team page." },
       { href: "/eboard/opportunities", label: "Opportunities", about: "Listings on the public Opportunities page." },
       { href: "/eboard/videos", label: "Feed videos", about: "The clips on the homepage.", access: "manage" },
       { href: "/eboard/checkin", label: "Check-in", about: "Event QR codes and attendance.", access: "manage" },
+      { href: "/eboard/qr-codes", label: "Flyer QR codes", about: "Codes for flyers and tabling that count scans and sign-ups.", access: "manage" },
     ],
   },
   {
@@ -25,6 +26,7 @@ export const HUB_GROUPS: { label: string; links: HubLink[] }[] = [
     links: [
       { href: "/eboard/join-submissions", label: "Join submissions", about: "People who signed up for the club.", access: "manage" },
       { href: "/eboard/dj-inquiries", label: "DJ inquiries", about: "DJs who want to play our events.", access: "manage" },
+      { href: "/eboard/partners", label: "Partner inquiries", about: "Studios, brands and venues who wrote in.", access: "manage" },
       { href: "/eboard/team-applications", label: "Team applications", about: "People applying to E-Board, with resumes.", access: "manage" },
       { href: "/eboard/collab", label: "Collab board", about: "Approve posts before they go public.", access: "manage" },
       { href: "/eboard/feedback", label: "Feedback", about: "What people sent through the feedback page.", access: "manage" },

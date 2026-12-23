@@ -20,6 +20,7 @@ const groups = [
     { href: "/join", label: "Join the club" },
     { href: "/join-team", label: "Join the team" },
     { href: "/team", label: "Meet the E-Board" },
+    { href: "/partners", label: "Work with us" },
     { href: "/feedback", label: "Feedback" },
   ],
 ];

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import Flyer from "@/components/Flyer";
-import { flyerFor } from "@/lib/flyers";
+import PhotoWall from "@/components/PhotoWall";
+import { eventPlace, flyerFor, shortEventName } from "@/lib/flyers";
+import { eventCardUrl } from "@/lib/shareCards";
 import { notFound } from "next/navigation";
 import { Instagram, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -92,13 +94,13 @@ export async function generateMetadata({
       url,
       siteName: "The Music Creative @ FIU",
       type: "website",
-      images: [event.image_url ?? "https://themusiccreative.org/opengraph-image"],
+      images: [eventCardUrl(event)],
     },
     twitter: {
       card: "summary_large_image",
       title: event.name,
       description,
-      images: [event.image_url ?? "https://themusiccreative.org/opengraph-image"],
+      images: [eventCardUrl(event)],
     },
   };
 }
@@ -161,8 +163,14 @@ export default async function EventDetailPage({
   };
 
   const flyer = flyerFor(event.image_url);
+  // Once there are photos from the night, the best one opens the page.
+  const photos = event.photo_urls ?? [];
+  const lead = isPast ? photos[0] : undefined;
   const count = isPast ? checkinCount : rsvpCount;
   const showRsvp = !event.posh_embed_html && !isPast;
+  // Once it's over, Posh's checkout is only a dead ticket box in the way of
+  // the photos. Anything else in that field (a video, say) stays.
+  const embed = isPast && event.posh_embed_html?.includes("posh.vip/embed/checkout") ? null : event.posh_embed_html;
 
   return (
     <article>
@@ -171,8 +179,8 @@ export default async function EventDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
       />
       <PageHead
-        photo={event.type === "Showcase" ? "/footage/band.webp" : "/footage/panel.webp"}
-        focus="50% 50%"
+        photo={lead ?? (event.type === "Showcase" ? "/footage/band.webp" : "/footage/panel.webp")}
+        focus={lead ? "50% 35%" : "50% 50%"}
         title={event.name.trim()}
         long
         back={
@@ -182,10 +190,7 @@ export default async function EventDetailPage({
         }
       >
         <p>{formatEventDateTime(event.date)}</p>
-        <p className="text-steel-light">
-          {event.type}
-          {event.location ? ` at ${event.location}` : ""}
-        </p>
+        <p className="text-steel-light">{eventPlace(event)}</p>
       </PageHead>
 
       <div className={`wrap grid gap-10 pb-24 lg:gap-16 ${flyer ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
@@ -201,13 +206,7 @@ export default async function EventDetailPage({
             </p>
           )}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <AddToCalendarButton
-              eventId={event.id}
-              eventName={event.name}
-              description={event.description}
-              location={event.location}
-              startIso={event.date}
-            />
+            {!isPast && <AddToCalendarButton event={event} />}
             <ShareEventButton eventName={event.name} />
             {event.guest_instagram_url && (
               <a href={event.guest_instagram_url} target="_blank" rel="noreferrer" className="key key-navy key-sm">
@@ -219,22 +218,23 @@ export default async function EventDetailPage({
 
           {isPast && event.recap && (
             <section className="mt-10">
-              <h2 className="title-md">How it went</h2>
-              <p className="mt-3 max-w-[65ch] whitespace-pre-wrap text-lg leading-relaxed">{event.recap}</p>
+              <h2 className="title-lg">How it went</h2>
+              <p className="mt-5 max-w-[60ch] whitespace-pre-wrap text-xl leading-relaxed">{event.recap}</p>
             </section>
           )}
+          {isPast && event.recap && event.description && <h2 className="title-md mt-12">What it was</h2>}
           {event.description && (
-            <p className="mt-10 max-w-[65ch] whitespace-pre-wrap text-lg leading-relaxed text-steel-light">
+            <p className={`${isPast && event.recap ? "mt-3" : "mt-10"} max-w-[65ch] whitespace-pre-wrap text-lg leading-relaxed text-steel-light`}>
               {event.description}
             </p>
           )}
 
-          {event.posh_embed_html ? (
+          {embed ? (
             // Admin-authored markup only (owner/admin write access is enforced
             // by RLS on `events` — see supabase/migrations/0031_posh_embed.sql),
             // pasted verbatim from Posh's own Settings > Embed panel. Not public
             // input, so this is safe to render as-is.
-            <div className="mt-10" dangerouslySetInnerHTML={{ __html: event.posh_embed_html }} />
+            <div className="mt-10" dangerouslySetInnerHTML={{ __html: embed }} />
           ) : (
             // No RSVPs once an event is over (submitRsvp also refuses them).
             showRsvp && (
@@ -246,14 +246,7 @@ export default async function EventDetailPage({
         </div>
       </div>
 
-      {event.photo_urls.length > 0 && (
-        <div className="wrap pb-24 columns-2 gap-3 sm:columns-3">
-          {event.photo_urls.map((url) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img loading="lazy" decoding="async" key={url} src={url} alt="" className="mb-3 w-full" />
-          ))}
-        </div>
-      )}
+      {photos.length > 0 && <PhotoWall photos={photos} name={shortEventName(event.name)} />}
     </article>
   );
 }

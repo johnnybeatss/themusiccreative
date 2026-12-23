@@ -1,6 +1,10 @@
 "use server";
 
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { recordQrResult } from "@/lib/qrLinks";
+import { EMAIL_EVENT_COLUMNS, sendRsvpConfirmation } from "@/lib/sendClubEmail";
+import type { EmailEvent } from "@/lib/clubEmails";
 import { looksLikeSpam, isValidEmail, checkLengths } from "@/lib/formGuard";
 import { isEventPast } from "@/lib/eventTimezone";
 
@@ -34,9 +38,9 @@ export async function submitRsvp(
   const supabase = await createClient();
   const { data: event } = await supabase
     .from("events")
-    .select("date")
+    .select(EMAIL_EVENT_COLUMNS)
     .eq("id", eventId)
-    .maybeSingle();
+    .maybeSingle<EmailEvent>();
   if (!event) return { error: "That event doesn't exist." };
   if (isEventPast(event.date)) return { error: "This event already happened." };
 
@@ -49,5 +53,7 @@ export async function submitRsvp(
   });
   if (error) return { error: error.message };
 
+  await recordQrResult("rsvp");
+  after(() => sendRsvpConfirmation({ name, email, event }));
   return { error: null };
 }

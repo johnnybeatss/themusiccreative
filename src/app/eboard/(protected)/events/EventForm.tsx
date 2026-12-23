@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { useActionState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { createEvent, updateEvent, type EventFormState } from "./actions";
 import { isoToZonedDateTimeLocal } from "@/lib/eventTimezone";
 
@@ -18,9 +18,7 @@ type Event = {
   description: string | null;
   guest_instagram_url: string | null;
   image_url: string | null;
-  photo_urls: string[];
   posh_embed_html: string | null;
-  recap: string | null;
 };
 
 const initialState: EventFormState = { error: null };
@@ -38,52 +36,11 @@ export default function EventForm({
   const action = event ? updateEvent : createEvent;
   const [state, formAction, isPending] = useActionState(action, initialState);
   const formRef = useRef<HTMLFormElement>(null);
-  const photosInputRef = useRef<HTMLInputElement>(null);
-
-  // A native <input type="file"> REPLACES its FileList every time you open
-  // the picker and choose again — it never accumulates across separate
-  // "Choose Files" clicks. That's what made it look like the form "wouldn't
-  // let you add more than one photo at a time": picking a 2nd batch wiped
-  // out the 1st. This state holds everything staged so far; each new pick
-  // gets merged in, then written back onto the real input via DataTransfer
-  // so the native form submission (and Server Action FormData) still sees
-  // the full set.
-  const [stagedPhotos, setStagedPhotos] = useState<File[]>([]);
-  const stagedPreviewUrls = useMemo(
-    () => stagedPhotos.map((f) => URL.createObjectURL(f)),
-    [stagedPhotos]
-  );
-  useEffect(() => {
-    return () => stagedPreviewUrls.forEach((url) => URL.revokeObjectURL(url));
-  }, [stagedPreviewUrls]);
-
-  function syncPhotosInput(files: File[]) {
-    const dt = new DataTransfer();
-    files.forEach((f) => dt.items.add(f));
-    if (photosInputRef.current) photosInputRef.current.files = dt.files;
-  }
-
-  function handlePhotosChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const picked = Array.from(e.target.files ?? []);
-    if (picked.length === 0) return;
-    const merged = [...stagedPhotos, ...picked];
-    setStagedPhotos(merged);
-    syncPhotosInput(merged);
-  }
-
-  function removeStagedPhoto(index: number) {
-    const next = stagedPhotos.filter((_, i) => i !== index);
-    setStagedPhotos(next);
-    syncPhotosInput(next);
-  }
 
   useEffect(() => {
     if (state === initialState) return; // nothing submitted yet
     if (state.error === null) {
-      if (!event) {
-        formRef.current?.reset();
-        setStagedPhotos([]);
-      }
+      if (!event) formRef.current?.reset();
       onDone?.();
     }
     // onDone intentionally omitted — including it would re-run this effect
@@ -187,17 +144,6 @@ export default function EventForm({
           className="field"
         />
       </label>
-      <label className="label">
-        <span>Recap (after the event)</span>
-        <textarea
-          name="recap"
-          rows={3}
-          maxLength={2000}
-          defaultValue={event?.recap ?? ""}
-          placeholder="How it went — shows on the event page once it's over and goes into next Monday's email. Add photos below."
-          className="field"
-        />
-      </label>
       <div>
         <label className="label">
           <span className="font-semibold text-steel-light">
@@ -247,77 +193,15 @@ export default function EventForm({
         </p>
       </div>
 
-      <div>
-        <span className="text-sm font-semibold text-steel-light">
-          Gallery photos
-        </span>
-
-        {event && event.photo_urls.length > 0 && (
-          <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {event.photo_urls.map((url) => (
-              <label key={url} className="relative block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={url}
-                  alt=""
-                  className="h-16 w-full object-cover"
-                />
-                <span className="mt-1 flex items-center gap-1 text-xs text-steel-light">
-                  <input
-                    type="checkbox"
-                    name="keep_photo"
-                    value={url}
-                    defaultChecked
-                    className="h-5 w-5 accent-gold"
-                  />
-                  Keep
-                </span>
-              </label>
-            ))}
-          </div>
-        )}
-
-        <label className="mt-3 block text-sm">
-          <span className="text-steel-light">Add photos</span>
-          <input
-            ref={photosInputRef}
-            type="file"
-            name="photos"
-            accept="image/*"
-            multiple
-            onChange={handlePhotosChange}
-            className="file"
-          />
-        </label>
-        <p className="mt-1 text-xs text-steel-light">
-          Pick more than one at once (shift/cmd-click in the file picker),
-          or add photos in separate batches — each new pick adds to the
-          list below instead of replacing it. Under 4MB each.
+      {event && (
+        <p className="text-steel-light">
+          Photos and the write-up go on the{" "}
+          <Link href={`/eboard/events/${event.id}/recap`} className="link">
+            recap page
+          </Link>
+          .
         </p>
-
-        {stagedPhotos.length > 0 && (
-          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
-            {stagedPhotos.map((file, i) => (
-              <div key={`${file.name}-${file.lastModified}-${i}`} className="relative">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={stagedPreviewUrls[i]}
-                  alt=""
-                  className="h-16 w-full object-cover"
-                />
-                <button
-                  type="button"
-                  onClick={() => removeStagedPhoto(i)}
-                  aria-label={`Remove ${file.name}`}
-                  className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-navy-950 text-steel-light transition-colors hover:text-red-400"
-                >
-                  <X size={12} />
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       {state.error && <p className="text-sm text-red-400">{state.error}</p>}
       <div className="flex items-center gap-4 pt-1">

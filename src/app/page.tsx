@@ -15,7 +15,7 @@ import VideoWheel, { type FeedVideo } from "@/components/VideoWheel";
 import EventTicket, { type NextEvent } from "@/components/EventTicket";
 import type { TeamMember } from "@/components/TeamGrid";
 import { createClient } from "@/lib/supabase/server";
-import { flyerFor, shortEventName } from "@/lib/flyers";
+import { eventPicture, shortEventName } from "@/lib/flyers";
 
 const BUCKET = "feed-videos";
 
@@ -60,15 +60,15 @@ async function getNextEvent(): Promise<NextEvent | null> {
   return data;
 }
 
-type PastEvent = { id: string; name: string; date: string; image_url: string | null };
+type PastEvent = { id: string; name: string; date: string; image_url: string | null; photo_urls: string[] | null };
 
-// Only events with a real flyer: this row is meant to be looked at.
+// Only events with a flyer or a photo: this row is meant to be looked at.
 async function getFlyers() {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return [];
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("events")
-    .select("id, name, date, image_url")
+    .select("id, name, date, image_url, photo_urls")
     .lt("date", upcomingCutoffIso())
     .order("date", { ascending: false })
     .limit(16);
@@ -77,7 +77,7 @@ async function getFlyers() {
     return [];
   }
   return ((data ?? []) as PastEvent[]).flatMap((e) => {
-    const src = flyerFor(e.image_url);
+    const src = eventPicture(e);
     return src ? [{ ...e, src }] : [];
   });
 }

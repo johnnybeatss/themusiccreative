@@ -17,6 +17,10 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 //   * src/lib/delegationNotify.ts — reads one assignee's member row and
 //     login email to send a task email, only after the RLS-checked insert
 //     in delegation/actions.ts createDelegation succeeded. Read-only.
+//   * src/lib/sendClubEmail.ts: after a form has saved, counts earlier
+//     sign-ups from the same address so nobody gets emailed twice. Read-only.
+//   * src/lib/qrLinks.ts and src/app/go/[code]: look up a QR code and add one
+//     row to qr_hits, which has no public policies so counts can't be faked.
 //   * src/lib/instagram/autoReply.ts — Instagram DM bot. Only reached from
 //     src/app/api/instagram/webhook after Meta's HMAC signature is verified.
 export function createServiceClient() {

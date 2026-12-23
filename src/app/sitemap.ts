@@ -16,6 +16,7 @@ const ROUTES = [
   "/dj-booking",
   "/feedback",
   "/collab",
+  "/partners",
   "/privacy",
   "/terms",
 ];

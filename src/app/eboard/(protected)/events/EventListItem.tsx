@@ -35,6 +35,8 @@ export default function EventListItem({
     return <EventForm event={event} onDone={() => setEditing(false)} />;
   }
 
+  const over = new Date(event.date).getTime() < Date.now();
+
   return (
     <div className="row">
       <div className="flex items-start gap-3">
@@ -72,13 +74,18 @@ export default function EventListItem({
         {event.location ? ` · ${event.location}` : ""} · {event.type}
       </p>
       {editable && (
-        <div className="mt-3 flex items-center gap-4">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4">
           <Link
             href={`/eboard/events/${event.id}/rsvps`}
             className="act"
           >
             View RSVPs
           </Link>
+          {over && (
+            <Link href={`/eboard/events/${event.id}/recap`} className="act">
+              {event.recap || event.photo_urls.length > 0 ? "Edit recap" : "Add recap"}
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setEditing(true)}

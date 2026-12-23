@@ -30,7 +30,7 @@ export default function RsvpForm({ eventId }: { eventId: string }) {
 
   if (justSubmitted) {
     return (
-      <FormDone title="You&apos;re in.">See you there. DM us on Instagram if anything changes.</FormDone>
+      <FormDone title="You&apos;re in.">We&apos;re emailing you the details. DM us on Instagram if anything changes.</FormDone>
     );
   }
 

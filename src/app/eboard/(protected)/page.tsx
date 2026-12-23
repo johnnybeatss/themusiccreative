@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footage from "@/components/Footage";
 import { formatEventDateTime, upcomingCutoffIso } from "@/lib/eventTimezone";
+import { shortEventName } from "@/lib/flyers";
 import { visibleHubGroups } from "@/lib/hubLinks";
 import { getEffectiveProfile, canManage, isOwner } from "@/lib/supabase/role";
 import { createClient } from "@/lib/supabase/server";
@@ -20,8 +21,25 @@ async function getNextEvent(): Promise<{ id: string; name: string; date: string;
   return data ?? null;
 }
 
+// Recent events with no write-up yet. After six weeks nobody's coming back for
+// it, so they stop asking.
+const RECAP_DAYS = 42;
+async function getMissingRecaps(): Promise<{ id: string; name: string }[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("events")
+    .select("id, name")
+    .is("recap", null)
+    .lt("date", upcomingCutoffIso())
+    .gte("date", new Date(Date.now() - RECAP_DAYS * 24 * 60 * 60 * 1000).toISOString())
+    .order("date", { ascending: false })
+    .limit(3);
+  if (error) console.error("Failed to load missing recaps:", error.message);
+  return data ?? [];
+}
+
 export default async function EboardHomePage() {
-  const [profile, unread, next] = await Promise.all([getEffectiveProfile(), getUnreadCountsByHref(), getNextEvent()]);
+  const [profile, unread, next, recaps] = await Promise.all([getEffectiveProfile(), getUnreadCountsByHref(), getNextEvent(), getMissingRecaps()]);
   const role = profile?.role ?? null;
   const manage = canManage(role);
   const groups = visibleHubGroups({ manage, owner: isOwner(role) });
@@ -42,7 +60,7 @@ export default async function EboardHomePage() {
         {manage && (
           <section>
             <h2 className="hub-h2">Waiting on you</h2>
-            {waiting.length === 0 ? (
+            {waiting.length + recaps.length === 0 ? (
               <p className="mt-3 text-steel-light">Nothing new. Every inbox is read.</p>
             ) : (
               <ul className="rows mt-4">
@@ -51,6 +69,14 @@ export default async function EboardHomePage() {
                     <Link href={l.href} className="row group flex items-baseline gap-5 !py-3">
                       <span className="min-w-12 font-display text-5xl text-accent">{unread[l.href]}</span>
                       <span className="text-xl font-medium group-hover:underline">{l.label}</span>
+                    </Link>
+                  </li>
+                ))}
+                {recaps.map((e) => (
+                  <li key={e.id}>
+                    <Link href={`/eboard/events/${e.id}/recap`} className="row group block !py-3">
+                      <span className="block text-xl font-medium group-hover:underline">Add a recap for {shortEventName(e.name)}</span>
+                      <span className="block text-steel-light">A few photos and two sentences</span>
                     </Link>
                   </li>
                 ))}

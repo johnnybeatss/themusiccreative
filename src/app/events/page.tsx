@@ -6,7 +6,7 @@ import { pageOpenGraph } from "@/lib/pageMetadata";
 import PageHead from "@/components/PageHead";
 import { upcomingCutoffIso } from "@/lib/eventTimezone";
 import Flyer from "@/components/Flyer";
-import { flyerFor, shortEventName } from "@/lib/flyers";
+import { eventPicture, eventPlace, shortEventName } from "@/lib/flyers";
 import EventRow from "@/components/EventRow";
 
 const TITLE = "Events";
@@ -30,6 +30,8 @@ type Event = {
   type: string;
   status: string;
   image_url: string | null;
+  photo_urls: string[] | null;
+  recap: string | null;
 };
 
 type Tab = "upcoming" | "past";
@@ -128,7 +130,8 @@ export default async function EventsPage({
           // The flyers are the archive. Events without one show as type.
           <ul className="mt-10 gap-x-[clamp(1rem,2.6vw,2.75rem)] sm:columns-2 lg:columns-3">
             {events.map((e, i) => {
-              const src = flyerFor(e.image_url);
+              const src = eventPicture(e);
+              const n = e.photo_urls?.length ?? 0;
               return (
                 <li key={e.id} className="mb-12 break-inside-avoid">
                   <Link href={`/events/${e.id}`} className="group block">
@@ -139,10 +142,12 @@ export default async function EventsPage({
                     <h2 className={`break-words group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${src ? "title-md" : "title-lg"}`}>
                       {breakable(shortEventName(e.name))}
                     </h2>
-                    <p className="mt-2 text-lg text-steel-light">
-                      {e.type}
-                      {e.location ? ` at ${e.location}` : ""}
-                    </p>
+                    <p className="mt-2 text-lg text-steel-light">{eventPlace(e)}</p>
+                    {(e.recap || n > 1) && (
+                      <p className="mt-1 text-lg text-accent">
+                        {[e.recap && "Recap", n > 1 && `${n} photos`].filter(Boolean).join(" and ")}
+                      </p>
+                    )}
                   </Link>
                 </li>
               );

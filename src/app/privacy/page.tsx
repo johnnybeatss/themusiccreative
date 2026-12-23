@@ -50,6 +50,10 @@ export default function PrivacyPage() {
             notes you add.
           </li>
           <li>
+            <strong>Partner messages (/partners):</strong> name, organization,
+            email, an optional link, and your message.
+          </li>
+          <li>
             <strong>Track submissions (no longer open):</strong> if you sent us
             music before, we still have the track title, artist name,
             Instagram handle, streaming links, and audio file.
@@ -63,6 +67,11 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p className="mt-2">
+          If you scan a QR code on one of our flyers, we count the scan, and
+          whether someone who scanned it went on to join, RSVP or write to us.
+          The count isn&apos;t tied to your name or your answers.
+        </p>
+        <p className="mt-2">
           We also see anonymous, aggregate visit stats (page views, rough
           location, device type) through Vercel Web Analytics, which does not
           use cookies and does not identify you personally.
@@ -75,6 +84,10 @@ export default function PrivacyPage() {
           <li>To contact you about the club, events, and opportunities you signed up for.</li>
           <li>To review E-Board applications and DJ sign-ups.</li>
           <li>To plan events (like headcounts from RSVPs).</li>
+          <li>
+            To send the emails that go with a form: a welcome when you join, a
+            confirmation when you RSVP, and one reminder before the event.
+          </li>
           <li>To send the weekly update email, if you subscribed.</li>
           <li>To improve the club and the site based on feedback.</li>
         </ul>
@@ -90,7 +103,7 @@ export default function PrivacyPage() {
         <p className="mt-2">We use a few services to run the site:</p>
         <ul>
           <li><strong>Supabase</strong> — stores form submissions and uploaded files.</li>
-          <li><strong>Resend</strong> — manages the weekly email list and sends the emails.</li>
+          <li><strong>Resend</strong> — manages the weekly email list and sends our emails, including confirmations and reminders.</li>
           <li><strong>Vercel</strong> — hosts the site and provides cookieless analytics.</li>
         </ul>
         <p className="mt-2">
@@ -104,9 +117,10 @@ export default function PrivacyPage() {
       <section>
         <h2>Cookies</h2>
         <p className="mt-2">
-          The public site doesn&apos;t use advertising or tracking cookies. The
-          only cookies we set are the ones needed to keep E-Board members
-          signed in to the private E-Board area.
+          The public site doesn&apos;t use advertising cookies. If you scan one
+          of our QR codes, one cookie remembers which code it was for two
+          weeks, so we know which flyers work. The only others keep E-Board
+          members signed in to the private E-Board area.
         </p>
       </section>
 

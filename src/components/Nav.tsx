@@ -17,6 +17,7 @@ const links = [
 const moreLinks = [
   { href: "/collab", label: "Collab board" },
   { href: "/dj-booking", label: "DJ sign-up" },
+  { href: "/partners", label: "Work with us" },
   { href: "/feedback", label: "Feedback" },
 ];
 

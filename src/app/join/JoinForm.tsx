@@ -55,7 +55,7 @@ export default function JoinForm() {
 
   if (justSubmitted) {
     return (
-      <FormDone title="Got it. Talk soon.">Thanks for filling it out. We&apos;ll reach out soon.</FormDone>
+      <FormDone title="Got it. Talk soon.">We&apos;re emailing you what&apos;s coming up next. Come to that one.</FormDone>
     );
   }
 

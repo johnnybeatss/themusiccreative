@@ -4,10 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyRole, canManage } from "@/lib/supabase/role";
-import {
-  uploadContentImage,
-  uploadContentImages,
-} from "@/lib/supabase/uploadContentImage";
+import { uploadContentImage } from "@/lib/supabase/uploadContentImage";
 import { zonedDateTimeToUtcIso, EVENT_TIMEZONE } from "@/lib/eventTimezone";
 
 export type EventFormState = { error: string | null };
@@ -37,22 +34,6 @@ function parseEventForm(formData: FormData) {
   // public input. See supabase/migrations/0031_posh_embed.sql.
   const poshEmbedHtml =
     ((formData.get("posh_embed_html") as string) || "").trim() || null;
-  // Post-event write-up — shows on the event page once it's in the past and
-  // auto-feeds the weekly email's "Last week at TMC" block (0036).
-  const recap = ((formData.get("recap") as string) || "").trim() || null;
-  if (recap && recap.length > 2000) {
-    return { error: "Recap is too long (2000 characters max).", values: null };
-  }
-  // Recap renders as plain text (event page + weekly email). Embed code
-  // pasted here shows up as raw <iframe ...> text — it belongs in the Posh
-  // embed field instead. Found live on "TMC X BMB STUDIOS CAMP" (Oct 11).
-  if (recap && /<\s*(iframe|script|div|a)\b/i.test(recap)) {
-    return {
-      error: "Recap is plain text — that looks like embed code. Paste Posh embed code in the Posh embed field instead.",
-      values: null,
-    };
-  }
-
   if (!name || !rawDate) {
     return { error: "Name and date are required.", values: null };
   }
@@ -76,7 +57,6 @@ function parseEventForm(formData: FormData) {
       description,
       guest_instagram_url: guestInstagramUrl,
       posh_embed_html: poshEmbedHtml,
-      recap,
     },
   } as const;
 }
@@ -106,18 +86,9 @@ export async function createEvent(
   );
   if (imageError) return { error: imageError };
 
-  const newPhotos = (formData.getAll("photos") as File[]).filter(
-    (f) => f && f.size > 0
-  );
-  const { urls: photoUrls, error: photosError } = await uploadContentImages(
-    supabase,
-    newPhotos
-  );
-  if (photosError) return { error: photosError };
-
   const { error: insertError } = await supabase
     .from("events")
-    .insert({ ...values, image_url: imageUrl, photo_urls: photoUrls });
+    .insert({ ...values, image_url: imageUrl });
   if (insertError) return { error: insertError.message };
 
   revalidatePath("/eboard/events");
@@ -155,25 +126,10 @@ export async function updateEvent(
   );
   if (imageError) return { error: imageError };
 
-  // Gallery photos: the form renders one "keep_photo" checkbox (checked by
-  // default) per existing photo, so whatever's still checked on submit is
-  // the surviving set — merge that with any newly uploaded files.
-  const keptPhotos = formData.getAll("keep_photo") as string[];
-  const newPhotos = (formData.getAll("photos") as File[]).filter(
-    (f) => f && f.size > 0
-  );
-  const { urls: newPhotoUrls, error: photosError } = await uploadContentImages(
-    supabase,
-    newPhotos
-  );
-  if (photosError) return { error: photosError };
-  const photoUrls = [...keptPhotos, ...newPhotoUrls];
-
   const { error: updateError } = await supabase
     .from("events")
     .update({
       ...values,
-      photo_urls: photoUrls,
       ...(imageUrl ? { image_url: imageUrl } : {}),
     })
     .eq("id", id);
@@ -181,6 +137,62 @@ export async function updateEvent(
 
   revalidatePath("/eboard/events");
   revalidatePath("/events");
+  return { error: null };
+}
+
+export type RecapResult = { error: string | null };
+
+const MAX_RECAP = 2000;
+const MAX_PHOTOS = 40;
+
+// The write-up and photos for an event that's over (recap/RecapEditor.tsx).
+// Photos are already in storage by now: the browser shrinks them and uploads
+// them itself, because Vercel won't take more than 4.5MB in one request. This
+// saves the list, in order, and clears out any that were taken off.
+//
+// The recap shows as plain text on the event page and in the weekly email's
+// "Last week at TMC" block (0036).
+export async function saveRecap({ eventId, recap, photos }: { eventId: string; recap: string; photos: string[] }): Promise<RecapResult> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "You must be signed in to save a recap." };
+  if (!canManage(await getMyRole())) return { error: "Only owner/admin accounts can save recaps." };
+
+  const text = String(recap ?? "").trim();
+  if (text.length > MAX_RECAP) return { error: `Recap is too long (${MAX_RECAP} characters max).` };
+  // Found live once: Posh embed code pasted here shows up as raw code.
+  if (/<\s*(iframe|script|div|a)\b/i.test(text)) {
+    return { error: "The recap is plain text, and that looks like embed code. Posh code goes in the Posh field when you edit the event." };
+  }
+  if (!Array.isArray(photos) || photos.length > MAX_PHOTOS) return { error: `Keep it to ${MAX_PHOTOS} photos.` };
+  const base = supabase.storage.from("content-photos").getPublicUrl("").data.publicUrl.replace(/\/$/, "");
+  const urls = [...new Set(photos)];
+  const { data: event } = await supabase.from("events").select("photo_urls").eq("id", eventId).maybeSingle();
+  if (!event) return { error: "That event doesn't exist." };
+  const before: string[] = event.photo_urls ?? [];
+  if (!urls.every((u) => typeof u === "string" && (before.includes(u) || u.startsWith(`${base}/recaps/`)))) {
+    return { error: "One of those photos didn't upload right. Take it off and add it again." };
+  }
+
+  const { error } = await supabase
+    .from("events")
+    .update({ recap: text || null, photo_urls: urls })
+    .eq("id", eventId);
+  if (error) return { error: error.message };
+
+  // Only files this page put there. Older ones could be used somewhere else.
+  const gone = before.filter((u) => !urls.includes(u) && u.startsWith(`${base}/recaps/`)).map((u) => u.slice(base.length + 1));
+  if (gone.length > 0) {
+    const { error: removeError } = await supabase.storage.from("content-photos").remove(gone);
+    if (removeError) console.error("Failed to delete recap photos:", removeError.message);
+  }
+
+  revalidatePath("/eboard", "layout");
+  revalidatePath("/events");
+  revalidatePath(`/events/${eventId}`);
+  revalidatePath("/");
   return { error: null };
 }
 

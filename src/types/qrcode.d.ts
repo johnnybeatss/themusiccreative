@@ -10,4 +10,8 @@ declare module "qrcode" {
     color?: { dark?: string; light?: string };
   };
   export function toString(text: string, options?: QRCodeToStringOptions): Promise<string>;
+  export function toBuffer(
+    text: string,
+    options?: { type?: "png"; width?: number; errorCorrectionLevel?: "L" | "M" | "Q" | "H"; margin?: number; color?: { dark?: string; light?: string } }
+  ): Promise<Buffer>;
 }
