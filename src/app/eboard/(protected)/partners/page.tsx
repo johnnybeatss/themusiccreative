@@ -36,7 +36,7 @@ export default async function PartnerInquiriesPage({ searchParams }: { searchPar
           </a>
         )}
       </div>
-      <p className="lede mt-4 text-steel-light">Studios, brands, venues and artists who wrote in from the Work with us page. New ones are marked read as you scroll past them.</p>
+      <p className="lede mt-4 text-steel-light">Studios, brands, venues and artists who wrote in from the Partners page. New ones are marked read as you scroll past them.</p>
       {error ? (
         <p className="mt-8 border-l-4 border-red-400 pl-4">This inbox needs a quick database update first. Run 0056_reminders_qr_partners.sql in Supabase, then refresh.</p>
       ) : total === 0 ? (
