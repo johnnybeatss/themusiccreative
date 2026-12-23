@@ -24,6 +24,7 @@ export default function FormPage({
       <Footage
         drift
         radius={260}
+        mediaClassName="lg:[clip-path:inset(0_2px_0_0)]"
         className="min-h-[70svh] lg:sticky lg:top-0 lg:h-svh lg:self-start"
         media={<Image src={photo} alt="" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" style={{ objectPosition: focus }} />}
       >

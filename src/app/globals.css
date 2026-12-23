@@ -302,16 +302,18 @@
       linear-gradient(90deg, #000 50%, transparent),
       linear-gradient(transparent, #000 9%, #000 88%, transparent);
     mask-composite: intersect;
-    /* A repeat would wrap a one-pixel seam onto the faded side. */
     mask-repeat: no-repeat;
+    /* Blend layers leave a hairline on a fractional edge; cut it off. */
+    clip-path: inset(0 2px);
   }
   .melt-l {
     mask:
       linear-gradient(270deg, #000 50%, transparent),
       linear-gradient(transparent, #000 9%, #000 88%, transparent);
     mask-composite: intersect;
-    /* A repeat would wrap a one-pixel seam onto the faded side. */
     mask-repeat: no-repeat;
+    /* Blend layers leave a hairline on a fractional edge; cut it off. */
+    clip-path: inset(0 2px);
   }
   @media (max-width: 1023px) {
     .melt-r,
