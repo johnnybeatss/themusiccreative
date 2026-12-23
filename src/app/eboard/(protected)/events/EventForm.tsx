@@ -147,21 +147,21 @@ export default function EventForm({
       <div>
         <label className="label">
           <span className="font-semibold text-steel-light">
-            Posh embed (optional)
+            Posh event (optional)
           </span>
           <textarea
             name="posh_embed_html"
-            rows={3}
+            rows={2}
             defaultValue={event?.posh_embed_html ?? ""}
-            placeholder="Paste the embed code from your Posh event's Settings ⚙️ → Embed panel"
+            placeholder="https://posh.vip/e/your-event"
             spellCheck={false}
             className="field font-mono"
           />
         </label>
         <p className="mt-1 text-xs text-steel-light">
-          When set, this replaces the native RSVP form on the event&apos;s
-          public page with Posh ticket checkout. Leave blank to keep using
-          native RSVPs for this event.
+          Paste the event&apos;s Posh link, or its embed code. The page gets an
+          &quot;RSVP on Posh&quot; button in place of our own RSVP form. Leave
+          it blank to take RSVPs here.
         </p>
       </div>
 

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getMyRole, canManage } from "@/lib/supabase/role";
 import { uploadContentImage } from "@/lib/supabase/uploadContentImage";
+import { poshEventUrl } from "@/lib/posh";
 import { zonedDateTimeToUtcIso, EVENT_TIMEZONE } from "@/lib/eventTimezone";
 
 export type EventFormState = { error: string | null };
@@ -28,12 +29,19 @@ function parseEventForm(formData: FormData) {
     ((formData.get("description") as string) || "").trim() || null;
   const guestInstagramUrl =
     ((formData.get("guest_instagram_url") as string) || "").trim() || null;
-  // Posh's own instructions are "copy the code, paste it into your site" —
-  // this is stored and rendered verbatim, no parsing. Only owner/admin can
+  // A Posh link or Posh's embed code, which becomes a button (src/lib/posh.ts).
+  // Anything else is stored and rendered verbatim, no parsing. Only owner/admin can
   // reach this form (canManage() below), so it's trusted markup, not
   // public input. See supabase/migrations/0031_posh_embed.sql.
   const poshEmbedHtml =
     ((formData.get("posh_embed_html") as string) || "").trim() || null;
+  // The organizer link looks right but only opens for whoever runs the event.
+  if (poshEmbedHtml?.includes("posh.vip") && !poshEventUrl(poshEmbedHtml)) {
+    return {
+      error: "That's not the event's public Posh link. It should look like posh.vip/e/your-event.",
+      values: null,
+    };
+  }
   if (!name || !rawDate) {
     return { error: "Name and date are required.", values: null };
   }

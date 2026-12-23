@@ -4,9 +4,10 @@ import PageHead from "@/components/PageHead";
 import Flyer from "@/components/Flyer";
 import PhotoWall from "@/components/PhotoWall";
 import { eventPlace, flyerFor, shortEventName } from "@/lib/flyers";
+import { poshEventUrl } from "@/lib/posh";
 import { eventCardUrl } from "@/lib/shareCards";
 import { notFound } from "next/navigation";
-import { Instagram, Users } from "lucide-react";
+import { ArrowUpRight, Instagram, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/serviceClient";
 import RsvpForm from "./RsvpForm";
@@ -168,9 +169,17 @@ export default async function EventDetailPage({
   const lead = isPast ? photos[0] : undefined;
   const count = isPast ? checkinCount : rsvpCount;
   const showRsvp = !event.posh_embed_html && !isPast;
-  // Once it's over, Posh's checkout is only a dead ticket box in the way of
-  // the photos. Anything else in that field (a video, say) stays.
-  const embed = isPast && event.posh_embed_html?.includes("posh.vip/embed/checkout") ? null : event.posh_embed_html;
+  // Posh events get our own button, until they're over. Anything else in that
+  // field (a video, say) shows as is.
+  const posh = poshEventUrl(event.posh_embed_html);
+  const embed = posh ? null : event.posh_embed_html;
+  const poshButton = (className: string) =>
+    posh && !isPast ? (
+      <a href={posh} target="_blank" rel="noreferrer" className={`key ${className}`}>
+        RSVP on Posh
+        <ArrowUpRight size={18} aria-hidden />
+      </a>
+    ) : null;
 
   return (
     <article>
@@ -191,6 +200,7 @@ export default async function EventDetailPage({
       >
         <p>{formatEventDateTime(event.date)}</p>
         <p className="text-steel-light">{eventPlace(event)}</p>
+        {poshButton("mt-6")}
       </PageHead>
 
       <div className={`wrap grid gap-10 pb-24 lg:gap-16 ${flyer ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
@@ -206,6 +216,8 @@ export default async function EventDetailPage({
             </p>
           )}
           <div className="mt-6 flex flex-wrap items-center gap-3">
+            {/* The flyer puts the one up top off screen on phones. */}
+            {flyer && poshButton("w-full sm:w-auto lg:hidden")}
             {!isPast && <AddToCalendarButton event={event} />}
             <ShareEventButton eventName={event.name} />
             {event.guest_instagram_url && (
