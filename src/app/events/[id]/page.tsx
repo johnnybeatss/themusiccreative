@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
+import Flyer from "@/components/Flyer";
+import { flyerFor } from "@/lib/flyers";
 import { notFound } from "next/navigation";
 import { Instagram, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -157,34 +160,42 @@ export default async function EventDetailPage({
     },
   };
 
+  const flyer = flyerFor(event.image_url);
   const count = isPast ? checkinCount : rsvpCount;
   const showRsvp = !event.posh_embed_html && !isPast;
 
   return (
-    <article className="wrap pb-20 pt-8 sm:pt-12">
+    <article>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
       />
-      <Link href={isPast ? "/events?tab=past" : "/events"} className="link inline-block py-2">
-        All {isPast ? "past " : ""}events
-      </Link>
+      <PageHead
+        photo={event.type === "Showcase" ? "/footage/band.webp" : "/footage/panel.webp"}
+        focus="50% 50%"
+        title={event.name.trim()}
+        long
+        back={
+          <Link href={isPast ? "/events?tab=past" : "/events"} className="link inline-block py-2">
+            All {isPast ? "past " : ""}events
+          </Link>
+        }
+      >
+        <p>{formatEventDateTime(event.date)}</p>
+        <p className="text-steel-light">
+          {event.type}
+          {event.location ? ` at ${event.location}` : ""}
+        </p>
+      </PageHead>
 
-      <div className={`mt-5 grid gap-10 lg:gap-14 ${event.image_url ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
-        {event.image_url && (
+      <div className={`wrap grid gap-10 pb-24 lg:gap-16 ${flyer ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+        {flyer && (
           // Whole flyer, never cropped: the details are printed on it.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={event.image_url} alt={`Flyer for ${event.name.trim()}`} className="w-full max-w-md rounded-md lg:max-w-none" />
+          <Flyer src={flyer} alt={`Flyer for ${event.name.trim()}`} eager className="w-full max-w-md lg:max-w-none" />
         )}
         <div className="min-w-0">
-          <h1 className="title-lg break-words">{event.name.trim()}</h1>
-          <p className="mt-5 text-xl font-semibold">{formatEventDateTime(event.date)}</p>
-          <p className="text-xl text-steel-light">
-            {event.type}
-            {event.location ? ` at ${event.location}` : ""}
-          </p>
           {count > 0 && (
-            <p className="mt-4 inline-flex items-center gap-2 text-lg font-semibold text-accent">
+            <p className="mt-4 inline-flex items-center gap-2 text-lg font-medium text-accent">
               <Users size={20} />
               {count} {count === 1 ? "person" : "people"} {isPast ? "pulled up" : "going"}
             </p>
@@ -236,10 +247,10 @@ export default async function EventDetailPage({
       </div>
 
       {event.photo_urls.length > 0 && (
-        <div className="mt-14 columns-2 gap-3 sm:columns-3">
+        <div className="wrap pb-24 columns-2 gap-3 sm:columns-3">
           {event.photo_urls.map((url) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img loading="lazy" decoding="async" key={url} src={url} alt="" className="mb-3 w-full rounded-md" />
+            <img loading="lazy" decoding="async" key={url} src={url} alt="" className="mb-3 w-full" />
           ))}
         </div>
       )}

@@ -91,7 +91,7 @@ export default function ScratchDisc({ className = "", idle = 14 }: { className?:
   }, [idle]);
 
   return (
-    <div aria-hidden className={`aspect-square ${className}`}>
+    <div aria-hidden className={`aspect-square overflow-hidden rounded-full ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- rotated every frame */}
       <img ref={ref} src={GEAR.cd.src} alt="" draggable={false} className="grab h-full w-full rounded-full" style={{ touchAction: "none" }} />
     </div>

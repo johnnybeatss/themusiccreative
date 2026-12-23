@@ -6,35 +6,38 @@
  * Token NAMES are historical (gold is blue since the Aug 2026 rebrand);
  * renaming means touching every class in the hub for no visible gain.
  *
- * 2027 redesign: same brand colors, new system on top.
- *   - One type family, Archivo. Display is its extended black cut, which
- *     matches the lettering in the logo. Body is the normal width.
- *   - Pages are built from solid color blocks (navy, blue, ivory), not cards.
- *   - Buttons are physical keys: they have an edge and they press down.
- *   - Chrome gear (public/charms) is always something you can grab, never
- *     background decoration.
+ * 2027 "footage" look:
+ *   - Club footage and photos run edge to edge, graded blue. The pointer
+ *     carries a light that shows their real color (components/Footage.tsx).
+ *   - Headlines: Special Gothic Condensed One. Text: Special Gothic.
+ *     .marker (Covered By Your Grace) is only for notes written on things.
+ *   - No boxes. Photos fade into the page, forms are lines on the page.
+ *   - Chrome gear is always something you can grab, never decoration.
  */
 @theme {
-  --color-abyss: #0a0c1c;
-  --color-navy-950: #11142b;
-  --color-navy-900: #1b2042;
-  --color-navy-800: #2b3060;
-  --color-navy-700: #3b4078;
-  --color-steel: #4b4f78;
-  --color-steel-light: #a5a9c9;
-  --color-ivory: #f2e7df;
+  --color-abyss: #070919;
+  --color-navy-950: #070919;
+  --color-navy-900: #10143a;
+  --color-navy-800: #232a5e;
+  --color-navy-700: #3a4386;
+  --color-steel: #525a94;
+  --color-steel-light: #a9b0da;
+  --color-ivory: #eef0ff;
   --color-gold: #2436db;
-  --color-gold-light: #3e50f0;
+  --color-gold-light: #4557ff;
   /* Text-safe blue on navy. --color-gold is for fills only. */
-  --color-accent: #97a1ff;
+  --color-accent: #9aa5ff;
 
-  --font-display: var(--font-archivo), sans-serif;
-  --font-sans: var(--font-archivo), sans-serif;
+  --font-display: var(--font-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-gothic), "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
   html {
     scroll-padding-top: 5rem;
+    color-scheme: dark;
+    background: var(--color-abyss);
+    font-synthesis: none;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled),
@@ -53,121 +56,108 @@
 
 @layer components {
   .font-display {
-    font-weight: 850;
-    font-stretch: 125%;
+    font-weight: 400;
   }
-
-  /* The hub reuses font-display for dense headings and wants less width. */
-  .hub .font-display {
-    font-stretch: 108%;
+  .marker {
+    font-family: var(--font-marker), cursive;
+    font-size: 1.45em;
+    line-height: 1;
   }
 
   .wrap {
     width: 100%;
-    max-width: 76rem;
+    max-width: 96rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    padding-inline: clamp(1.25rem, 3.2vw, 3.25rem);
   }
 
   .title-xl,
   .title-lg,
   .title-md {
     font-family: var(--font-display);
-    font-weight: 850;
-    font-stretch: 125%;
+    font-weight: 400;
     text-wrap: balance;
   }
   .title-xl {
-    font-size: clamp(2.25rem, 7.2vw, 5.75rem);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
+    font-size: clamp(3.75rem, 11vw, 10rem);
+    line-height: 0.86;
+    letter-spacing: -0.012em;
   }
   .title-lg {
-    font-size: clamp(1.75rem, 4.2vw, 3.25rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
+    font-size: clamp(2.6rem, 5.6vw, 5.25rem);
+    line-height: 0.92;
+    letter-spacing: -0.008em;
   }
   .title-md {
-    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.6rem, 2.2vw, 2.1rem);
+    line-height: 1;
   }
   .lede {
-    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-    line-height: 1.5;
-    max-width: 38rem;
+    font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+    line-height: 1.45;
+    max-width: 36rem;
     text-wrap: pretty;
   }
 
-  /* Keys. The darker bottom edge is the side of the key; pressing it
-     travels the full height of that edge. */
+  /* Buttons. --kx/--ky come from components/PointerLight.tsx: the same light
+     that uncovers the footage runs across the button under the pointer. */
   .key {
     --key-face: var(--color-gold);
-    --key-edge: #131e8c;
+    --key-light: #7f8dff;
     --key-text: #fff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.875rem;
-    padding: 0.65rem 1.25rem;
-    border-radius: 5px;
-    background: var(--key-face);
+    min-height: 3rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle 5.5rem at var(--kx, -10rem) var(--ky, 50%), var(--key-light), transparent)
+      var(--key-face);
     color: var(--key-text);
-    font-weight: 650;
-    font-size: 1rem;
+    font-weight: 550;
+    font-size: 1.0625rem;
     line-height: 1.2;
     text-align: center;
-    box-shadow: 0 5px 0 var(--key-edge);
-    margin-bottom: 5px;
-    transition: transform 90ms ease-out, box-shadow 90ms ease-out,
-      background-color 120ms;
+    transition: scale 120ms ease-out;
     user-select: none;
     touch-action: manipulation;
   }
-  .key:hover {
-    transform: translateY(1px);
-    box-shadow: 0 4px 0 var(--key-edge);
-  }
-  .key:active,
-  .key[aria-pressed="true"] {
-    transform: translateY(5px);
-    box-shadow: 0 0 0 var(--key-edge);
+  .key:active {
+    scale: 0.96;
   }
   .key:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    transform: none;
-    box-shadow: 0 5px 0 var(--key-edge);
+    scale: 1;
   }
   .key-ivory {
-    --key-face: #f2e7df;
-    --key-edge: #b3a498;
-    --key-text: #11142b;
+    --key-face: #eef0ff;
+    --key-light: #aab4ff;
+    --key-text: #070919;
   }
   .key-navy {
-    --key-face: #2b3060;
-    --key-edge: #0a0c1c;
-    --key-text: #f2e7df;
+    --key-face: #232a5e;
+    --key-light: #4557ff;
+    --key-text: #eef0ff;
   }
   .key-navy[aria-pressed="true"] {
-    --key-face: #f2e7df;
-    --key-text: #11142b;
+    --key-face: #eef0ff;
+    --key-text: #070919;
   }
   .key-sm {
     min-height: 2.5rem;
-    padding: 0.45rem 0.9rem;
-    font-size: 0.9rem;
-    box-shadow: 0 4px 0 var(--key-edge);
-    margin-bottom: 4px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.975rem;
   }
 
   .link {
     color: var(--color-accent);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
     text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     transition: text-decoration-color 120ms;
   }
@@ -175,7 +165,7 @@
     text-decoration-color: currentColor;
   }
 
-  /* Ivory surfaces. Re-pointing the tokens flips every utility inside,
+  /* Real paper: tickets, passes, the menu. Not for page sections. Re-pointing the tokens flips every utility inside,
      so shared components work on both backgrounds. */
   .paper {
     --color-ivory: #11142b;
@@ -196,83 +186,145 @@
     color: #f2e7df;
   }
 
+  /* Forms sit straight on the page: a line to write on, no box. */
   .sheet {
-    border-radius: 6px;
-    padding: clamp(1.25rem, 3vw, 2.25rem);
+    min-width: 0;
   }
   .label {
     display: block;
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-weight: 500;
+    font-size: 1.0625rem;
     color: var(--color-ivory);
   }
   .field {
     display: block;
     width: 100%;
-    min-height: 2.875rem;
-    margin-top: 0.4rem;
-    padding: 0.6rem 0.8rem;
-    border-radius: 5px;
-    border: 2px solid var(--color-navy-800);
-    background: var(--color-navy-950);
+    min-height: 3rem;
+    margin-top: 0.15rem;
+    padding: 0.6rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-steel);
+    border-radius: 0;
+    background: transparent;
     color: var(--color-ivory);
-    font-size: 1rem;
+    font-size: 1.1875rem;
     font-weight: 400;
-    transition: border-color 120ms;
+    transition: border-color 120ms, box-shadow 120ms;
   }
   .field::placeholder {
     color: var(--color-steel-light);
-    opacity: 0.85;
+    opacity: 0.75;
+  }
+  .field:hover {
+    border-color: var(--color-steel-light);
   }
   .field:focus {
     outline: none;
-    border-color: #2436db;
+    border-color: var(--color-accent);
+    box-shadow: 0 1px 0 var(--color-accent);
+  }
+  .field option {
+    background: #10143a;
+    color: #eef0ff;
   }
   .file {
     display: block;
     width: 100%;
-    margin-top: 0.4rem;
-    font-size: 0.95rem;
+    margin-top: 0.6rem;
+    font-size: 1rem;
     font-weight: 400;
     color: var(--color-steel-light);
   }
   .file::file-selector-button {
     margin-right: 0.8rem;
-    padding: 0.6rem 1rem;
+    padding: 0.6rem 1.1rem;
     border: 0;
-    border-radius: 5px;
-    background: #2b3060;
-    color: #f2e7df;
-    font-weight: 600;
+    border-radius: 999px;
+    background: #232a5e;
+    color: #eef0ff;
+    font: inherit;
+    font-weight: 500;
     cursor: pointer;
   }
 
-  /* Radio/checkbox options drawn as pads that stay down when picked. */
+  /* Radio/checkbox options and filters. */
   .pad {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    padding: 0.5rem 0.95rem;
-    border-radius: 5px;
-    background: var(--color-navy-950);
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--color-navy-700);
     color: var(--color-ivory);
-    font-size: 0.95rem;
-    font-weight: 550;
-    box-shadow: 0 4px 0 var(--color-navy-800);
-    margin-bottom: 4px;
+    font-size: 1rem;
+    font-weight: 450;
     cursor: pointer;
-    transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+    transition: background-color 120ms, color 120ms;
+  }
+  .pad:hover {
+    background: var(--color-navy-800);
   }
   .pad:has(:checked),
   .pad[aria-current="page"] {
-    transform: translateY(4px);
-    box-shadow: 0 0 0 var(--color-navy-800);
-    background: #2436db;
-    color: #fff;
+    box-shadow: none;
+    background: #eef0ff;
+    color: #070919;
   }
   .pad:has(:focus-visible) {
     outline: 3px solid var(--color-accent);
     outline-offset: 3px;
+  }
+
+  /* Footage (components/Footage.tsx). Two layers grade it blue; both have a
+     hole at the light. */
+  .footage-grade,
+  .footage-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask: radial-gradient(
+      circle var(--r, 300px) at var(--x, 70%) var(--y, 40%),
+      transparent 25%,
+      #000 100%
+    );
+  }
+  .footage-grade {
+    background: #1c2cff;
+    mix-blend-mode: color;
+  }
+  .footage-shade {
+    background: #3a49d0;
+    mix-blend-mode: multiply;
+  }
+  /* Photos melt into the page instead of ending in an edge. */
+  .melt-r {
+    mask:
+      linear-gradient(90deg, #000 50%, transparent),
+      linear-gradient(transparent, #000 9%, #000 88%, transparent);
+    mask-composite: intersect;
+    /* A repeat would wrap a one-pixel seam onto the faded side. */
+    mask-repeat: no-repeat;
+  }
+  .melt-l {
+    mask:
+      linear-gradient(270deg, #000 50%, transparent),
+      linear-gradient(transparent, #000 9%, #000 88%, transparent);
+    mask-composite: intersect;
+    /* A repeat would wrap a one-pixel seam onto the faded side. */
+    mask-repeat: no-repeat;
+  }
+  @media (max-width: 1023px) {
+    .melt-r,
+    .melt-l {
+      mask: linear-gradient(transparent, #000 14%, #000 62%, transparent) no-repeat;
+    }
+  }
+
+  .no-bar {
+    scrollbar-width: none;
+  }
+  .no-bar::-webkit-scrollbar {
+    display: none;
   }
 
   .grab {
@@ -329,6 +381,30 @@
     border-radius: 3px;
     background: #f2e7df;
   }
+}
+
+/* The scrubber in BattleWeek: an invisible native range on top of the CD. */
+.cd-range {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+}
+.cd-range:active {
+  cursor: grabbing;
+}
+.cd-range::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--cd);
+  height: var(--cd);
+}
+.cd-range::-moz-range-thumb {
+  width: var(--cd);
+  height: var(--cd);
+  border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

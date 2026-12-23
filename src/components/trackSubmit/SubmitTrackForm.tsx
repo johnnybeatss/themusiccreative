@@ -126,7 +126,7 @@ export default function SubmitTrackForm({
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="paper sheet relative space-y-5"
+      className="sheet relative space-y-5"
     >
       <HoneypotFields />
       <fieldset>

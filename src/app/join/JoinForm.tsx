@@ -63,7 +63,7 @@ export default function JoinForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="paper sheet relative space-y-12"
+      className="sheet relative space-y-12"
     >
       <HoneypotFields />
       <div className="space-y-5">

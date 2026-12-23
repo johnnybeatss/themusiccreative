@@ -56,7 +56,7 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
 
   if (result) {
     return (
-      <div role="status" className="blue sheet">
+      <div role="status">
         <p className="title-lg">{result.already ? "You already checked in." : "You're checked in."}</p>
         <p className="mt-3 text-lg">
           That&apos;s {result.total} event{result.total === 1 ? "" : "s"} for you this school year. Enjoy {eventName}.
@@ -69,7 +69,7 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
-    <form onSubmit={handleSubmit} className="paper sheet relative space-y-5">
+    <form onSubmit={handleSubmit} className="sheet relative space-y-5">
       {remembered && (
         <p className="text-sm text-steel-light">
           Welcome back, {form.firstName}.{" "}

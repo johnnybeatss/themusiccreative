@@ -38,7 +38,7 @@ export default function RsvpForm({ eventId }: { eventId: string }) {
     <form
       ref={formRef}
       action={formAction}
-      className="paper sheet relative space-y-5"
+      className="sheet relative space-y-5"
     >
       <HoneypotFields />
       <input type="hidden" name="event_id" value={eventId} />

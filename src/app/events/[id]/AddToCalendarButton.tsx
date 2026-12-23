@@ -159,7 +159,7 @@ export default function AddToCalendarButton({
         <ChevronDown size={12} />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-10 mt-2 w-44 overflow-hidden rounded-md bg-navy-800 shadow-xl">
+        <div className="absolute left-0 top-full z-10 mt-2 w-44 overflow-hidden bg-navy-800 shadow-xl">
           <button
             type="button"
             onClick={handleGoogle}

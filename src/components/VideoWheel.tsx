@@ -11,9 +11,9 @@ export type FeedVideo = {
   instagram_url: string;
 };
 
-const CARD_W = 270;
-const CARD_H = 400;
-const GAP = 16;
+const CARD_W = 300;
+const CARD_H = 480;
+const GAP = 20;
 // Auto-drift speed, in px/sec — slow enough to read as ambient motion, not a scroller.
 const DRIFT_SPEED = 18;
 // Repeat the set enough times that a full drag never runs out of cards to
@@ -220,10 +220,10 @@ export default function VideoWheel({ videos }: { videos: FeedVideo[] }) {
               // Dragging past a card shouldn't open it.
               onClick={(e) => movedRef.current && e.preventDefault()}
             >
-              <div className="overflow-hidden rounded-md bg-navy-900" style={{ height: CARD_H }}>
+              <div className="overflow-hidden bg-navy-900" style={{ height: CARD_H }}>
                 <VideoCard video={v} observer={observerRef.current} />
               </div>
-              <p className="mt-3 line-clamp-2 pr-2 font-medium">{v.caption}</p>
+              <p className="mt-3 line-clamp-2 pr-2 text-lg leading-snug">{v.caption}</p>
             </a>
           ))}
         </motion.div>

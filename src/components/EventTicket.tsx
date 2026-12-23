@@ -48,15 +48,15 @@ export default function EventTicket({ event }: { event: NextEvent }) {
 
   return (
     <div className="flex flex-col md:flex-row">
-      <Link href={href} className="paper min-w-0 flex-1 rounded-md p-6 sm:p-9">
+      <Link href={href} className="paper min-w-0 flex-1 p-6 sm:p-10">
         <h2 className="title-lg break-words">{event.name.trim()}</h2>
-        <p className="mt-4 text-lg font-semibold">{when}</p>
+        <p className="mt-4 text-lg font-medium">{when}</p>
         {event.location && <p className="text-lg text-steel-light">{event.location}</p>}
         <div className="mt-7 flex min-h-16 gap-7">
           {left
             ? left.map(([n, unit]) => (
                 <p key={unit} className="leading-none">
-                  <span className="font-display text-4xl tabular-nums text-accent sm:text-5xl">{n}</span>
+                  <span className="font-display text-5xl tabular-nums text-accent sm:text-7xl">{n}</span>
                   <span className="mt-1.5 block text-sm text-steel-light">{unit}</span>
                 </p>
               ))
@@ -74,7 +74,7 @@ export default function EventTicket({ event }: { event: NextEvent }) {
           animate(y, 260, { duration: 0.35, onComplete: () => router.push(href) });
         }}
         style={{ x, y, rotate, transformOrigin: "0 0" }}
-        className="grab pan-y paper relative rounded-md border-t-[3px] border-dashed border-t-navy-700 md:w-56 md:border-l-[3px] md:border-t-0 md:border-l-navy-700"
+        className="grab pan-y paper relative border-t-[3px] border-dashed border-t-navy-700 md:w-56 md:border-l-[3px] md:border-t-0 md:border-l-navy-700"
       >
         <Link href={href} draggable={false} className="flex h-full items-center justify-center p-6 text-center">
           <span className="title-md text-accent">

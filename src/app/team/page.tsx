@@ -4,6 +4,7 @@ import TeamGrid, { type TeamMember } from "@/components/TeamGrid";
 import { pageOpenGraph } from "@/lib/pageMetadata";
 import PageHead from "@/components/PageHead";
 import Link from "next/link";
+import Bleed from "@/components/Bleed";
 
 const TITLE = "Meet The E-Board";
 const DESCRIPTION =
@@ -40,27 +41,23 @@ export default async function TeamPage() {
 
   return (
     <>
-      <PageHead title="The E-Board" gear="speaker" gearHeight={240} tilt={5}>
+      <PageHead photo="/footage/workshop.webp" focus="50% 40%" title="The E-Board" gear="speaker" gearHeight={240} tilt={5}>
         <p>The people who book the rooms, run the workshops and answer your DMs.</p>
       </PageHead>
-      <div className="wrap pb-20">
+      <div className="wrap pb-24 pt-6 lg:pb-40">
         {members.length === 0 ? (
           <p className="text-lg text-steel-light">The team page is being updated. Check back soon.</p>
         ) : (
           <TeamGrid members={members} />
         )}
       </div>
-      <section className="blue">
-        <div className="wrap flex flex-wrap items-center justify-between gap-6 py-14 sm:py-16">
-          <div>
-            <h2 className="title-lg">There&apos;s a pass with your name on it</h2>
-            <p className="mt-3 text-lg">We&apos;re always looking for people to help run the club.</p>
-          </div>
-          <Link href="/join-team" className="key key-ivory">
-            Apply to join the team
-          </Link>
-        </div>
-      </section>
+      <Bleed photo="/footage/laptop.webp" alt="Two people around a DJ controller at a workshop">
+        <h2 className="title-lg">There&apos;s room for one more</h2>
+        <p className="lede mt-5 text-steel-light">We&apos;re always looking for people to help run the club.</p>
+        <Link href="/join-team" className="key mt-7">
+          Apply to join the team
+        </Link>
+      </Bleed>
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Instagram } from "lucide-react";
 import NewsletterForm from "./NewsletterForm";
-import StretchWord from "./play/StretchWord";
+import Image from "next/image";
 
 const INSTAGRAM_URL = "https://instagram.com/themusiccreativefiu";
 
@@ -27,15 +27,16 @@ const groups = [
 
 export default function Footer() {
   return (
-    <footer className="overflow-hidden bg-abyss">
-      <div className="wrap grid gap-12 py-14 lg:grid-cols-[5fr_7fr]">
+    <footer className="relative z-10 overflow-hidden bg-gold">
+      <div className="wrap grid gap-x-16 gap-y-12 pb-14 pt-16 lg:grid-cols-[5fr_6fr]">
         <div>
+          <Image src="/logo-white.webp" alt="" width={1267} height={530} sizes="320px" className="-ml-2 mb-8 w-72" />
           <NewsletterForm />
           <a
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noreferrer"
-            className="mt-6 inline-flex items-center gap-2 py-1 font-semibold hover:text-accent"
+            className="mt-6 inline-flex items-center gap-2 py-1 font-medium hover:underline"
           >
             <Instagram size={20} />
             @themusiccreativefiu
@@ -46,7 +47,7 @@ export default function Footer() {
             <ul key={i}>
               {g.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="block py-1.5 font-medium text-ivory hover:text-accent">
+                  <Link href={l.href} className="block py-1.5 font-medium text-lg text-ivory hover:underline">
                     {l.label}
                   </Link>
                 </li>
@@ -55,10 +56,7 @@ export default function Footer() {
           ))}
         </nav>
       </div>
-      <div className="wrap">
-        <StretchWord text="The Music Creative" className="cursor-ew-resize text-[clamp(1.6rem,8.1vw,6.9rem)] leading-none tracking-[-0.04em] text-gold-light" />
-      </div>
-      <div className="wrap flex flex-wrap justify-between gap-x-6 gap-y-2 py-7 text-sm text-steel-light">
+      <div className="wrap flex flex-wrap justify-between gap-x-6 gap-y-2 py-7 text-ivory/80">
         <p>&copy; {new Date().getFullYear()} The Music Creative @ FIU</p>
         <p className="flex gap-5">
           <Link href="/privacy" className="hover:text-ivory">

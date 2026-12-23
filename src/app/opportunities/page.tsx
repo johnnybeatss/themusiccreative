@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getMiamiMusicEvents } from "@/lib/miamiMusicEvents";
 import { pageOpenGraph } from "@/lib/pageMetadata";
 import { easternToday, formatMiamiEventDate } from "@/lib/eventTimezone";
+import Bleed from "@/components/Bleed";
 import PageHead from "@/components/PageHead";
 import Link from "next/link";
 
@@ -93,28 +94,28 @@ export default async function OpportunitiesPage() {
 
   return (
     <>
-      <PageHead title="Opportunities" gear="headphones" gearHeight={240}>
+      <PageHead photo="/footage/panel2.webp" focus="50% 60%" title="Opportunities" gear="headphones" gearHeight={240}>
         <p>Internships, contests, gigs and rooms worth being in. We post what we find.</p>
       </PageHead>
 
-      <div className="wrap pb-16">
+      <div className="wrap pb-16 pt-6">
         {opportunities.length === 0 ? (
-          <div className="rounded-md bg-navy-900 p-6 sm:p-9">
-            <p className="title-md">No open listings today.</p>
+          <div>
+            <p className="title-lg">No open listings today.</p>
             <p className="lede mt-3 text-steel-light">
               Listings come down once their deadline passes. Check back, or tell us about one we should post.
             </p>
           </div>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {opportunities.map((o, i) => (
-              <li key={o.id} className="flex flex-col overflow-hidden rounded-md bg-navy-900">
+              <li key={o.id} className="flex flex-col">
                 {o.image_url && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img loading={i < 3 ? "eager" : "lazy"} decoding="async" src={o.image_url} alt="" className="aspect-[16/9] w-full object-cover" />
                 )}
-                <div className="flex flex-1 flex-col items-start p-5">
-                  <h2 className="text-xl font-bold leading-snug">{o.title}</h2>
+                <div className="flex flex-1 flex-col items-start pt-4">
+                  <h2 className="title-md">{o.title}</h2>
                   {o.type !== "Other" && <p className="mt-1.5 text-steel-light">{o.type}</p>}
                   {o.contact_link && (
                     <div className="mt-auto pt-5">
@@ -130,26 +131,24 @@ export default async function OpportunitiesPage() {
         )}
       </div>
 
-      <div className="grid md:grid-cols-2">
-        <section className="blue px-[clamp(1.25rem,4vw,3rem)] py-14 sm:py-20">
-          <div className="mx-auto max-w-md">
-            <h2 className="title-lg">DJ one of our events</h2>
-            <p className="mt-4 text-lg">We book from a running list of DJs. Get on it and we&apos;ll call when the night fits.</p>
-            <Link href="/dj-booking" className="key key-ivory mt-7">
-              Sign up to DJ
-            </Link>
-          </div>
-        </section>
-        <section className="paper px-[clamp(1.25rem,4vw,3rem)] py-14 sm:py-20">
-          <div className="mx-auto max-w-md">
-            <h2 className="title-lg">Find someone to make music with</h2>
-            <p className="mt-4 text-lg">Producers, artists, songwriters and DJs post what they&apos;re looking for.</p>
-            <Link href="/collab" className="key mt-7">
-              Open the collab board
-            </Link>
-          </div>
-        </section>
-      </div>
+      <Bleed photo="/footage/hands.webp" alt="Hands on a DJ mixer" focus="40% 50%">
+        <h2 className="title-lg">DJ one of our events</h2>
+        <p className="lede mt-5 text-steel-light">
+          We book from a running list of DJs. Get on it and we&apos;ll call when the night fits.
+        </p>
+        <Link href="/dj-booking" className="key mt-7">
+          Sign up to DJ
+        </Link>
+      </Bleed>
+      <Bleed photo="/footage/guitar.webp" alt="Someone playing guitar at Studio 24" flip>
+        <h2 className="title-lg">Find someone to make music with</h2>
+        <p className="lede mt-5 text-steel-light">
+          Producers, artists, songwriters and DJs post what they&apos;re looking for.
+        </p>
+        <Link href="/collab" className="key mt-7">
+          Open the collab board
+        </Link>
+      </Bleed>
 
       {miamiEvents.length > 0 && (
         <section className="wrap py-16 sm:py-24">
@@ -161,9 +160,9 @@ export default async function OpportunitiesPage() {
                 <a href={e.url} target="_blank" rel="noreferrer" className="group block">
                   {e.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img loading="lazy" decoding="async" src={e.imageUrl} alt="" className="aspect-[16/9] w-full rounded-md object-cover" />
+                    <img loading="lazy" decoding="async" src={e.imageUrl} alt="" className="aspect-[16/9] w-full object-cover" />
                   )}
-                  <h3 className="mt-3.5 text-lg font-bold leading-snug group-hover:underline">{e.name}</h3>
+                  <h3 className="title-md mt-4 group-hover:underline">{e.name}</h3>
                   <p className="mt-1 text-steel-light">
                     {formatMiamiEventDate(e.date)}
                     {e.venue ? `, ${e.venue}` : ""}

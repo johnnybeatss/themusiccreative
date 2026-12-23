@@ -60,7 +60,7 @@ export default function NewsletterForm() {
       <label htmlFor="newsletter-email" className="label">
         Get the week&apos;s events by email
       </label>
-      <div className="mt-1 flex items-end gap-2">
+      <div className="mt-1 flex items-end gap-4">
         <input
           id="newsletter-email"
           type="email"
@@ -68,14 +68,14 @@ export default function NewsletterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@email.com"
-          className="field"
+          className="field !border-ivory/60 placeholder:!text-ivory/70 focus:!border-ivory focus:!shadow-[0_1px_0_#eef0ff]"
         />
-        <button type="submit" disabled={status === "sending"} className="key shrink-0 !mb-0 -translate-y-[5px] hover:!-translate-y-1 active:!translate-y-0">
+        <button type="submit" disabled={status === "sending"} className="key key-ivory shrink-0">
           {status === "sending" ? "Adding..." : "Sign up"}
         </button>
       </div>
       {status === "error" && (
-        <p role="alert" className="mt-2 text-sm text-red-400">
+        <p role="alert" className="mt-2 text-ivory">
           {error}
         </p>
       )}

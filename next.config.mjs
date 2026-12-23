@@ -15,6 +15,17 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // Event flyers are uploaded as multi-megabyte PNGs, so they go through the
+  // optimizer. Uploads get a fresh UUID name, so a cached copy is never stale.
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/content-photos/**",
+      },
+    ],
+  },
   async redirects() {
     // Pages retired in the 2027 redesign.
     return [

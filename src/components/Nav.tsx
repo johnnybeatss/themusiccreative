@@ -64,22 +64,35 @@ export default function Nav() {
     };
   }, [moreOpen]);
 
+  // Clear over the footage, solid once the page moves under it.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const read = () => setScrolled(window.scrollY > (pathname === "/" ? window.innerHeight * 0.6 : 40));
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, [pathname]);
+  const solid = scrolled || menuOpen;
+
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const item =
-    "rounded-[5px] px-3 py-2 font-medium text-ivory transition-colors hover:bg-navy-800 data-[active=true]:bg-ivory data-[active=true]:text-abyss";
+    "py-2 text-ivory underline decoration-transparent decoration-2 underline-offset-[0.4em] transition-colors hover:decoration-accent data-[active=true]:decoration-ivory";
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-abyss">
+      <header className={`sticky top-0 z-50 transition-colors duration-300 ${solid ? "bg-abyss" : ""}`}>
         <nav aria-label="Main" className="wrap flex h-16 items-center gap-2 sm:gap-4">
-          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="The Music Creative, home">
-            <Image src="/logo-rebrand.png" alt="" width={44} height={44} priority />
-            <span className="font-display text-[0.82rem] leading-none sm:text-base tracking-tight text-ivory lg:hidden xl:inline">
-              The Music Creative
-            </span>
+          {/* The home hero already has the logo at full size, so there it only
+              shows up once you've scrolled past it. */}
+          <Link
+            href="/"
+            aria-label="The Music Creative, home"
+            className={`-ml-2 shrink-0 transition-opacity duration-300 ${pathname === "/" && !solid ? "opacity-0 focus-visible:opacity-100" : ""}`}
+          >
+            <Image src="/logo-white.webp" alt="" width={1267} height={530} sizes="140px" priority className="h-13 w-auto" />
           </Link>
 
-          <ul className="ml-auto hidden items-center gap-1 lg:flex">
+          <ul className="ml-auto hidden items-center gap-6 lg:flex">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
@@ -104,13 +117,13 @@ export default function Nav() {
                 <ChevronDown size={16} className={`transition-transform ${moreOpen ? "rotate-180" : ""}`} />
               </button>
               {moreOpen && (
-                <ul className="paper absolute right-0 top-full z-50 mt-2 w-52 rounded-md p-1.5 shadow-xl">
+                <ul className="paper absolute right-0 top-full z-50 mt-1 w-52 -rotate-1 p-2 shadow-xl">
                   {moreLinks.map((l) => (
                     <li key={l.href}>
                       <Link
                         href={l.href}
                         aria-current={isActive(l.href) ? "page" : undefined}
-                        className="block rounded-[5px] px-3 py-2.5 font-medium hover:bg-navy-800 aria-[current=page]:bg-gold aria-[current=page]:text-white"
+                        className="block px-3 py-2.5 font-medium underline decoration-transparent decoration-2 underline-offset-[0.35em] hover:decoration-gold aria-[current=page]:decoration-gold"
                       >
                         {l.label}
                       </Link>
@@ -125,12 +138,12 @@ export default function Nav() {
               </Link>
             </li>
             <li>
-              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className={`block ${item} !px-2.5`}>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="block p-2 hover:text-accent">
                 <Instagram size={20} />
               </a>
             </li>
           </ul>
-          <Link href="/join" className="key key-sm ml-auto mt-1 lg:ml-2">
+          <Link href="/join" className="key key-sm ml-auto lg:ml-2">
             Join
           </Link>
           <button
@@ -148,12 +161,12 @@ export default function Nav() {
       {/* Sibling of <header>, not nested: a fixed overlay inside a sticky
           parent has rendering quirks on iOS Safari. */}
       {menuOpen && (
-        <div className="blue fixed inset-0 top-16 z-40 overflow-y-auto lg:hidden">
+        <div className="fixed inset-0 top-16 bg-abyss z-40 overflow-y-auto lg:hidden">
           <nav aria-label="Menu" className="wrap flex min-h-full flex-col justify-between gap-10 py-8">
             <ul>
               {links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className="title-lg block py-2 aria-[current=page]:underline">
+                  <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className="title-xl block py-1 aria-[current=page]:text-gold-light">
                     {l.label}
                   </Link>
                 </li>
@@ -163,13 +176,13 @@ export default function Nav() {
               <ul className="grid grid-cols-2 gap-x-6">
                 {[...moreLinks, { href: "/eboard", label: "E-Board" }].map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="block py-2.5 text-lg font-semibold">
+                    <Link href={l.href} className="block py-2.5 text-lg font-medium">
                       {l.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="block py-2.5 text-lg font-semibold">
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="block py-2.5 text-lg font-medium">
                     Instagram
                   </a>
                 </li>

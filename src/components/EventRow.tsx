@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Flyer from "./Flyer";
+import { flyerFor } from "@/lib/flyers";
 import { formatEventDateTime } from "@/lib/eventTimezone";
 
 export type EventRowData = {
@@ -13,36 +15,24 @@ export type EventRowData = {
 const et = (iso: string, opts: Intl.DateTimeFormatOptions) =>
   new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", ...opts });
 
-// Date first, because that's what people scan for. The flyer is a small
-// square: many events use the club logo, so it can't carry the row.
+// Date first, because that's what people scan for, then the whole flyer.
 export default function EventRow({ event: e, eager }: { event: EventRowData; eager?: boolean }) {
+  const src = flyerFor(e.image_url);
   return (
-    <Link
-      href={`/events/${e.id}`}
-      className="group grid grid-cols-[4.5rem_1fr] items-center gap-x-5 rounded-md bg-navy-900 p-4 transition-colors hover:bg-gold sm:grid-cols-[6.5rem_1fr_8rem] sm:gap-x-8 sm:p-5"
-    >
-      <p className="text-center leading-none">
-        <span className="block text-lg font-semibold text-steel-light group-hover:text-white">{et(e.date, { month: "short" })}</span>
-        <span className="font-display mt-1 block text-4xl tabular-nums tracking-tight sm:text-6xl">{et(e.date, { day: "numeric" })}</span>
+    <Link href={`/events/${e.id}`} className="group grid grid-cols-[5rem_1fr] items-start gap-x-5 gap-y-5 sm:grid-cols-[9rem_1fr_15rem] sm:gap-x-10">
+      <p className="leading-none">
+        <span className="marker block text-accent">{et(e.date, { month: "short" })}</span>
+        <span className="font-display block text-6xl leading-[0.9] tabular-nums sm:text-9xl sm:leading-[0.85]">{et(e.date, { day: "numeric" })}</span>
       </p>
       <div className="min-w-0">
-        <h2 className="title-md break-words">{e.name.trim()}</h2>
-        <p className="mt-2 text-steel-light group-hover:text-white">{formatEventDateTime(e.date)}</p>
-        <p className="text-steel-light group-hover:text-white">
+        <h2 className="title-lg break-words group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[0.12em]">{e.name.trim()}</h2>
+        <p className="mt-4 text-lg">{formatEventDateTime(e.date)}</p>
+        <p className="text-lg text-steel-light">
           {e.type}
           {e.location ? ` at ${e.location}` : ""}
         </p>
       </div>
-      {e.image_url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          loading={eager ? "eager" : "lazy"}
-          decoding="async"
-          src={e.image_url}
-          alt=""
-          className="hidden aspect-square w-32 rounded-[4px] object-cover object-top sm:block"
-        />
-      )}
+      {src && <Flyer src={src} eager={eager} className="col-start-2 w-full max-w-60 sm:col-start-3" />}
     </Link>
   );
 }

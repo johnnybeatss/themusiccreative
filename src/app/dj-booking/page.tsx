@@ -20,9 +20,11 @@ export const metadata: Metadata = {
 export default function DjBookingPage() {
   return (
     <FormPage
+      photo="/footage/hands.webp"
+      focus="40% 50%"
       title="DJ for us"
       intro={<p>Want to DJ one of our events? Get on the list and we&apos;ll reach out when a night fits your sound.</p>}
-      aside={<ScratchDisc className="w-full max-w-sm" />}
+      aside={<ScratchDisc className="w-56 xl:w-72" />}
     >
       <DjBookingForm />
     </FormPage>

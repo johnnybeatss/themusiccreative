@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { pageOpenGraph } from "@/lib/pageMetadata";
 import PageHead from "@/components/PageHead";
 import { upcomingCutoffIso } from "@/lib/eventTimezone";
+import Flyer from "@/components/Flyer";
+import { flyerFor, shortEventName } from "@/lib/flyers";
 import EventRow from "@/components/EventRow";
 
 const TITLE = "Events";
@@ -90,17 +92,17 @@ export default async function EventsPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
       )}
-      <PageHead title={tab === "past" ? "Past events" : "Events"} gear="mic-vintage" gearHeight={250}>
+      <PageHead photo="/footage/panel.webp" focus="50% 55%" title={tab === "past" ? "Past events" : "Events"} gear="mic-vintage" gearHeight={250}>
         <p>Workshops, studio camps, showcases and meetups.</p>
       </PageHead>
-      <div className="wrap pb-20">
+      <div className="wrap pb-24 pt-6">
         <nav aria-label="Event filter" className="flex gap-2">
           {(["upcoming", "past"] as const).map((t) => (
             <Link
               key={t}
               href={t === "past" ? "/events?tab=past" : "/events"}
               aria-current={tab === t ? "page" : undefined}
-              className="pad !bg-navy-800 aria-[current=page]:!bg-gold"
+              className="pad"
             >
               {t === "past" ? "Past" : "Upcoming"}
             </Link>
@@ -108,7 +110,7 @@ export default async function EventsPage({
         </nav>
         {events.length === 0 ? (
           <div className="mt-10">
-            <p className="title-md">
+            <p className="title-lg">
               {tab === "past" ? "No past events yet." : "Nothing on the calendar right now."}
             </p>
             {tab === "upcoming" && (
@@ -121,8 +123,32 @@ export default async function EventsPage({
               </p>
             )}
           </div>
+        ) : tab === "past" ? (
+          // The flyers are the archive. Events without one show as type.
+          <ul className="mt-10 gap-x-[clamp(1rem,2.6vw,2.75rem)] sm:columns-2 lg:columns-3">
+            {events.map((e, i) => {
+              const src = flyerFor(e.image_url);
+              return (
+                <li key={e.id} className="mb-12 break-inside-avoid">
+                  <Link href={`/events/${e.id}`} className="group block">
+                    {src && <Flyer src={src} eager={i < 3} className="mb-4 w-full transition-transform duration-300 ease-out group-hover:-translate-y-1.5" />}
+                    <p className="marker text-accent">
+                      {new Date(e.date).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" })}
+                    </p>
+                    <h2 className={`break-words group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${src ? "title-md" : "title-lg"}`}>
+                      {shortEventName(e.name)}
+                    </h2>
+                    <p className="mt-2 text-lg text-steel-light">
+                      {e.type}
+                      {e.location ? ` at ${e.location}` : ""}
+                    </p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         ) : (
-          <ul className="mt-8 space-y-3">
+          <ul className="mt-8 space-y-12">
             {events.map((e, i) => (
               <li key={e.id}>
                 <EventRow event={e} eager={i < 3} />

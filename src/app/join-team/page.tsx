@@ -20,6 +20,8 @@ export const metadata: Metadata = {
 export default function JoinTeamPage() {
   return (
     <FormPage
+      photo="/footage/workshop.webp"
+      focus="50% 40%"
       title="Help run the club"
       intro={
         <p>

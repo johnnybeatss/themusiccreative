@@ -26,16 +26,16 @@ const CALENDAR_EMBED_URL =
 export default function CalendarPage() {
   return (
     <>
-      <PageHead title="Calendar" gear="cd" gearHeight={210}>
+      <PageHead photo="/footage/mixer.webp" focus="50% 60%" title="Calendar" gear="cd" gearHeight={210}>
         <p>Every meeting and event, in one place.</p>
       </PageHead>
       <div className="wrap pb-20">
         {/* Google renders the grid in its own light theme and can't be
-            recolored, so it sits on an ivory sheet instead of navy. */}
-        <div className="paper overflow-hidden rounded-md p-3 sm:p-5">
+            recolored, so it stays a sheet of white paper. */}
+        <div className="overflow-hidden bg-white">
           <iframe
             src={CALENDAR_EMBED_URL}
-            className="block h-[600px] w-full rounded-[4px] border-0"
+            className="block h-[640px] w-full border-0"
             title="The Music Creative @ FIU calendar"
           />
         </div>

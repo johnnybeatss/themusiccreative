@@ -11,7 +11,7 @@ export default function FormDone({ title, children }: { title: string; children:
     ref.current?.scrollIntoView({ block: "center" });
   }, []);
   return (
-    <div ref={ref} tabIndex={-1} role="status" className="blue sheet outline-none">
+    <div ref={ref} tabIndex={-1} role="status" className="outline-none">
       <p className="title-lg">{title}</p>
       <div className="mt-3 text-lg">{children}</div>
     </div>

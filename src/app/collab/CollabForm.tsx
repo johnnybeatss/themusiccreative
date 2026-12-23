@@ -21,7 +21,7 @@ export default function CollabForm() {
   }
 
   return (
-    <form action={formAction} className="paper sheet relative space-y-5">
+    <form action={formAction} className="sheet relative space-y-5">
       <HoneypotFields />
       <h2 className="title-lg">Post a collab</h2>
       <div className="grid gap-3 sm:grid-cols-2">

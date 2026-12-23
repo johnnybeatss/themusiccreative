@@ -21,6 +21,8 @@ export const metadata: Metadata = {
 export default function JoinPage() {
   return (
     <FormPage
+      photo="/footage/circle.webp"
+      focus="50% 35%"
       title="Join The Music Creative"
       intro={
         <>

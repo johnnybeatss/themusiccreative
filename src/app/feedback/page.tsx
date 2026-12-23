@@ -20,6 +20,8 @@ export const metadata: Metadata = {
 export default function FeedbackPage() {
   return (
     <FormPage
+      photo="/footage/panel.webp"
+      focus="50% 60%"
       title="Tell us what to fix"
       intro={
         <p>
@@ -27,7 +29,7 @@ export default function FeedbackPage() {
           never posted publicly.
         </p>
       }
-      aside={<ChromeToy name="mic-handheld" height={300} tilt={24} className="ml-16" />}
+      aside={<ChromeToy name="mic-handheld" height={300} tilt={24} />}
     >
       <FeedbackForm />
     </FormPage>

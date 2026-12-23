@@ -46,7 +46,7 @@ export default function DjBookingForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="paper sheet relative space-y-5"
+      className="sheet relative space-y-5"
     >
       <HoneypotFields />
       <label className={labelClass}>

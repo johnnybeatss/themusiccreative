@@ -13,6 +13,7 @@ import {
 } from "@/lib/battles";
 import BattleSubmit from "./BattleSubmit";
 import VoteButton from "./VoteButton";
+import PageHead from "@/components/PageHead";
 import TrackPlayer from "@/components/play/TrackPlayer";
 
 export async function generateMetadata({
@@ -56,18 +57,27 @@ export default async function BattlePage({
   const ordered = closed ? [...entries].sort((a, b) => b.votes - a.votes) : entries;
 
   return (
-    <div className="wrap max-w-5xl pb-20 pt-8 sm:pt-12">
-      <Link href="/battles" className="link inline-block py-2">
-        All battles
-      </Link>
-      <h1 className="title-xl mt-4 !text-[clamp(2rem,5.4vw,4.25rem)]">{battle.title.replace(/\s+—\s+/, ", ")}</h1>
-      <p className="mt-5 text-xl font-semibold">{STATUS_LABEL[battle.status]}</p>
-      {battle.week_start && battle.status !== "closed" && (
-        <p className="mt-1 text-lg text-steel-light">
-          Submissions and voting close {battleDeadlines(battle.week_start).closes}. The winner is revealed on
-          Sunday.
-        </p>
-      )}
+    <>
+      <PageHead
+        photo="/footage/stage.webp"
+        focus="50% 45%"
+        title={battle.title.replace(/\s+—\s+/, ", ")}
+        long
+        back={
+          <Link href="/battles" className="link inline-block py-2">
+            All battles
+          </Link>
+        }
+      >
+        <p>{STATUS_LABEL[battle.status]}</p>
+        {battle.week_start && battle.status !== "closed" && (
+          <p className="text-steel-light">
+            Submissions and voting close {battleDeadlines(battle.week_start).closes}. The winner is revealed on
+            Sunday.
+          </p>
+        )}
+      </PageHead>
+      <div className="wrap pb-24">
       {battle.description && (
         <p className="mt-4 max-w-[65ch] whitespace-pre-line text-lg text-steel-light">{battle.description}</p>
       )}
@@ -100,7 +110,7 @@ export default async function BattlePage({
               {battle.status === "voting" ? "No tracks yet. Yours could be the first." : "Nobody entered this one."}
             </p>
           ) : (
-            <ul className="mt-10 space-y-3">
+            <ul className="mt-6">
               {ordered.map((e) => {
                 const isWinner = closed && battle.winner_entry_id === e.id;
                 const isMine = myVote === e.id;
@@ -111,7 +121,7 @@ export default async function BattlePage({
                   [e.apple_music_url, "Apple Music"],
                 ].filter((l): l is [string, string] => !!l[0]);
                 return (
-                  <li key={e.id} className={`rounded-md p-5 sm:p-6 ${isWinner ? "blue" : "bg-navy-900"}`}>
+                  <li key={e.id} className="py-6">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="min-w-0">
                         <h2 className="title-md break-words">{title}</h2>
@@ -120,7 +130,7 @@ export default async function BattlePage({
                           {e.kind ? ` (${e.kind})` : ""}
                         </p>
                         {(isWinner || isMine) && (
-                          <p className="mt-1.5 font-bold">
+                          <p className="mt-1.5 text-lg font-medium text-accent">
                             {isWinner ? "Winner" : ""}
                             {isWinner && isMine ? ", and you called it" : isMine ? "Your vote" : ""}
                           </p>
@@ -161,6 +171,7 @@ export default async function BattlePage({
           <BattleSubmit battleId={battle.id} />
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }
