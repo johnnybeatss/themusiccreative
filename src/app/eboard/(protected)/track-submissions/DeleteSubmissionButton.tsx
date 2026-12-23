@@ -24,7 +24,7 @@ export default function DeleteSubmissionButton({
       <input type="hidden" name="storage_path" value={storagePath ?? ""} />
       <button
         type="submit"
-        className="text-xs text-steel-light transition-colors hover:text-red-400"
+        className="act act-danger"
       >
         Delete
       </button>

@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import HideInHub from "@/components/hub/HideInHub";
 import Footer from "@/components/Footer";
 import PointerLight from "@/components/PointerLight";
 
@@ -79,7 +80,9 @@ export default function RootLayout({
         <main id="content" className="relative flex-1">
           {children}
         </main>
-        <Footer />
+        <HideInHub>
+          <Footer />
+        </HideInHub>
         <PointerLight />
         <Analytics />
         <SpeedInsights />

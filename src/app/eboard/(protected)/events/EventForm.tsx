@@ -39,7 +39,6 @@ export default function EventForm({
   const [state, formAction, isPending] = useActionState(action, initialState);
   const formRef = useRef<HTMLFormElement>(null);
   const photosInputRef = useRef<HTMLInputElement>(null);
-  const mounted = useRef(false);
 
   // A native <input type="file"> REPLACES its FileList every time you open
   // the picker and choose again — it never accumulates across separate
@@ -79,10 +78,7 @@ export default function EventForm({
   }
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (state === initialState) return; // nothing submitted yet
     if (state.error === null) {
       if (!event) {
         formRef.current?.reset();
@@ -99,25 +95,25 @@ export default function EventForm({
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
+      className="hub-form"
     >
-      <h2 className="font-display text-lg text-ivory">
-        {event ? "EDIT EVENT" : "ADD AN EVENT"}
+      <h2 className="hub-h2">
+        {event ? "Edit event" : "Add an event"}
       </h2>
       {event && <input type="hidden" name="id" value={event.id} />}
-      <label className="block text-sm">
-        <span className="text-steel-light">Name</span>
+      <label className="label">
+        <span>Name</span>
         <input
           type="text"
           name="name"
           required
           defaultValue={event?.name}
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="text-steel-light">Date &amp; time (Eastern)</span>
+      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <label className="label">
+          <span>Date &amp; time (Eastern)</span>
           <input
             type="datetime-local"
             name="date"
@@ -125,27 +121,27 @@ export default function EventForm({
             defaultValue={
               event ? isoToZonedDateTimeLocal(event.date) : undefined
             }
-            className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+            className="field"
           />
         </label>
-        <label className="block text-sm">
-          <span className="text-steel-light">Location</span>
+        <label className="label">
+          <span>Location</span>
           <input
             type="text"
             name="location"
             defaultValue={event?.location ?? ""}
             placeholder="Optional"
-            className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+            className="field"
           />
         </label>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="text-steel-light">Type</span>
+      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <label className="label">
+          <span>Type</span>
           <select
             name="type"
             defaultValue={event?.type ?? "Other"}
-            className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+            className="field"
           >
             {EVENT_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -154,12 +150,12 @@ export default function EventForm({
             ))}
           </select>
         </label>
-        <label className="block text-sm">
-          <span className="text-steel-light">Status</span>
+        <label className="label">
+          <span>Status</span>
           <select
             name="status"
             defaultValue={event?.status ?? "Not started"}
-            className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+            className="field"
           >
             {EVENT_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -169,18 +165,18 @@ export default function EventForm({
           </select>
         </label>
       </div>
-      <label className="block text-sm">
-        <span className="text-steel-light">Description (optional)</span>
+      <label className="label">
+        <span>Description (optional)</span>
         <textarea
           name="description"
           rows={4}
           defaultValue={event?.description ?? ""}
           placeholder="Shows on the event's public page"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">
+      <label className="label">
+        <span>
           Workshop guest&apos;s Instagram (optional)
         </span>
         <input
@@ -188,22 +184,22 @@ export default function EventForm({
           name="guest_instagram_url"
           defaultValue={event?.guest_instagram_url ?? ""}
           placeholder="https://instagram.com/handle"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">Recap (after the event)</span>
+      <label className="label">
+        <span>Recap (after the event)</span>
         <textarea
           name="recap"
           rows={3}
           maxLength={2000}
           defaultValue={event?.recap ?? ""}
           placeholder="How it went — shows on the event page once it's over and goes into next Monday's email. Add photos below."
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <div className="rounded-lg border border-navy-800 p-3">
-        <label className="block text-sm">
+      <div>
+        <label className="label">
           <span className="font-semibold text-steel-light">
             Posh embed (optional)
           </span>
@@ -213,7 +209,7 @@ export default function EventForm({
             defaultValue={event?.posh_embed_html ?? ""}
             placeholder="Paste the embed code from your Posh event's Settings ⚙️ → Embed panel"
             spellCheck={false}
-            className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 font-mono text-xs text-ivory placeholder:font-sans placeholder:text-sm placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+            className="field font-mono"
           />
         </label>
         <p className="mt-1 text-xs text-steel-light">
@@ -223,8 +219,8 @@ export default function EventForm({
         </p>
       </div>
 
-      <div className="rounded-lg border border-navy-800 p-3">
-        <label className="block text-sm">
+      <div>
+        <label className="label">
           <span className="font-semibold text-steel-light">
             Cover image
           </span>
@@ -236,14 +232,14 @@ export default function EventForm({
             <img
               src={event.image_url}
               alt=""
-              className="mt-2 h-24 w-full rounded-lg object-cover"
+              className="mt-2 h-24 w-full object-cover"
             />
           )}
           <input
             type="file"
             name="image"
             accept="image/*"
-            className="mt-2 block w-full text-sm text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-gold file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-gold-light"
+            className="file"
           />
         </label>
         <p className="mt-1 text-xs text-steel-light">
@@ -251,7 +247,7 @@ export default function EventForm({
         </p>
       </div>
 
-      <div className="rounded-lg border border-navy-800 p-3">
+      <div>
         <span className="text-sm font-semibold text-steel-light">
           Gallery photos
         </span>
@@ -264,7 +260,7 @@ export default function EventForm({
                 <img
                   src={url}
                   alt=""
-                  className="h-16 w-full rounded-lg object-cover"
+                  className="h-16 w-full object-cover"
                 />
                 <span className="mt-1 flex items-center gap-1 text-xs text-steel-light">
                   <input
@@ -272,7 +268,7 @@ export default function EventForm({
                     name="keep_photo"
                     value={url}
                     defaultChecked
-                    className="h-3.5 w-3.5 rounded border-navy-800 bg-navy-950 accent-gold"
+                    className="h-5 w-5 accent-gold"
                   />
                   Keep
                 </span>
@@ -290,7 +286,7 @@ export default function EventForm({
             accept="image/*"
             multiple
             onChange={handlePhotosChange}
-            className="mt-1 block w-full text-sm text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-gold file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-gold-light"
+            className="file"
           />
         </label>
         <p className="mt-1 text-xs text-steel-light">
@@ -307,7 +303,7 @@ export default function EventForm({
                 <img
                   src={stagedPreviewUrls[i]}
                   alt=""
-                  className="h-16 w-full rounded-lg object-cover"
+                  className="h-16 w-full object-cover"
                 />
                 <button
                   type="button"
@@ -328,7 +324,7 @@ export default function EventForm({
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+          className="key key-sm"
         >
           {isPending ? "Saving..." : event ? "Save changes" : "Add event"}
         </button>
@@ -336,7 +332,7 @@ export default function EventForm({
           <button
             type="button"
             onClick={onDone}
-            className="text-sm text-steel-light hover:text-ivory"
+            className="act"
           >
             Cancel
           </button>

@@ -11,13 +11,9 @@ export default function NoteForm() {
     initialState
   );
   const formRef = useRef<HTMLFormElement>(null);
-  const mounted = useRef(false);
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (state === initialState) return; // nothing submitted yet
     if (state.error === null) {
       formRef.current?.reset();
     }
@@ -27,33 +23,33 @@ export default function NoteForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
+      className="hub-form"
     >
-      <h2 className="font-display text-lg text-ivory">
+      <h2 className="hub-h2">
         Add a note
       </h2>
-      <label className="block text-sm">
-        <span className="text-steel-light">Title</span>
+      <label className="label">
+        <span>Title</span>
         <input
           type="text"
           name="title"
           required
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">Body</span>
+      <label className="label">
+        <span>Body</span>
         <textarea
           name="body"
           rows={4}
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
       {state.error && <p className="text-sm text-red-400">{state.error}</p>}
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+        className="key key-sm"
       >
         {isPending ? "Saving..." : "Add note"}
       </button>

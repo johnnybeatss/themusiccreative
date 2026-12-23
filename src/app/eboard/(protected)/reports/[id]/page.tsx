@@ -26,11 +26,11 @@ export default async function PastReportPage({
     <div>
       <Link
         href="/eboard/reports"
-        className="text-sm text-steel-light transition-colors hover:text-accent"
+        className="act"
       >
         ← Back to this week
       </Link>
-      <h1 className="mt-3 font-display text-3xl text-ivory">
+      <h1 className="mt-3 hub-title">
         Weekly report
       </h1>
       <p className="mt-4 text-sm font-semibold text-accent">
@@ -39,17 +39,17 @@ export default async function PastReportPage({
       <p className="mt-1 text-xs text-steel-light">Read-only archive.</p>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           To-do list
         </h2>
         {todos.length === 0 ? (
           <p className="mt-3 text-sm text-steel-light">No items.</p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="rows mt-6">
             {todos.map((item) => (
               <li
                 key={item.id}
-                className="rounded-lg border border-navy-800 bg-navy-900 px-4 py-2.5 text-sm"
+                className="row text-sm"
               >
                 <span
                   className={
@@ -65,17 +65,17 @@ export default async function PastReportPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           Content ideas
         </h2>
         {contentIdeas.length === 0 ? (
           <p className="mt-3 text-sm text-steel-light">No items.</p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="rows mt-6">
             {contentIdeas.map((item) => (
               <li
                 key={item.id}
-                className="rounded-lg border border-navy-800 bg-navy-900 px-4 py-2.5 text-sm"
+                className="row text-sm"
               >
                 <span
                   className={
@@ -91,25 +91,21 @@ export default async function PastReportPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           Notes from leadership
         </h2>
         {notes.length === 0 ? (
           <p className="mt-3 text-sm text-steel-light">No notes.</p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="rows mt-6">
             {notes.map((n) => (
               <li
                 key={n.id}
-                className={`rounded-lg border p-3 ${
-                  n.is_priority
-                    ? "border-gold/60 bg-navy-900"
-                    : "border-navy-800 bg-navy-900"
-                }`}
+                className="row"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {n.is_priority && (
-                    <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="tag tag-new">
                       Priority
                     </span>
                   )}

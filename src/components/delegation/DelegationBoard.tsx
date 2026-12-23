@@ -1,5 +1,6 @@
 "use client";
 
+import MemberPhoto from "@/components/hub/MemberPhoto";
 import { useActionState, useEffect, useMemo, useRef, useState, useTransition, type KeyboardEvent, type PointerEvent } from "react";
 import { Reorder, useDragControls } from "framer-motion";
 import { ChevronDown, FileText, Lock, Paperclip, Trash2, UserPlus } from "lucide-react";
@@ -194,8 +195,8 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Sort tasks" className="inline-flex rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold">
+      <div className="flex flex-col gap-3">
+        <div role="group" aria-label="Sort tasks" className="flex flex-wrap gap-2">
           {(
             [
               ["manual", "Manual order"],
@@ -211,16 +212,14 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
                 setSort(mode);
                 setGrabbed(null);
               }}
-              className={`rounded-full px-3 py-1.5 transition-colors ${
-                sort === mode ? "bg-gold text-white" : "text-steel-light hover:text-ivory"
-              }`}
+              className="pad pad-sm"
             >
               {text}
             </button>
           ))}
         </div>
         {showMine && (
-          <div role="group" aria-label="Show" className="inline-flex rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold">
+          <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
             {(
               [
                 ["all", "All tasks"],
@@ -235,16 +234,14 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
                   setFilter(f);
                   setGrabbed(null);
                 }}
-                className={`rounded-full px-3 py-1.5 transition-colors ${
-                  filter === f ? "bg-gold text-white" : "text-steel-light hover:text-ivory"
-                }`}
+                className="pad pad-sm"
               >
                 {text}
               </button>
             ))}
           </div>
         )}
-        <div role="group" aria-label="Role" className="inline-flex flex-wrap rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold">
+        <div role="group" aria-label="Role" className="flex flex-wrap gap-2">
           {(["all", ...TEAM_AREAS] as const).map((a) => (
             <button
               key={a}
@@ -254,9 +251,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
                 setAreaFilter(a);
                 setGrabbed(null);
               }}
-              className={`rounded-full px-3 py-1.5 transition-colors ${
-                areaFilter === a ? "bg-gold text-white" : "text-steel-light hover:text-ivory"
-              }`}
+              className="pad pad-sm"
             >
               {a === "all" ? "All roles" : AREA_META[a].label}
             </button>
@@ -282,7 +277,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
         {!pending && savedAt && !error && <span className="ml-2 text-emerald-300">{onSaveOrder ? "Saved." : "Updated (preview, not saved)."}</span>}
       </p>
       {error && (
-        <p role="alert" className="mt-2 rounded-lg border border-red-400/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+        <p role="alert" className="mt-2 border-l-4 border-red-400 pl-4 text-red-200">
           {error}
         </p>
       )}
@@ -291,7 +286,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
       </p>
 
       {visible.length === 0 ? (
-        <p className="mt-6 rounded-md border border-dashed border-navy-800 p-8 text-center text-sm text-steel-light">
+        <p className="mt-8 text-steel-light">
           {filter === "mine"
             ? "Nothing assigned to you right now."
             : areaFilter !== "all"
@@ -303,7 +298,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
           axis="y"
           values={order}
           onReorder={setOrder}
-          className="mt-4 flex flex-col gap-3"
+          className="rows mt-6 flex flex-col"
         >
           {visible.map((id, i) => (
             <DraggableRow
@@ -331,7 +326,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
           ))}
         </Reorder.Group>
       ) : (
-        <ul className="mt-4 flex flex-col gap-3">
+        <ul className="rows mt-6 flex flex-col">
           {visible.map((id, i) => (
             <li key={id} className="list-none" data-row-id={id}>
               <RowCard
@@ -385,7 +380,6 @@ function DraggableRow({ id, rowProps, onDragEnd }: { id: string; rowProps: RowPr
       onDragEnd={onDragEnd}
       className="relative list-none"
       whileDrag={{ scale: 1.015, zIndex: 20, boxShadow: "0 18px 40px rgba(0,0,0,0.45)" }}
-      style={{ borderRadius: 18 }}
       data-row-id={id}
     >
       <RowCard
@@ -420,72 +414,49 @@ function RowCard({
   const [open, setOpen] = useState(false);
   const files = row.files ?? [];
   const name = row.assignee?.name ?? "Unassigned";
-  const initials = name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 
   return (
     <div
-      className={`group rounded-md border bg-navy-900 transition-colors ${
-        grabbed ? "border-gold ring-2 ring-gold/50" : "border-navy-800 hover:border-navy-700"
-      }`}
+      className={`group border-b ${grabbed ? "border-accent bg-navy-900" : "border-navy-800 bg-navy-950"}`}
     >
-    <div className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">
-      {row.assignee?.photo_url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={row.assignee.photo_url}
-          alt=""
-          className="h-12 w-12 shrink-0 rounded-md object-cover object-top sm:h-14 sm:w-14"
-          draggable={false}
-        />
-      ) : (
-        <div
-          aria-hidden
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-navy-800 font-display text-lg text-steel-light sm:h-14 sm:w-14"
-        >
-          {initials}
-        </div>
-      )}
+    <div className="flex flex-wrap items-start gap-x-4 gap-y-1 py-4 sm:flex-nowrap sm:items-center sm:gap-5">
+      <MemberPhoto url={row.assignee?.photo_url} name={name} className="h-12 w-12 sm:h-16 sm:w-16" />
 
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-ivory sm:text-base">
+      <div className="min-w-0 flex-1 basis-3/5">
+        <p className="truncate font-medium text-steel-light">
           {name}
           {row.assignee?.role && (
             <span className="ml-2 hidden text-xs font-normal text-steel-light sm:inline">{row.assignee.role}</span>
           )}
         </p>
         {row.assignee?.pair && (
-          <p className="text-[11px] text-steel-light">
+          <p className="text-xs text-steel-light">
             Pair: <span className="text-accent">{row.assignee.pair.name}</span>
           </p>
         )}
         {(kind || row.isPrivate || row.eventName || row.area || row.dueOn) && (
           <p className="mt-1 flex flex-wrap items-center gap-1.5">
             {row.area && row.kind !== "flyer_request" && (
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${AREA_META[row.area].badge}`}>
+              <span className={`tag ${AREA_META[row.area].badge}`}>
                 {AREA_META[row.area].label}
               </span>
             )}
             {row.dueOn && (
-              <span className="rounded-full bg-navy-800 px-2 py-0.5 text-[10px] font-semibold text-ivory">
+              <span className="tag">
                 Due {formatDueDate(row.dueOn)}
               </span>
             )}
             {kind && (
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${kind.badge}`}>{kind.label}</span>
+              <span className={`tag ${kind.badge}`}>{kind.label}</span>
             )}
             {row.isPrivate && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-navy-800 px-2 py-0.5 text-[10px] font-semibold text-steel-light">
+              <span className="tag">
                 <Lock size={10} aria-hidden /> Private
               </span>
             )}
           </p>
         )}
-        <p className="mt-0.5 line-clamp-2 text-sm text-ivory/90">{row.task}</p>
+        <p className="mt-0.5 text-xl font-medium">{row.task}</p>
         {row.details && <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-steel-light">{row.details}</p>}
         {files.length > 0 && (
           <p className="mt-2 flex flex-wrap gap-1.5">
@@ -496,7 +467,7 @@ function RowCard({
                   href={f.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex max-w-[12rem] items-center gap-1 truncate rounded-lg border border-navy-700 bg-navy-950 px-2 py-1 text-[11px] text-steel-light hover:border-gold hover:text-ivory"
+                  className="inline-flex max-w-[12rem] items-center gap-1 truncate rounded-full bg-navy-800 px-3 py-1 text-xs hover:bg-navy-700"
                 >
                   {f.isImage ? <Paperclip size={11} aria-hidden /> : <FileText size={11} aria-hidden />}
                   <span className="truncate">{f.name}</span>
@@ -509,15 +480,15 @@ function RowCard({
           <button
             type="button"
             onClick={onClaim}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-gold px-3 py-1 text-[11px] font-semibold text-accent transition-colors hover:bg-gold hover:text-white"
+            className="key key-navy key-sm mt-2"
           >
             <UserPlus size={12} aria-hidden /> I&apos;ll take it
           </button>
         )}
-        <p className={`mt-0.5 text-[11px] font-semibold sm:hidden ${s.text}`}>{s.label}</p>
+        <p className={`mt-0.5 text-xs font-semibold sm:hidden ${s.text}`}>{s.label}</p>
       </div>
 
-      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+      <div className="ml-auto flex shrink-0 items-center gap-2 max-sm:w-full max-sm:justify-end sm:gap-3">
         {canChange && detailsAction && (
           <button
             type="button"
@@ -550,7 +521,7 @@ function RowCard({
             canChange ? "hover:bg-navy-800" : "cursor-default"
           }`}
         >
-          <span className={`hidden text-[11px] font-semibold sm:inline ${s.text}`}>{s.label}</span>
+          <span className={`hidden text-xs font-semibold sm:inline ${s.text}`}>{s.label}</span>
           <span aria-hidden className={`relative inline-flex h-3 w-3 rounded-full ${s.dot} ${s.glow}`} data-status={row.status}>
             {s.pulse && <span className={`absolute inset-0 rounded-full ${s.dot} opacity-60 motion-safe:animate-ping`} />}
           </span>
@@ -615,10 +586,10 @@ function DetailsPanel({
         sent.current = true;
         formAction(fd);
       }}
-      className="grid gap-3 border-t border-navy-800 p-3 sm:p-4"
+      className="hub-form !pt-2"
     >
       <input type="hidden" name="id" value={id} />
-      <label className="text-xs font-semibold text-steel-light">
+      <label className="label">
         Description, links or updates
         <textarea
           name="details"
@@ -626,17 +597,17 @@ function DetailsPanel({
           rows={3}
           maxLength={2000}
           placeholder="Add the Drive link, the quote, or what happened."
-          className="mt-1 block w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm font-normal normal-case tracking-normal text-ivory placeholder:text-steel focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="text-xs font-semibold text-steel-light">
+      <label className="label">
         Add files (images or PDFs, up to 15MB each)
         <input
           type="file"
           name="files"
           multiple
           accept="image/*,application/pdf"
-          className="mt-1 block w-full text-sm font-normal normal-case tracking-normal text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-navy-800 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-ivory hover:file:bg-navy-700"
+          className="file"
         />
       </label>
       {state.error && (
@@ -648,11 +619,11 @@ function DetailsPanel({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-gold px-4 py-2 text-xs font-semibold text-white hover:bg-gold-light disabled:opacity-60"
+          className="key key-sm"
         >
           {pending ? "Saving…" : "Save"}
         </button>
-        <button type="button" onClick={onDone} className="rounded-full border border-navy-700 px-4 py-2 text-xs font-semibold text-steel-light hover:text-ivory">
+        <button type="button" onClick={onDone} className="pad pad-sm">
           Cancel
         </button>
       </div>

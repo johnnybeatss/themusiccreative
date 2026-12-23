@@ -42,13 +42,9 @@ export default function OpportunityForm({
   const action = opportunity ? updateOpportunity : createOpportunity;
   const [state, formAction, isPending] = useActionState(action, initialState);
   const formRef = useRef<HTMLFormElement>(null);
-  const mounted = useRef(false);
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (state === initialState) return; // nothing submitted yet
     if (state.error === null) {
       if (!opportunity) formRef.current?.reset();
       onDone?.();
@@ -60,32 +56,32 @@ export default function OpportunityForm({
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
+      className="hub-form"
     >
-      <h2 className="font-display text-lg text-ivory">
-        {opportunity ? "EDIT OPPORTUNITY" : "ADD AN OPPORTUNITY"}
+      <h2 className="hub-h2">
+        {opportunity ? "Edit opportunity" : "Add an opportunity"}
       </h2>
       {opportunity && (
         <input type="hidden" name="id" value={opportunity.id} />
       )}
-      <label className="block text-sm">
-        <span className="text-steel-light">Title</span>
+      <label className="label">
+        <span>Title</span>
         <input
           type="text"
           name="title"
           required
           defaultValue={opportunity?.title}
           placeholder="e.g. Sony Music Latin — Summer Internship"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="text-steel-light">Type</span>
+      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <label className="label">
+          <span>Type</span>
           <select
             name="type"
             defaultValue={opportunity?.type ?? "Internship"}
-            className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+            className="field"
           >
             {OPPORTUNITY_TYPES.map((t) => (
               <option key={t} value={t}>
@@ -94,12 +90,12 @@ export default function OpportunityForm({
             ))}
           </select>
         </label>
-        <label className="block text-sm">
-          <span className="text-steel-light">Status</span>
+        <label className="label">
+          <span>Status</span>
           <select
             name="status"
             defaultValue={opportunity?.status ?? "Not started"}
-            className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+            className="field"
           >
             {OPPORTUNITY_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -109,27 +105,27 @@ export default function OpportunityForm({
           </select>
         </label>
       </div>
-      <label className="block text-sm">
-        <span className="text-steel-light">Application link (optional)</span>
+      <label className="label">
+        <span>Application link (optional)</span>
         <input
           type="url"
           name="contact_link"
           defaultValue={opportunity?.contact_link ?? ""}
           placeholder="https://..."
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">Deadline (optional)</span>
+      <label className="label">
+        <span>Deadline (optional)</span>
         <input
           type="date"
           name="deadline"
           defaultValue={opportunity?.deadline ?? ""}
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">
+      <label className="label">
+        <span>
           Cover image{" "}
           {opportunity ? "(optional — replaces current)" : "(optional)"}
         </span>
@@ -138,14 +134,14 @@ export default function OpportunityForm({
           <img
             src={opportunity.image_url}
             alt=""
-            className="mt-2 h-24 w-full rounded-lg object-cover"
+            className="mt-2 h-24 w-full object-cover"
           />
         )}
         <input
           type="file"
           name="image"
           accept="image/*"
-          className="mt-1 block w-full text-sm text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-gold file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-gold-light"
+          className="file"
         />
       </label>
       <p className="text-xs text-steel-light">
@@ -158,7 +154,7 @@ export default function OpportunityForm({
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+          className="key key-sm"
         >
           {isPending
             ? "Saving..."
@@ -170,7 +166,7 @@ export default function OpportunityForm({
           <button
             type="button"
             onClick={onDone}
-            className="text-sm text-steel-light hover:text-ivory"
+            className="act"
           >
             Cancel
           </button>

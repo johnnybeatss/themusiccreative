@@ -35,10 +35,10 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
 
   return (
     <div>
-      <Link href="/eboard/checkin" className="text-sm text-steel-light hover:text-accent">
+      <Link href="/eboard/checkin" className="act">
         &larr; All events
       </Link>
-      <h1 className="mt-3 font-display text-3xl text-ivory">{event.name}</h1>
+      <h1 className="mt-3 hub-title">{event.name}</h1>
       <p className="mt-2 text-sm text-steel-light">{formatEventDateTime(event.date)}</p>
 
       <div className="mt-6 flex flex-wrap items-start gap-6">
@@ -59,12 +59,12 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
           {url ? (
             <ConfirmSubmitButton
               message="Regenerate? The current QR/link will stop working."
-              className="text-xs text-steel-light hover:text-accent"
+              className="act"
             >
               Regenerate code
             </ConfirmSubmitButton>
           ) : (
-            <button type="submit" className="rounded-lg bg-gold px-5 py-2 text-sm font-semibold text-white hover:bg-gold-light">
+            <button type="submit" className="key key-sm">
               Generate QR
             </button>
           )}
@@ -72,13 +72,13 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-2xl text-ivory">
+        <h2 className="hub-h2">
           ATTENDANCE <span className="text-steel-light">({list.length})</span>
         </h2>
         {list.length > 0 && (
           <a
             href={`/eboard/checkin/${event.id}/export`}
-            className="rounded-lg border border-gold px-4 py-2 text-sm font-semibold text-accent hover:bg-gold hover:text-white"
+            className="key key-navy key-sm"
           >
             Export to Excel
           </a>
@@ -87,7 +87,7 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
       {list.length === 0 ? (
         <p className="mt-4 text-steel-light">Nobody checked in yet.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-navy-800 rounded-md border border-navy-800 bg-navy-900">
+        <ul className="rows mt-4 divide-y divide-navy-800">
           {list.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm">
               <span className="text-ivory">
@@ -97,7 +97,7 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
               <form action={deleteCheckin}>
                 <input type="hidden" name="id" value={c.id} />
                 <input type="hidden" name="event_id" value={event.id} />
-                <ConfirmSubmitButton message="Remove this check-in?" className="text-xs text-steel-light hover:text-red-400">
+                <ConfirmSubmitButton message="Remove this check-in?" className="act act-danger">
                   Remove
                 </ConfirmSubmitButton>
               </form>

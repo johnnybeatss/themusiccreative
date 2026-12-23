@@ -15,7 +15,7 @@ export default function DeleteFeedbackButton({ id }: { id: string }) {
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
-        className="text-xs text-steel-light hover:text-red-400"
+        className="act act-danger"
       >
         Delete
       </button>

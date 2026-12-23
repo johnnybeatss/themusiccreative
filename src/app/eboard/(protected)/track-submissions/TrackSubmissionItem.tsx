@@ -55,30 +55,28 @@ export default function TrackSubmissionItem({
   return (
     <li
       ref={ref}
-      className={`rounded-md border p-4 transition-colors hover:border-gold ${
-        read ? "border-navy-800 bg-navy-900" : "border-gold/50 bg-navy-900"
-      }`}
+      className="row"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="font-semibold text-ivory">
+          <p className="text-xl font-medium">
             {s.track_title}{" "}
             <span className="font-normal text-steel-light">
               — {s.artist_name}
             </span>
           </p>
           {s.kind && (
-            <span className="inline-block rounded-full border border-navy-800 px-2 py-0.5 text-[10px] font-bold text-steel-light">
+            <span className="tag">
               {s.kind}
             </span>
           )}
           {!read && (
-            <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="tag tag-new">
               New
             </span>
           )}
           {s.featured_at && (
-            <span className="inline-block rounded-full border border-gold px-2 py-0.5 text-[10px] font-bold text-accent">
+            <span className="tag">
               Featured
             </span>
           )}
@@ -92,9 +90,9 @@ export default function TrackSubmissionItem({
         href={s.artist_instagram_url}
         target="_blank"
         rel="noreferrer"
-        className="mt-1 inline-flex items-center gap-1 text-xs text-steel-light transition-colors hover:text-accent"
+        className="act mt-1"
       >
-        <Instagram size={12} />
+        <Instagram size={16} />
         {s.artist_instagram_url}
       </a>
 

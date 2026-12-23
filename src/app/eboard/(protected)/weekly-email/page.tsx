@@ -1,3 +1,4 @@
+import AddPanel from "@/components/hub/AddPanel";
 import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import WeeklyEmailPreview, { type WeeklyEmailDraft } from "./WeeklyEmailPreview";
@@ -52,7 +53,7 @@ export default async function WeeklyEmailPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-ivory">
+        <h1 className="hub-title">
           Weekly email
         </h1>
         <p className="mt-6 text-steel-light">
@@ -66,17 +67,19 @@ export default async function WeeklyEmailPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Weekly email
       </h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <p className="lede mt-4 text-steel-light">
         A draft assembles automatically every Monday morning from that
         week&apos;s upcoming events and is sent to newsletter subscribers —
         but only once you review it below and click Send. Nothing here goes
         out on its own.
       </p>
 
-      <WeeklyEmailExtrasForm extras={extras} />
+      <AddPanel label="Add to next week’s email">
+        <WeeklyEmailExtrasForm extras={extras} />
+      </AddPanel>
 
       {drafts.length === 0 ? (
         <p className="mt-6 text-steel-light">
@@ -84,9 +87,9 @@ export default async function WeeklyEmailPage() {
           run, as long as there&apos;s at least one upcoming event.
         </p>
       ) : (
-        <div className="mt-6 space-y-4">
-          {drafts.map((d) => (
-            <WeeklyEmailPreview key={d.id} draft={d} />
+        <div className="rows mt-6">
+          {drafts.map((d, i) => (
+            <WeeklyEmailPreview key={d.id} draft={d} latest={i === 0} />
           ))}
         </div>
       )}

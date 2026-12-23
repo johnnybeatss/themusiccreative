@@ -1,3 +1,4 @@
+import AddPanel from "@/components/hub/AddPanel";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
@@ -50,17 +51,17 @@ export default async function EventsAdminPage({
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Events
       </h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <p className="lede mt-4 text-steel-light">
         {editable
           ? "Manage what shows up on the public Events page."
           : "What's currently on the public Events page. Adding, editing, and removing events is limited to owner/admin accounts."}
       </p>
 
       {deleteBlocked && (
-        <p className="mt-4 rounded-lg border border-red-400/40 bg-navy-900 p-3 text-sm text-red-300">
+        <p className="mt-4 border-l-4 border-red-400 pl-4 text-red-200">
           That event has RSVPs or check-ins, so it can&apos;t be deleted —
           deleting it would wipe that attendance. It&apos;s
           kept under Past Events instead.
@@ -74,12 +75,16 @@ export default async function EventsAdminPage({
         Past events ({pastCount}) &rarr;
       </Link>
 
-      {editable && <EventForm />}
+      {editable && (
+        <AddPanel label="Add an event">
+          <EventForm />
+        </AddPanel>
+      )}
 
       {events.length === 0 ? (
         <p className="mt-6 text-steel-light">No upcoming events.</p>
       ) : (
-        <div className="mt-6 space-y-4">
+        <div className="rows mt-6">
           {events.map((e) => (
             <EventListItem key={e.id} event={e} editable={editable} />
           ))}

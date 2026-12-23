@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { toggleItem, deleteItem, editItem, type ItemFormState } from "./actions";
 
 type Item = { id: string; text: string; done: boolean };
@@ -20,22 +20,18 @@ export default function ReportItemRow({
 }) {
   const [editing, setEditing] = useState(false);
   const [state, formAction, isPending] = useActionState(editItem, initialState);
-  const mounted = useRef(false);
 
   // Closes edit mode automatically once the save succeeds — revalidation
   // from the server action already refreshes `item.text` by the time this
   // runs, so there's no stale-text flash.
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (state === initialState) return; // nothing submitted yet
     if (state.error === null) setEditing(false);
   }, [state]);
 
   if (editing && editable) {
     return (
-      <li className="rounded-lg border border-gold/50 bg-navy-900 px-4 py-2.5">
+      <li className="row">
         <form action={formAction} className="flex items-center gap-2">
           <input type="hidden" name="id" value={item.id} />
           <input
@@ -44,19 +40,19 @@ export default function ReportItemRow({
             required
             defaultValue={item.text}
             autoFocus
-            className="w-full rounded-lg border border-navy-800 bg-navy-950 px-2 py-1 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+            className="field field-sm"
           />
           <button
             type="submit"
             disabled={isPending}
-            className="shrink-0 rounded-lg bg-gold px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+            className="key key-sm shrink-0"
           >
             {isPending ? "Saving..." : "Save"}
           </button>
           <button
             type="button"
             onClick={() => setEditing(false)}
-            className="shrink-0 text-xs text-steel-light hover:text-ivory"
+            className="act shrink-0"
           >
             Cancel
           </button>
@@ -70,18 +66,18 @@ export default function ReportItemRow({
     <span
       role="checkbox"
       aria-checked={item.done}
-      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
         item.done ? "border-gold bg-gold" : "border-steel-light"
       }`}
     >
       {item.done && (
-        <span className="text-[10px] leading-none text-white">✓</span>
+        <span className="text-xs leading-none text-white">✓</span>
       )}
     </span>
   );
 
   return (
-    <li className="flex items-center gap-3 rounded-lg border border-navy-800 bg-navy-900 px-4 py-2.5">
+    <li className="row flex items-center gap-3">
       {editable ? (
         <form action={toggleItem} className="flex flex-1 items-center gap-3">
           <input type="hidden" name="id" value={item.id} />
@@ -91,14 +87,14 @@ export default function ReportItemRow({
             role="checkbox"
             aria-checked={item.done}
             aria-label={item.done ? "Mark as not done" : "Mark as done"}
-            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${
               item.done
                 ? "border-gold bg-gold"
                 : "border-steel-light hover:border-gold"
             }`}
           >
             {item.done && (
-              <span className="text-[10px] leading-none text-white">✓</span>
+              <span className="text-xs leading-none text-white">✓</span>
             )}
           </button>
           <span
@@ -126,7 +122,7 @@ export default function ReportItemRow({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="shrink-0 text-xs text-steel-light transition-colors hover:text-accent"
+            className="act shrink-0"
           >
             Edit
           </button>
@@ -139,7 +135,7 @@ export default function ReportItemRow({
             <input type="hidden" name="id" value={item.id} />
             <button
               type="submit"
-              className="shrink-0 text-xs text-steel-light transition-colors hover:text-red-400"
+              className="act act-danger shrink-0"
             >
               Delete
             </button>

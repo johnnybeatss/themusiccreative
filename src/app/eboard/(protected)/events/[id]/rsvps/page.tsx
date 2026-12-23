@@ -49,7 +49,7 @@ export default async function EventRsvpsPage({
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-ivory">
+        <h1 className="hub-title">
           RSVPs
         </h1>
         <p className="mt-6 text-steel-light">
@@ -69,38 +69,38 @@ export default async function EventRsvpsPage({
     <div>
       <Link
         href="/eboard/events"
-        className="text-xs text-steel-light hover:text-accent"
+        className="act"
       >
         &larr; Back to Events
       </Link>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl text-ivory">
+          <h1 className="hub-title">
             RSVPs
           </h1>
         </div>
         {rsvps.length > 0 && (
           <a
             href={`/eboard/events/${id}/rsvps/export`}
-            className="rounded-lg border border-gold px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-gold hover:text-white"
+            className="key key-navy key-sm"
           >
             Export to Excel
           </a>
         )}
       </div>
-      <p className="mt-4 text-sm text-steel-light">{eventName}</p>
+      <p className="lede mt-4 text-steel-light">{eventName}</p>
 
       {rsvps.length === 0 ? (
         <p className="mt-6 text-steel-light">No RSVPs yet.</p>
       ) : (
-        <ul className="mt-6 space-y-4">
+        <ul className="rows mt-6">
           {rsvps.map((r) => (
             <li
               key={r.id}
-              className="rounded-md border border-navy-800 bg-navy-900 p-4"
+              className="row"
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="font-semibold text-ivory">{r.name}</p>
+                <p className="text-xl font-medium">{r.name}</p>
                 <p className="text-xs text-steel-light">
                   {new Date(r.created_at).toLocaleString()}
                 </p>

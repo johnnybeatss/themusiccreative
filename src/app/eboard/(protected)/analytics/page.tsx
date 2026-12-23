@@ -20,11 +20,11 @@ function formatDay(timestamp: string | undefined): string {
 
 function SummaryCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-md border border-navy-800 bg-navy-900 p-5">
-      <p className="text-xs font-semibold text-steel-light">
+    <div className="row">
+      <p className="font-medium">
         {label}
       </p>
-      <p className="mt-2 font-display text-3xl text-accent">
+      <p className="mt-2 font-display text-7xl leading-none text-accent">
         {formatNumber(value)}
       </p>
       <p className="mt-1 text-xs text-steel-light">Last {WINDOW_DAYS} days</p>
@@ -39,8 +39,8 @@ function DailyTrendChart({
 }) {
   const max = Math.max(1, ...rows.map((r) => r.pageviews));
   return (
-    <div className="rounded-md border border-navy-800 bg-navy-900 p-5">
-      <p className="text-xs font-semibold text-steel-light">
+    <div className="row">
+      <p className="font-medium">
         Page Views by Day
       </p>
       {rows.length === 0 ? (
@@ -60,7 +60,7 @@ function DailyTrendChart({
               title={`${formatDay(r.timestamp)}: ${formatNumber(r.pageviews)} views, ${formatNumber(r.visitors)} visitors`}
             >
               <div
-                className="absolute inset-x-0 bottom-0 rounded-t bg-gold/70 transition-colors group-hover:bg-gold"
+                className="absolute inset-x-0 bottom-0 bg-gold/70 transition-colors group-hover:bg-gold"
                 style={{ height: `${Math.max(2, (r.pageviews / max) * 100)}%` }}
               />
             </div>
@@ -68,7 +68,7 @@ function DailyTrendChart({
         </div>
       )}
       {rows.length > 0 && (
-        <div className="mt-2 flex justify-between text-[10px] text-steel-light">
+        <div className="mt-2 flex justify-between text-xs text-steel-light">
           <span>{formatDay(rows[0]?.timestamp)}</span>
           <span>{formatDay(rows[rows.length - 1]?.timestamp)}</span>
         </div>
@@ -90,8 +90,8 @@ function RankedTable({
 }) {
   const max = Math.max(1, ...rows.map((r) => Number(r.pageviews) || 0));
   return (
-    <div className="rounded-md border border-navy-800 bg-navy-900 p-5">
-      <p className="text-xs font-semibold text-steel-light">
+    <div className="row">
+      <p className="font-medium">
         {title}
       </p>
       {rows.length === 0 ? (
@@ -130,7 +130,7 @@ export default async function AnalyticsPage() {
   if (!isOwner(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-ivory">
+        <h1 className="hub-title">
           Analytics
         </h1>
         <p className="mt-6 text-steel-light">
@@ -144,17 +144,17 @@ export default async function AnalyticsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Analytics
       </h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <p className="lede mt-4 text-steel-light">
         Website traffic from Vercel Web Analytics — visible to the owner
         account only.
       </p>
 
       {!configStatus.configured ? (
-        <div className="mt-6 rounded-md border border-gold/50 bg-navy-900 p-5">
-          <p className="font-semibold text-ivory">Not set up yet</p>
+        <div className="mt-8">
+          <p className="text-xl font-medium">Not set up yet</p>
           <p className="mt-2 text-sm text-steel-light">
             Missing env var{configStatus.missing.length > 1 ? "s" : ""}:{" "}
             <span className="font-mono text-accent">
@@ -177,8 +177,8 @@ async function AnalyticsData() {
 
   if (!result.ok) {
     return (
-      <div className="mt-6 rounded-md border border-navy-800 bg-navy-900 p-5">
-        <p className="font-semibold text-ivory">Couldn&apos;t load analytics</p>
+      <div className="row mt-6">
+        <p className="text-xl font-medium">Couldn&apos;t load analytics</p>
         <p className="mt-2 text-sm text-steel-light">{result.error}</p>
         <p className="mt-2 text-xs text-steel-light">
           Double-check the token, project ID, and (if the project is under a
@@ -193,20 +193,20 @@ async function AnalyticsData() {
   const { totals, daily, topPages, topReferrers, devices, since, until } = result.data;
 
   return (
-    <div className="mt-6 space-y-4">
+    <div className="mt-6">
       <p className="text-xs text-steel-light">
         {formatDay(`${since}T00:00:00Z`)} – {formatDay(`${until}T00:00:00Z`)} (days
         are UTC). Public pages only — E-Board and login pages are excluded.
         Updates every 5 minutes.
       </p>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-x-10 sm:grid-cols-2">
         <SummaryCard label="Page Views" value={totals.pageviews} />
         <SummaryCard label="Unique Visitors" value={totals.visitors} />
       </div>
 
       <DailyTrendChart rows={daily} />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-x-10 sm:grid-cols-2">
         <RankedTable
           title="Top Pages"
           rows={topPages}

@@ -96,63 +96,63 @@ export default function VideoUploadForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
+      className="hub-form"
     >
-      <h2 className="font-display text-lg text-ivory">
+      <h2 className="hub-h2">
         Add a video
       </h2>
-      <label className="block text-sm">
-        <span className="text-steel-light">Video file</span>
+      <label className="label">
+        <span>Video file</span>
         <input
           type="file"
           name="file"
           accept="video/*"
           required
-          className="mt-1 block w-full text-sm text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-gold file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-gold-light"
+          className="file"
         />
       </label>
       <p className="text-xs text-steel-light">
         Under 50MB, already compressed — an mp4 exported straight from
         Instagram works well.
       </p>
-      <label className="block text-sm">
-        <span className="text-steel-light">Cover image (optional)</span>
+      <label className="label">
+        <span>Cover image (optional)</span>
         <input
           type="file"
           name="cover"
           accept="image/jpeg,image/png,image/webp"
-          className="mt-1 block w-full text-sm text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-navy-800 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-ivory hover:file:bg-navy-700"
+          className="file"
         />
       </label>
       <p className="text-xs text-steel-light">
         Shown on the homepage card before the clip plays. Skip it and the
         card uses a frame about 1 second in.
       </p>
-      <label className="block text-sm">
-        <span className="text-steel-light">Caption</span>
+      <label className="label">
+        <span>Caption</span>
         <input
           type="text"
           name="caption"
           required
           placeholder="e.g. Balcony DJ Set"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">Instagram link</span>
+      <label className="label">
+        <span>Instagram link</span>
         <input
           type="url"
           name="instagram_url"
           required
           placeholder="https://www.instagram.com/reel/..."
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
       {error && <p className="text-sm text-red-400">{error}</p>}
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+        className="key key-sm"
       >
         {pending ? "Uploading..." : "Add video"}
       </button>

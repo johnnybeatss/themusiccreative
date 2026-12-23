@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { updateDisplayName, type ProfileFormState } from "./actions";
 
 const initialState: ProfileFormState = { error: null };
@@ -14,24 +14,20 @@ export default function ProfileForm({
     updateDisplayName,
     initialState
   );
-  const mounted = useRef(false);
   const [justSaved, setJustSaved] = useState(false);
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (state === initialState) return; // nothing submitted yet
     setJustSaved(state.error === null);
   }, [state]);
 
   return (
     <form
       action={formAction}
-      className="mt-6 max-w-sm space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
+      className="hub-form"
     >
-      <label className="block text-sm">
-        <span className="text-steel-light">Display name</span>
+      <label className="label">
+        <span>Display name</span>
         <input
           id="displayName"
           type="text"
@@ -40,7 +36,7 @@ export default function ProfileForm({
           maxLength={60}
           defaultValue={currentName ?? ""}
           placeholder="e.g. Aileen Hernandez"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
       <p className="text-xs text-steel-light">
@@ -54,7 +50,7 @@ export default function ProfileForm({
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+        className="key key-sm"
       >
         {isPending ? "Saving..." : "Save name"}
       </button>

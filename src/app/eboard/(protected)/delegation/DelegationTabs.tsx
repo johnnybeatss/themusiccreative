@@ -6,15 +6,13 @@ export default function DelegationTabs({ active }: { active: "tasks" | "tabling"
     <Link
       href={href}
       aria-current={active === key ? "page" : undefined}
-      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-        active === key ? "bg-gold text-white" : "text-steel-light hover:text-ivory"
-      }`}
+      className="pad pad-sm"
     >
       {text}
     </Link>
   );
   return (
-    <nav aria-label="Delegation sections" className="mt-6 inline-flex rounded-full border border-navy-800 bg-navy-950 p-1">
+    <nav aria-label="Delegation sections" className="mt-6 flex gap-2">
       {tab("/eboard/delegation", "tasks", "Tasks")}
       {tab("/eboard/delegation/tabling", "tabling", "Tabling")}
     </nav>

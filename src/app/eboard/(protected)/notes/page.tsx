@@ -1,3 +1,4 @@
+import AddPanel from "@/components/hub/AddPanel";
 import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import NoteForm from "./NoteForm";
@@ -30,7 +31,7 @@ export default async function NotesPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Leadership notes
       </h1>
       {!editable && (
@@ -40,19 +41,23 @@ export default async function NotesPage() {
         </p>
       )}
 
-      {editable && <NoteForm />}
+      {editable && (
+        <AddPanel label="Write a note">
+          <NoteForm />
+        </AddPanel>
+      )}
 
       {notes.length === 0 ? (
         <p className="mt-6 text-steel-light">No notes yet.</p>
       ) : (
-        <ul className="mt-6 space-y-4">
+        <ul className="rows mt-6">
           {notes.map((n) => (
             <li
               key={n.id}
-              className="rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold"
+              className="row"
             >
               <div className="flex items-start justify-between gap-3">
-                <p className="font-semibold text-ivory">{n.title}</p>
+                <p className="text-xl font-medium">{n.title}</p>
                 {editable && <DeleteNoteButton id={n.id} />}
               </div>
               {n.body && (

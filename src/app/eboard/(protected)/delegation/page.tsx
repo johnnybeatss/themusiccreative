@@ -1,3 +1,4 @@
+import AddPanel from "@/components/hub/AddPanel";
 import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import { signedUrlMap } from "@/lib/dbAggregates";
@@ -114,19 +115,19 @@ export default async function DelegationPage() {
   return (
     <div>
       <LiveRefresh tables={LIVE_TABLES} />
-      <h1 className="font-display text-3xl text-ivory">Delegation</h1>
-      <p className="mt-4 text-sm text-steel-light">Who owns what, in priority order.</p>
+      <h1 className="hub-title">Delegation</h1>
+      <p className="lede mt-4 text-steel-light">Who owns what, in priority order.</p>
       <DelegationTabs active="tasks" />
 
       {loadError && (
-        <p role="alert" className="mt-4 rounded-lg border border-red-400/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+        <p role="alert" className="mt-4 border-l-4 border-red-400 pl-4 text-red-200">
           Couldn&apos;t load the board: {loadError}. If this says a table or column doesn&apos;t exist, run
           supabase/migrations/0049_delegations.sql, 0051_delegation_v2.sql and 0052_team_roles_and_due_dates.sql in the Supabase SQL editor.
         </p>
       )}
 
       {!myMemberId && (
-        <p className="mt-4 rounded-lg border border-navy-800 bg-navy-900 px-3 py-2 text-sm text-steel-light">
+        <p className="row mt-4 text-sm text-steel-light">
           Your login isn&apos;t linked to your Team entry yet, so tasks assigned to you won&apos;t show as yours. An admin
           can link it on the Team page.
         </p>
@@ -150,7 +151,7 @@ export default async function DelegationPage() {
               id="caller_id"
               name="caller_id"
               defaultValue={meeting?.caller_id ?? ""}
-              className="rounded-lg border border-navy-800 bg-navy-900 px-2 py-1 text-xs text-ivory focus:border-gold focus:outline-none"
+              className="field field-sm"
             >
               <option value="">Nobody</option>
               {roster.map((m) => (
@@ -159,14 +160,16 @@ export default async function DelegationPage() {
                 </option>
               ))}
             </select>
-            <button type="submit" className="rounded-full border border-navy-700 px-3 py-1 text-xs font-semibold hover:text-ivory">
+            <button type="submit" className="pad pad-sm">
               Change
             </button>
           </form>
         )}
       </div>
 
-      <DelegationForm members={roster.map(({ id, name, role, area }) => ({ id, name, role, area: (isTeamArea(area) ? area : null) as TeamArea | null }))} />
+      <AddPanel label="Add a task">
+        <DelegationForm members={roster.map(({ id, name, role, area }) => ({ id, name, role, area: (isTeamArea(area) ? area : null) as TeamArea | null }))} />
+      </AddPanel>
 
       <div className="mt-8">
         <DelegationBoard

@@ -86,17 +86,17 @@ export default function EboardLoginForm() {
 
   if (status === "sent") {
     return (
-      <div className="mx-auto max-w-md px-5 py-16">
-        <h1 className="font-display text-2xl text-ivory">
+      <div className="max-w-md">
+        <h1 className="title-lg">
           Check your email
         </h1>
-        <p className="mt-6 text-sm text-steel-light">
+        <p className="lede mt-5 text-steel-light">
           We sent a sign-in link to{" "}
           <span className="font-medium text-ivory">{email}</span>. Click it
           to get into the E-Board area — no password needed.
         </p>
-        <form onSubmit={handleCode} className="mt-6 space-y-3">
-          <label className="block text-sm text-steel-light">
+        <form onSubmit={handleCode} className="mt-8 grid gap-6">
+          <label className="label">
             Or enter the code from the email
             <input
               inputMode="numeric"
@@ -105,49 +105,50 @@ export default function EboardLoginForm() {
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
               maxLength={10}
               placeholder="123456"
-              className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-900 px-3 py-2 text-center text-lg tracking-[0.4em] text-ivory placeholder:text-steel-light/50 focus:border-gold focus:outline-none"
+              className="field !text-2xl tracking-[0.3em]"
             />
           </label>
           <button
             type="submit"
             disabled={verifying || code.length < 6}
-            className="w-full rounded-lg bg-gold px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+            className="key justify-self-start"
           >
             {verifying ? "Checking..." : "Sign in with code"}
           </button>
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error && <p className="text-red-400">{error}</p>}
         </form>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-md px-5 py-16">
-      <h1 className="font-display text-2xl text-ivory">
+    <div className="max-w-md">
+      <h1 className="title-lg">
         E-Board login
       </h1>
-      <p className="mt-6 text-sm text-steel-light">
+      <p className="lede mt-5 text-steel-light">
         Access is invite-only. Enter the email your account was created
         with and we&apos;ll send you a sign-in link — no password needed.
       </p>
-      <form onSubmit={handleSubmit} className="mt-6 space-y-3">
+      <form onSubmit={handleSubmit} className="mt-8 grid gap-6">
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@fiu.edu"
-          className="w-full rounded-lg border border-navy-800 bg-navy-900 px-3 py-2 text-sm text-ivory placeholder:text-steel-light transition-colors focus:border-gold focus:outline-none"
+          aria-label="Your email"
+          className="field"
         />
         <button
           type="submit"
           disabled={status === "sending"}
-          className="w-full rounded-lg bg-gold px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+          className="key justify-self-start"
         >
           {status === "sending" ? "Sending..." : "Send sign-in link"}
         </button>
         {status === "error" && (
-          <p className="text-sm text-red-400">{error}</p>
+          <p className="text-red-400">{error}</p>
         )}
       </form>
     </div>

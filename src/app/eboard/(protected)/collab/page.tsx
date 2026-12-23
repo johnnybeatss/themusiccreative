@@ -9,7 +9,7 @@ export default async function CollabAdminPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-ivory">Collab board</h1>
+        <h1 className="hub-title">Collab board</h1>
         <p className="mt-6 text-steel-light">Collab posts are reviewed by owner/admin accounts.</p>
       </div>
     );
@@ -28,8 +28,8 @@ export default async function CollabAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">Collab board</h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <h1 className="hub-title">Collab board</h1>
+      <p className="lede mt-4 text-steel-light">
         Nothing shows on the{" "}
         <Link href="/collab" className="text-accent hover:underline">
           public board
@@ -38,13 +38,13 @@ export default async function CollabAdminPage() {
         anything with phone numbers/emails in it, spam, or sketchy links.
       </p>
 
-      <h2 className="mt-8 font-display text-xl text-ivory">
+      <h2 className="mt-8 hub-h2">
         NEEDS REVIEW <span className="text-steel-light">({pending.length})</span>
       </h2>
       {pending.length === 0 ? (
         <p className="mt-3 text-sm text-steel-light">All caught up.</p>
       ) : (
-        <ul className="mt-3 space-y-3">
+        <ul className="rows mt-6">
           {pending.map((p) => (
             <CollabPostItem key={p.id} post={p} />
           ))}
@@ -53,8 +53,8 @@ export default async function CollabAdminPage() {
 
       {reviewed.length > 0 && (
         <>
-          <h2 className="mt-10 font-display text-xl text-ivory">Approved</h2>
-          <ul className="mt-3 space-y-3">
+          <h2 className="mt-10 hub-h2">Approved</h2>
+          <ul className="rows mt-6">
             {reviewed.map((p) => (
               <CollabPostItem key={p.id} post={p} />
             ))}

@@ -25,13 +25,9 @@ export default function ItemChecklist({
 }) {
   const [state, formAction, isPending] = useActionState(addItem, initialState);
   const formRef = useRef<HTMLFormElement>(null);
-  const mounted = useRef(false);
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (state === initialState) return; // nothing submitted yet
     if (state.error === null) {
       formRef.current?.reset();
     }
@@ -42,7 +38,7 @@ export default function ItemChecklist({
       {items.length === 0 ? (
         <p className="text-sm text-steel-light">Nothing here yet.</p>
       ) : (
-        <ul className="space-y-2">
+        <ul className="rows">
           {items.map((item) => (
             <ReportItemRow key={item.id} item={item} editable={editable} />
           ))}
@@ -60,12 +56,12 @@ export default function ItemChecklist({
             placeholder={
               kind === "todo" ? "Add a to-do..." : "Add a content idea..."
             }
-            className="w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+            className="field"
           />
           <button
             type="submit"
             disabled={isPending}
-            className="shrink-0 rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+            className="key key-sm shrink-0"
           >
             Add
           </button>

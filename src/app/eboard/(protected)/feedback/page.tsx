@@ -24,7 +24,7 @@ export default async function FeedbackHubPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-ivory">
+        <h1 className="hub-title">
           Feedback
         </h1>
         <p className="mt-6 text-steel-light">
@@ -38,10 +38,10 @@ export default async function FeedbackHubPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Feedback
       </h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <p className="lede mt-4 text-steel-light">
         Responses from the public /feedback board — never visible outside
         the E-Board area. New ones are marked read as you scroll past them.
       </p>
@@ -49,7 +49,7 @@ export default async function FeedbackHubPage() {
       {feedback.length === 0 ? (
         <p className="mt-6 text-steel-light">No responses yet.</p>
       ) : (
-        <ul className="mt-6 space-y-4">
+        <ul className="rows mt-6">
           {feedback.map((f) => (
             <FeedbackItem key={f.id} feedback={f} />
           ))}

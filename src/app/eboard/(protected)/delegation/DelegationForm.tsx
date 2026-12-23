@@ -7,8 +7,8 @@ import { createDelegation, type DelegationActionResult } from "./actions";
 type Member = { id: string; name: string; role: string; area: TeamArea | null };
 
 const field =
-  "mt-1 block w-full rounded-lg border border-navy-800 bg-navy-900 px-3 py-2 text-sm font-normal normal-case tracking-normal text-ivory placeholder:text-steel focus:border-gold focus:outline-none";
-const label = "text-xs font-semibold uppercase tracking-wide text-steel-light";
+  "field font-normal";
+const label = "label";
 
 // Any E-Board member can add a task (RLS records them as its creator).
 export default function DelegationForm({ members }: { members: Member[] }) {
@@ -41,7 +41,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         submitted.current = true;
         action(fd);
       }}
-      className="mt-6 grid gap-3 rounded-md border border-navy-800 bg-navy-950 p-4 md:grid-cols-4 md:items-end"
+      className="hub-form !max-w-none md:grid-cols-4 md:items-end"
     >
       <div role="radiogroup" aria-label="Type" className="flex gap-2 md:col-span-4">
         {(
@@ -52,9 +52,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         ).map(([k, text]) => (
           <label
             key={k}
-            className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              kind === k ? "border-gold bg-gold text-white" : "border-navy-800 text-steel-light hover:text-ivory"
-            }`}
+            className="pad pad-sm"
           >
             <input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} className="sr-only" />
             {text}
@@ -144,13 +142,6 @@ export default function DelegationForm({ members }: { members: Member[] }) {
           ))}
         </select>
       </label>
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-60"
-      >
-        {pending ? "Adding…" : flyer ? "Request flyer" : "Add task"}
-      </button>
       <label className={`${label} md:col-span-2`}>
         {flyer ? "Logo, photo, inspiration" : "Files (optional)"}
         <input
@@ -158,16 +149,23 @@ export default function DelegationForm({ members }: { members: Member[] }) {
           name="files"
           multiple
           accept="image/*,application/pdf"
-          className="mt-1 block w-full text-sm font-normal normal-case tracking-normal text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-navy-800 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-ivory hover:file:bg-navy-700"
+          className="file"
         />
       </label>
       <label className="inline-flex items-center gap-2 self-center text-sm text-steel-light">
-        <input type="checkbox" name="is_private" className="h-4 w-4 accent-[#2436db]" />
+        <input type="checkbox" name="is_private" className="h-5 w-5 accent-gold" />
         Private
       </label>
       <p className="text-xs text-steel-light md:col-span-4">
         Whoever you assign gets an email with the task. Private tasks are only visible to you, the assignee and admins. Images or PDFs, up to 15MB each.
       </p>
+      <button
+        type="submit"
+        disabled={pending}
+        className="key key-sm md:col-span-4"
+      >
+        {pending ? "Adding…" : flyer ? "Request flyer" : "Add task"}
+      </button>
       {state.error && (
         <p role="alert" className="text-sm text-red-300 md:col-span-4">
           {state.error}

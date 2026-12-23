@@ -12,7 +12,7 @@ export default async function CheckinAdminPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-ivory">Check-in</h1>
+        <h1 className="hub-title">Check-in</h1>
         <p className="mt-6 text-steel-light">Attendance is restricted to owner/admin accounts.</p>
       </div>
     );
@@ -32,8 +32,8 @@ export default async function CheckinAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">Check-in</h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <h1 className="hub-title">Check-in</h1>
+      <p className="lede mt-4 text-steel-light">
         Open an event to get its QR code — put it on the projector or a table
         sign. Check-in works from 3 hours before start until 12 hours after.
       </p>
@@ -41,15 +41,15 @@ export default async function CheckinAdminPage() {
       {(events ?? []).length === 0 ? (
         <p className="mt-6 text-steel-light">No recent or upcoming events.</p>
       ) : (
-        <ul className="mt-6 space-y-3">
+        <ul className="rows mt-6">
           {(events ?? []).map((e) => (
             <li key={e.id}>
               <Link
                 href={`/eboard/checkin/${e.id}`}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold"
+                className="row flex flex-wrap items-center justify-between gap-3"
               >
                 <div>
-                  <p className="font-semibold text-ivory">{e.name}</p>
+                  <p className="text-xl font-medium">{e.name}</p>
                   <p className="text-xs text-steel-light">{formatEventDateTime(e.date)}</p>
                 </div>
                 <p className="text-sm text-steel-light">

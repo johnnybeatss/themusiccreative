@@ -1,3 +1,4 @@
+import AddPanel from "@/components/hub/AddPanel";
 import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import VideoUploadForm from "./VideoUploadForm";
@@ -44,16 +45,20 @@ export default async function VideosAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Feed videos
       </h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <p className="lede mt-4 text-steel-light">
         {editable
           ? "Manage the clips that autoplay in the homepage “Straight From The Feed” wheel."
           : "What's currently in the homepage feed wheel. Adding and removing clips is limited to owner/admin accounts."}
       </p>
 
-      {editable && <VideoUploadForm />}
+      {editable && (
+        <AddPanel label="Add a clip">
+          <VideoUploadForm />
+        </AddPanel>
+      )}
 
       {videos.length === 0 ? (
         <p className="mt-6 text-steel-light">
@@ -61,7 +66,7 @@ export default async function VideosAdminPage() {
           least one is added.
         </p>
       ) : (
-        <div className="mt-6 space-y-3">
+        <div className="rows mt-6">
           {videos.map((v) => (
             <VideoListItem key={v.id} video={v} editable={editable} />
           ))}

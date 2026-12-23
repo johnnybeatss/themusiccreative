@@ -1,3 +1,4 @@
+import AddPanel from "@/components/hub/AddPanel";
 import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import MemberForm from "./MemberForm";
@@ -76,28 +77,34 @@ export default async function TeamAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Team
       </h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <p className="lede mt-4 text-steel-light">
         {editable
           ? "Manage what shows up on the public Team page — photos, bios, and display order."
           : "Everyone on E-Board — tap the Instagram icon to connect."}
       </p>
 
-      {editable && <MemberForm nextOrder={nextOrder} />}
+      {editable && (
+        <AddPanel label="Add a member">
+          <MemberForm nextOrder={nextOrder} />
+        </AddPanel>
+      )}
 
       {editable && members.length > 0 && (
-        <MemberLinks
-          members={members.map((m) => ({ id: m.id, name: m.name, pair_id: m.pair_id ?? null, pair_name: m.pair_name ?? null, profile_id: m.profile_id ?? null }))}
-          logins={logins}
-        />
+        <AddPanel label="Pairs and logins" quiet>
+          <MemberLinks
+            members={members.map((m) => ({ id: m.id, name: m.name, pair_id: m.pair_id ?? null, pair_name: m.pair_name ?? null, profile_id: m.profile_id ?? null }))}
+            logins={logins}
+          />
+        </AddPanel>
       )}
 
       {members.length === 0 ? (
         <p className="mt-6 text-steel-light">No team members yet.</p>
       ) : (
-        <div className="mt-6 space-y-3">
+        <div className="rows mt-6">
           {members.map((m) => (
             <MemberListItem
               key={m.id}

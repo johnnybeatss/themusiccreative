@@ -1,3 +1,4 @@
+import AddPanel from "@/components/hub/AddPanel";
 import { createClient } from "@/lib/supabase/server";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import OpportunityForm from "./OpportunityForm";
@@ -39,21 +40,25 @@ export default async function OpportunitiesAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Opportunities
       </h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <p className="lede mt-4 text-steel-light">
         {editable
           ? "Manage what shows up on the public Opportunities page. Postings with a deadline auto-hide once it passes; others auto-hide 60 days after they're added."
           : "What's currently on the public Opportunities page. Adding, editing, and removing is limited to owner/admin accounts."}
       </p>
 
-      {editable && <OpportunityForm />}
+      {editable && (
+        <AddPanel label="Add an opportunity">
+          <OpportunityForm />
+        </AddPanel>
+      )}
 
       {opportunities.length === 0 ? (
         <p className="mt-6 text-steel-light">No opportunities yet.</p>
       ) : (
-        <div className="mt-6 space-y-4">
+        <div className="rows mt-6">
           {opportunities.map((o) => (
             <OpportunityListItem
               key={o.id}

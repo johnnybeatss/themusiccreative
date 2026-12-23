@@ -1,3 +1,4 @@
+import MemberPhoto from "@/components/hub/MemberPhoto";
 import Link from "next/link";
 import DelegationTabs from "../DelegationTabs";
 import LogTablingForm from "./LogTablingForm";
@@ -51,12 +52,12 @@ export default function TablingView({
   return (
     <div>
       {live}
-      <h1 className="font-display text-3xl text-ivory">Delegation</h1>
-      <p className="mt-4 text-sm text-steel-light">Who owns what, in priority order.</p>
+      <h1 className="hub-title">Delegation</h1>
+      <p className="lede mt-4 text-steel-light">Who owns what, in priority order.</p>
       <DelegationTabs active="tabling" />
 
       <section className="mt-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+        <div className="row">
           <p className="text-xs font-semibold text-steel-light">{semesterLabel(semester)} requirement</p>
           <p className="mt-1 font-display text-3xl text-ivory">
             {required} tabling{required === 1 ? "" : "s"}
@@ -72,7 +73,7 @@ export default function TablingView({
                 id="required"
                 name="required"
                 defaultValue={String(required)}
-                className="rounded-lg border border-navy-800 bg-navy-950 px-2 py-1 text-xs text-ivory focus:border-gold focus:outline-none"
+                className="field field-sm"
               >
                 {[1, 2, 3, 4].map((n) => (
                   <option key={n} value={n}>
@@ -80,7 +81,7 @@ export default function TablingView({
                   </option>
                 ))}
               </select>
-              <button type="submit" className="rounded-full border border-navy-700 px-3 py-1 text-xs font-semibold text-steel-light hover:text-ivory">
+              <button type="submit" className="pad pad-sm">
                 Set
               </button>
             </form>
@@ -88,14 +89,14 @@ export default function TablingView({
             <p className="text-xs text-steel-light">Per person on E-Board</p>
           )}
         </div>
-        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+        <div className="row">
           <p className="text-xs font-semibold text-steel-light">You</p>
           <p className="mt-1 font-display text-3xl text-ivory">{myMemberId ? `${mine} of ${required}` : "Not linked"}</p>
           <p className="text-xs text-steel-light">
             {myMemberId ? (mine >= required ? "Done for the semester." : `${required - mine} to go.`) : "An admin can link your login on the Team page."}
           </p>
         </div>
-        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+        <div className="row">
           <p className="text-xs font-semibold text-steel-light">E-Board</p>
           <p className="mt-1 font-display text-3xl text-ivory">
             {metCount} of {roster.length}
@@ -113,27 +114,20 @@ export default function TablingView({
         />
       )}
 
-      <ul className="mt-6 flex flex-col gap-3">
+      <ul className="rows mt-6">
         {roster.map((m) => {
           const list = byMember.get(m.id) ?? [];
           const n = list.length;
           const dot = n >= required ? "bg-emerald-400 shadow-[0_0_10px_3px_rgba(52,211,153,0.55)]" : n > 0 ? "bg-amber-300 shadow-[0_0_10px_3px_rgba(252,211,77,0.55)]" : "bg-slate-400";
           const pct = Math.min(100, Math.round((n / Math.max(required, 1)) * 100));
           return (
-            <li key={m.id} className="rounded-md border border-navy-800 bg-navy-900 p-3 sm:p-4">
+            <li key={m.id} className="row">
               <div className="flex items-center gap-3 sm:gap-4">
-                {m.photo_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={m.photo_url} alt="" className="h-11 w-11 shrink-0 rounded-md object-cover object-top" />
-                ) : (
-                  <div aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy-800 font-display text-steel-light">
-                    {m.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
-                  </div>
-                )}
+                <MemberPhoto url={m.photo_url} name={m.name} className="h-14 w-14" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-ivory">
+                  <p className="font-medium text-ivory">
                     {m.name}
-                    <span className="ml-2 text-xs font-normal text-steel-light">{m.role}</span>
+                    <span className="block text-xs font-normal text-steel-light">{m.role}</span>
                   </p>
                   <div className="mt-1.5 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-navy-800" aria-hidden>
                     <div className="h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
@@ -173,9 +167,9 @@ export default function TablingView({
       </ul>
 
       {manager && (
-        <section className="mt-8 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-md border border-navy-800 bg-navy-950 p-4">
-            <h2 className="text-xs font-semibold text-steel-light">Tabling types</h2>
+        <section className="mt-12 grid gap-x-10 gap-y-8 lg:grid-cols-2">
+          <div className="row">
+            <h2 className="hub-h2">Tabling types</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {allTypes.map((t) => (
                 <li key={t.id}>
@@ -185,9 +179,8 @@ export default function TablingView({
                     <button
                       type="submit"
                       title={t.active ? "Click to hide from the log form" : "Click to use again"}
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                        t.active ? "bg-gold text-white" : "border border-navy-700 text-steel-light line-through"
-                      }`}
+                      aria-pressed={t.active}
+                      className={`pad pad-sm ${t.active ? "" : "text-steel-light line-through"}`}
                     >
                       {t.name}
                     </button>
@@ -204,28 +197,28 @@ export default function TablingView({
                 name="name"
                 maxLength={40}
                 placeholder="e.g. Songwriting"
-                className="min-w-0 flex-1 rounded-lg border border-navy-800 bg-navy-900 px-3 py-1.5 text-sm text-ivory placeholder:text-steel focus:border-gold focus:outline-none"
+                className="field field-sm min-w-0 flex-1"
               />
-              <button type="submit" className="rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold text-steel-light hover:text-ivory">
+              <button type="submit" className="pad pad-sm">
                 Add
               </button>
             </form>
           </div>
-          <div className="rounded-md border border-navy-800 bg-navy-950 p-4">
-            <h2 className="text-xs font-semibold text-steel-light">Fill-ins from DJ Inquiries</h2>
+          <div className="row">
+            <h2 className="hub-h2">Fill-ins from DJ Inquiries</h2>
             {inquiries.length === 0 ? (
               <p className="mt-3 text-sm text-steel-light">No DJ inquiries yet.</p>
             ) : (
-              <ul className="mt-3 flex flex-col gap-1.5 text-sm">
+              <ul className="mt-3 flex flex-col gap-3 text-sm">
                 {inquiries.map((q) => (
-                  <li key={q.id} className="flex justify-between gap-3 text-steel-light">
-                    <span className="truncate text-ivory">{q.requester_name}</span>
-                    <span className="shrink-0 text-xs">{q.event_type}</span>
+                  <li key={q.id} className="text-steel-light">
+                    <span className="block text-ivory">{q.requester_name}</span>
+                    <span className="block text-xs [overflow-wrap:anywhere]">{q.event_type}</span>
                   </li>
                 ))}
               </ul>
             )}
-            <Link href="/eboard/dj-inquiries" className="mt-3 inline-block text-xs text-accent underline">
+            <Link href="/eboard/dj-inquiries" className="link mt-4 inline-block">
               Open DJ Inquiries
             </Link>
           </div>

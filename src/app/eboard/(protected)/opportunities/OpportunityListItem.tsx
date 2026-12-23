@@ -57,7 +57,7 @@ export default function OpportunityListItem({
   const isStale = deadlinePassed || (!opportunity.deadline && age >= STALE_AFTER_DAYS);
 
   return (
-    <div className="rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
+    <div className="row">
       <div className="flex items-start gap-3">
         {opportunity.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -66,12 +66,12 @@ export default function OpportunityListItem({
             decoding="async"
             src={opportunity.image_url}
             alt=""
-            className="h-14 w-14 shrink-0 rounded-lg object-cover"
+            className="h-14 w-14 shrink-0 object-cover"
           />
         )}
         <div className="flex-1">
           <div className="flex items-start justify-between gap-3">
-            <p className="font-semibold text-ivory">{opportunity.title}</p>
+            <p className="text-xl font-medium">{opportunity.title}</p>
             <StatusPill status={opportunity.status} />
           </div>
           <p className="mt-1 text-sm text-steel-light">
@@ -90,7 +90,7 @@ export default function OpportunityListItem({
               href={opportunity.contact_link}
               target="_blank"
               rel="noreferrer"
-              className="mt-1 inline-block text-sm text-accent underline"
+              className="link mt-1 inline-block break-all"
             >
               {opportunity.contact_link}
             </a>
@@ -102,7 +102,7 @@ export default function OpportunityListItem({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="text-xs text-steel-light hover:text-accent"
+            className="act"
           >
             Edit
           </button>
@@ -121,7 +121,7 @@ export default function OpportunityListItem({
             <input type="hidden" name="id" value={opportunity.id} />
             <button
               type="submit"
-              className="text-xs text-steel-light hover:text-red-400"
+              className="act act-danger"
             >
               Delete
             </button>

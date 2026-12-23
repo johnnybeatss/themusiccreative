@@ -24,7 +24,7 @@ export default function DeleteApplicationButton({
       <input type="hidden" name="resume_path" value={resumePath} />
       <button
         type="submit"
-        className="text-xs text-steel-light transition-colors hover:text-red-400"
+        className="act act-danger"
       >
         Delete
       </button>

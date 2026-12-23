@@ -15,7 +15,7 @@ export default async function ReportsPage() {
   if (!report) {
     return (
       <div>
-        <h1 className="font-display text-3xl text-ivory">
+        <h1 className="hub-title">
           Weekly report
         </h1>
         <p className="mt-6 text-steel-light">
@@ -36,7 +36,7 @@ export default async function ReportsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
+      <h1 className="hub-title">
         Weekly report
       </h1>
       <p className="mt-4 text-sm font-semibold text-accent">
@@ -44,7 +44,7 @@ export default async function ReportsPage() {
       </p>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           Upcoming events
         </h2>
         {upcomingEvents.length === 0 ? (
@@ -52,11 +52,11 @@ export default async function ReportsPage() {
             Nothing on the calendar right now.
           </p>
         ) : (
-          <ul className="mt-3 space-y-2">
+          <ul className="rows mt-6">
             {upcomingEvents.map((e) => (
               <li
                 key={e.id}
-                className="rounded-lg border border-navy-800 bg-navy-900 px-4 py-2.5 text-sm"
+                className="row text-sm"
               >
                 <span className="text-ivory">{e.name}</span>
                 <span className="ml-2 text-steel-light">
@@ -69,7 +69,7 @@ export default async function ReportsPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           To-do list
         </h2>
         <ItemChecklist
@@ -81,7 +81,7 @@ export default async function ReportsPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           Content ideas
         </h2>
         <ItemChecklist
@@ -93,7 +93,7 @@ export default async function ReportsPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           Notes from leadership
         </h2>
         {!editable && (
@@ -106,8 +106,8 @@ export default async function ReportsPage() {
       </section>
 
       {pastReports.length > 0 && (
-        <section className="mt-10 border-t border-navy-800 pt-6">
-          <h2 className="font-display text-lg text-ivory">
+        <section className="mt-14">
+          <h2 className="hub-h2">
             Past weeks
           </h2>
           <ul className="mt-3 space-y-1">
@@ -115,7 +115,7 @@ export default async function ReportsPage() {
               <li key={r.id}>
                 <Link
                   href={`/eboard/reports/${r.id}`}
-                  className="text-sm text-steel-light transition-colors hover:text-accent"
+                  className="act"
                 >
                   Week of {formatWeekRange(r.week_start, r.week_end)}
                 </Link>

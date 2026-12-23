@@ -1,205 +1,102 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  FileText,
-  Calendar,
-  FolderOpen,
-  StickyNote,
-  PartyPopper,
-  MessageSquare,
-  Briefcase,
-  UserPlus,
-  Disc3,
-  Users,
-  Mail,
-  BarChart3,
-  Mic2,
-  Handshake,
-  QrCode,
-  ListChecks,
-  ClipboardCheck,
-  Palette,
-} from "lucide-react";
-import Reveal from "@/components/Reveal";
-import { getEffectiveRole, canManage, isOwner } from "@/lib/supabase/role";
+import Footage from "@/components/Footage";
+import { formatEventDateTime, upcomingCutoffIso } from "@/lib/eventTimezone";
+import { visibleHubGroups } from "@/lib/hubLinks";
+import { getEffectiveProfile, canManage, isOwner } from "@/lib/supabase/role";
+import { createClient } from "@/lib/supabase/server";
 import { getUnreadCountsByHref } from "@/lib/supabase/unreadCounts";
 
-const sections = [
-  {
-    href: "/eboard/events",
-    label: "Events",
-    description: "Add, edit, and remove what shows on the public Events page.",
-    icon: PartyPopper,
-  },
-  {
-    href: "/eboard/opportunities",
-    label: "Opportunities",
-    description: "Add, edit, and remove what shows on the public Opportunities page.",
-    icon: Briefcase,
-  },
-  {
-    href: "/eboard/team",
-    label: "Team",
-    description: "Photos, bios, and display order for the public Team page.",
-    icon: Users,
-  },
-  {
-    href: "/eboard/join-submissions",
-    label: "Join Submissions",
-    description: "Responses from the public Join form — export to Excel.",
-    icon: UserPlus,
-  },
-  {
-    href: "/eboard/dj-inquiries",
-    label: "DJ Inquiries",
-    description: "Event DJ booking requests — export to Excel.",
-    icon: Disc3,
-  },
-  {
-    href: "/eboard/team-applications",
-    label: "Team Applications",
-    description: "Applications to join E-Board, with resumes — export to Excel.",
-    icon: UserPlus,
-  },
-  {
-    href: "/eboard/track-submissions",
-    label: "Track Submissions",
-    description: "Music sent in before the homepage form was removed.",
-    icon: Mic2,
-  },
-  {
-    href: "/eboard/checkin",
-    label: "Check-in",
-    description: "Event QR codes, attendance, and Excel export.",
-    icon: QrCode,
-  },
-  {
-    href: "/eboard/collab",
-    label: "Collab Board",
-    description: "Approve collab posts before they go public.",
-    icon: Handshake,
-  },
-  {
-    href: "/eboard/feedback",
-    label: "Feedback",
-    description: "Responses from the public feedback board — private to E-Board.",
-    icon: MessageSquare,
-  },
-  {
-    href: "/eboard/weekly-email",
-    label: "Weekly Email",
-    description: "Review and send the auto-drafted weekly events email.",
-    icon: Mail,
-  },
-  {
-    href: "/eboard/delegation",
-    label: "Delegation",
-    description: "Who owns what, in priority order. Claim tasks, add files, request flyers.",
-    icon: ListChecks,
-  },
-  {
-    href: "/eboard/delegation/tabling",
-    label: "Tabling",
-    description: "This semester's tabling requirement and who has met it.",
-    icon: ClipboardCheck,
-  },
-  {
-    href: "/eboard/brand-kit",
-    label: "Brand Kit",
-    description: "Logo, colors, fonts and graphics for flyers and merch.",
-    icon: Palette,
-  },
-  {
-    href: "/eboard/reports",
-    label: "Weekly Reports",
-    description: "This week's events, to-dos, content ideas, and notes.",
-    icon: FileText,
-  },
-  {
-    href: "/eboard/calendar",
-    label: "Meeting Calendar",
-    description: "E-Board meeting schedule and Google Calendar link.",
-    icon: Calendar,
-  },
-  {
-    href: "/eboard/resources",
-    label: "Drive Resources",
-    description: "Team deck and shared files, all in one Drive folder.",
-    icon: FolderOpen,
-  },
-  {
-    href: "/eboard/notes",
-    label: "Leadership Notes",
-    description: "Free-form internal notes for E-Board.",
-    icon: StickyNote,
-  },
-  {
-    href: "/eboard/analytics",
-    label: "Analytics",
-    description: "Website traffic from Vercel Web Analytics — owner only.",
-    icon: BarChart3,
-  },
-];
+async function getNextEvent(): Promise<{ id: string; name: string; date: string; location: string | null } | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("events")
+    .select("id, name, date, location")
+    .gte("date", upcomingCutoffIso())
+    .order("date", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  if (error) console.error("Failed to load next event:", error.message);
+  return data ?? null;
+}
 
 export default async function EboardHomePage() {
-  const [role, UNREAD_COUNTS] = await Promise.all([
-    getEffectiveRole(),
-    getUnreadCountsByHref(),
-  ]);
-  // Feedback, Join Submissions, DJ Inquiries, Team Applications, Weekly
-  // Email, and Track Submissions are owner/admin-only — see
-  // supabase/migrations/0011_feedback_admin_only.sql,
-  // 0014_join_and_dj_inquiries.sql, 0021_team_applications.sql,
-  // 0022_weekly_email_drafts.sql, and 0029_track_submissions.sql.
-  const OWNER_ADMIN_ONLY = [
-    "/eboard/feedback",
-    "/eboard/join-submissions",
-    "/eboard/dj-inquiries",
-    "/eboard/team-applications",
-    "/eboard/weekly-email",
-    "/eboard/track-submissions",
-    "/eboard/checkin",
-    "/eboard/collab",
-  ];
-  // Stricter than OWNER_ADMIN_ONLY — site traffic data, owner account only.
-  const OWNER_ONLY = ["/eboard/analytics"];
-  const visibleSections = sections.filter((s) => {
-    if (OWNER_ONLY.includes(s.href)) return isOwner(role);
-    if (OWNER_ADMIN_ONLY.includes(s.href)) return canManage(role);
-    return true;
-  });
+  const [profile, unread, next] = await Promise.all([getEffectiveProfile(), getUnreadCountsByHref(), getNextEvent()]);
+  const role = profile?.role ?? null;
+  const manage = canManage(role);
+  const groups = visibleHubGroups({ manage, owner: isOwner(role) });
+  const waiting = groups.flatMap((g) => g.links).filter((l) => (unread[l.href] ?? 0) > 0);
 
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">
-        E-Board
-      </h1>
-      <p className="mt-4 text-sm text-steel-light">
-        Internal tools — none of this is visible on the public site.
-      </p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {visibleSections.map((s, i) => (
-          <Reveal key={s.href} delay={i * 0.05} className="h-full">
-            <Link
-              href={s.href}
-              className="group relative flex h-full items-start gap-4 rounded-md border border-navy-800 bg-navy-900 p-5 transition-colors hover:border-gold"
-            >
-              {(UNREAD_COUNTS[s.href] ?? 0) > 0 && (
-                <span className="absolute right-4 top-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1.5 text-xs font-bold text-white">
-                  {UNREAD_COUNTS[s.href]}
-                </span>
-              )}
-              <s.icon
-                className="mt-0.5 h-6 w-6 shrink-0 text-steel-light transition-colors group-hover:text-accent"
-                strokeWidth={1.5}
-              />
-              <div>
-                <p className="font-semibold text-ivory">{s.label}</p>
-                <p className="mt-1 text-sm text-steel-light">
-                  {s.description}
-                </p>
-              </div>
-            </Link>
-          </Reveal>
+      <Footage
+        radius={260}
+        mediaClassName="hub-melt"
+        className="flex min-h-[17rem] items-end md:-mt-10 md:min-h-[24rem]"
+        media={<Image src="/footage/panel.webp" alt="" fill priority sizes="(min-width: 768px) 75vw, 100vw" className="object-cover object-[50%_35%]" />}
+      >
+        <h1 className="hub-title relative pb-3 !text-[clamp(3.4rem,8vw,7rem)]">{profile?.displayName ? `Hey, ${profile.displayName}` : "E-Board"}</h1>
+      </Footage>
+
+      <div className="mt-8 grid gap-x-14 gap-y-12 lg:grid-cols-2">
+        {manage && (
+          <section>
+            <h2 className="hub-h2">Waiting on you</h2>
+            {waiting.length === 0 ? (
+              <p className="mt-3 text-steel-light">Nothing new. Every inbox is read.</p>
+            ) : (
+              <ul className="rows mt-4">
+                {waiting.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="row group flex items-baseline gap-5 !py-3">
+                      <span className="min-w-12 font-display text-5xl text-accent">{unread[l.href]}</span>
+                      <span className="text-xl font-medium group-hover:underline">{l.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        <section>
+          <h2 className="hub-h2">Next event</h2>
+          {next ? (
+            <>
+              <p className="mt-3 text-xl font-medium">{next.name}</p>
+              <p className="text-steel-light">
+                {formatEventDateTime(next.date)}
+                {next.location ? `, ${next.location}` : ""}
+              </p>
+              <Link href="/eboard/events" className="key key-navy key-sm mt-4">
+                Open events
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="mt-3 text-steel-light">Nothing on the calendar yet.</p>
+              <Link href="/eboard/events" className="key key-sm mt-4">
+                {manage ? "Add an event" : "Open events"}
+              </Link>
+            </>
+          )}
+        </section>
+      </div>
+
+      <div className="mt-16 grid gap-x-14 gap-y-12 lg:grid-cols-2">
+        {groups.map((g) => (
+          <section key={g.label}>
+            <h2 className="hub-h2">{g.label}</h2>
+            <ul className="rows mt-4">
+              {g.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="row group block !py-3.5">
+                    <span className="block text-xl font-medium group-hover:underline">{l.label}</span>
+                    <span className="block text-steel-light">{l.about}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
     </div>

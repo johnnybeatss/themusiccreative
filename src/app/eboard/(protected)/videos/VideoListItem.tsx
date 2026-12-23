@@ -18,24 +18,24 @@ export default function VideoListItem({
   editable: boolean;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
+    <div className="row flex items-center gap-4">
       <video
         src={video.video_url}
         poster={video.cover_url ?? undefined}
         muted
         playsInline
-        className="h-20 w-16 shrink-0 rounded-lg object-cover"
+        className="h-20 w-16 shrink-0 object-cover"
       />
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-ivory">{video.caption}</p>
         {!video.cover_url && (
-          <p className="text-[11px] text-steel-light">No cover image</p>
+          <p className="text-xs text-steel-light">No cover image</p>
         )}
         <a
           href={video.instagram_url}
           target="_blank"
           rel="noreferrer"
-          className="truncate text-xs text-accent underline"
+          className="block truncate text-sm text-accent hover:underline"
         >
           {video.instagram_url}
         </a>
@@ -60,7 +60,7 @@ export default function VideoListItem({
           <input type="hidden" name="cover_path" value={video.cover_path ?? ""} />
           <button
             type="submit"
-            className="shrink-0 text-xs text-steel-light hover:text-red-400"
+            className="act act-danger shrink-0"
           >
             Delete
           </button>

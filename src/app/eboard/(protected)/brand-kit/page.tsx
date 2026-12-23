@@ -25,21 +25,21 @@ const GRAPHICS = ["cd", "headphones", "mic-handheld", "mic-vintage", "speaker", 
 export default function BrandKitPage() {
   return (
     <div>
-      <h1 className="font-display text-3xl text-ivory">Brand kit</h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <h1 className="hub-title">Brand kit</h1>
+      <p className="lede mt-4 text-steel-light">
         The TMC logo, colors, fonts and graphics. Use these for flyers, recap posts and merch, and attach a partner&apos;s logo
         to a Flyer request on Delegation.
       </p>
 
-      <section className="mt-8">
-        <h2 className="text-xs font-semibold text-steel-light">Logo</h2>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+      <section className="mt-12">
+        <h2 className="hub-h2">Logo</h2>
+        <div className="mt-3 grid gap-x-8 sm:grid-cols-2">
           {LOGOS.map((l) => (
             <a
               key={l.file}
               href={l.file}
               download
-              className="group flex items-center gap-4 rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold"
+              className="row group flex items-center gap-4"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={l.file} alt="" className="h-16 w-16 rounded-full bg-abyss object-contain" />
@@ -52,12 +52,12 @@ export default function BrandKitPage() {
         </div>
       </section>
 
-      <section className="mt-8">
-        <h2 className="text-xs font-semibold text-steel-light">Colors</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+      <section className="mt-12">
+        <h2 className="hub-h2">Colors</h2>
+        <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
           {COLORS.map((c) => (
-            <li key={c.hex} className="flex items-center gap-3 rounded-md border border-navy-800 bg-navy-900 p-3">
-              <span aria-hidden className="h-12 w-12 shrink-0 rounded-md border border-white/10" style={{ background: c.hex }} />
+            <li key={c.hex} className="row flex items-center gap-3">
+              <span aria-hidden className="h-12 w-12 shrink-0 border border-white/10" style={{ background: c.hex }} />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold text-ivory">{c.name}</span>
                 <span className="text-xs text-steel-light">{c.use}</span>
@@ -68,21 +68,21 @@ export default function BrandKitPage() {
         </ul>
       </section>
 
-      <section className="mt-8 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+      <section className="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        <div className="row">
           <p className="text-xs font-semibold text-steel-light">Headlines</p>
           <p className="mt-2 font-display text-4xl text-ivory">BBH Bogle</p>
           <p className="mt-1 text-xs text-steel-light">Capitals only, set tight. Free on Google Fonts.</p>
         </div>
-        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+        <div className="row">
           <p className="text-xs font-semibold text-steel-light">Body</p>
           <p className="mt-2 text-3xl font-semibold text-ivory">Familjen Grotesk</p>
           <p className="mt-1 text-xs text-steel-light">Everything else. Free on Google Fonts.</p>
         </div>
       </section>
 
-      <section className="mt-8">
-        <h2 className="text-xs font-semibold text-steel-light">Graphics</h2>
+      <section className="mt-12">
+        <h2 className="hub-h2">Graphics</h2>
         <ul className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-8">
           {GRAPHICS.map((g) => (
             <li key={g}>
@@ -90,7 +90,7 @@ export default function BrandKitPage() {
                 href={`/charms/${g}.png`}
                 download
                 title={`Download ${g.replace(/-/g, " ")}`}
-                className="flex aspect-square items-center justify-center rounded-md border border-navy-800 bg-navy-900 p-2 transition-colors hover:border-gold"
+                className="flex aspect-square items-center justify-center p-1 hover:bg-navy-900"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/charms/${g}.webp`} alt={g.replace(/-/g, " ")} className="max-h-full max-w-full object-contain" />

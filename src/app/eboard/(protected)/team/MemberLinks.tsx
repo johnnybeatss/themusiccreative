@@ -7,13 +7,13 @@ type Member = { id: string; name: string; pair_id: string | null; pair_name?: st
 type Login = { id: string; label: string };
 
 const select =
-  "w-full rounded-lg border border-navy-800 bg-navy-950 px-2 py-1.5 text-sm text-ivory focus:border-gold focus:outline-none";
+  "field field-sm";
 
 // Owner/admin panel: marketing pairs and login links used by Delegation.
 export default function MemberLinks({ members, logins }: { members: Member[]; logins: Login[] }) {
   return (
-    <section className="mt-6 rounded-md border border-navy-800 bg-navy-900 p-4">
-      <h2 className="font-display text-lg text-ivory">Pairs and logins</h2>
+    <section className="row mt-6">
+      <h2 className="hub-h2">Pairs and logins</h2>
       <p className="mt-1 text-sm text-steel-light">
         Each marketing member&apos;s pair is their helping hand on Delegation. Pick someone on the Team page, or type the name of a marketing member who isn&apos;t listed. Linking a login lets that person update their
         own tasks and log their own tablings. Logins show the name people set with &ldquo;Edit name&rdquo; in the sidebar.
@@ -37,7 +37,7 @@ function Row({ member, members, logins }: { member: Member; members: Member[]; l
   const [state, action, pending] = useActionState<LinkResult, FormData>(setMemberLinks, { error: null });
   return (
     <li>
-      <form action={action} className="grid items-center gap-2 rounded-lg border border-navy-800 bg-navy-950/50 p-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] sm:gap-3">
+      <form action={action} className="row grid items-center gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] sm:gap-3">
         <input type="hidden" name="id" value={member.id} />
         <span className="truncate text-sm font-semibold text-ivory">{member.name}</span>
         <label className="text-xs text-steel-light sm:contents">
@@ -75,7 +75,7 @@ function Row({ member, members, logins }: { member: Member; members: Member[]; l
         <button
           type="submit"
           disabled={pending}
-          className="w-16 rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold text-steel-light hover:text-ivory disabled:opacity-60"
+          className="pad pad-sm"
         >
           {pending ? "…" : state.savedId && !state.error ? "Saved" : "Save"}
         </button>

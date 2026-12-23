@@ -4,8 +4,8 @@ import { useActionState, useEffect, useRef } from "react";
 import { logTabling, type TablingResult } from "./actions";
 
 const field =
-  "mt-1 block w-full rounded-lg border border-navy-800 bg-navy-900 px-3 py-2 text-sm font-normal normal-case tracking-normal text-ivory placeholder:text-steel focus:border-gold focus:outline-none";
-const label = "text-xs font-semibold uppercase tracking-wide text-steel-light";
+  "field font-normal";
+const label = "label";
 
 export default function LogTablingForm({
   types,
@@ -33,7 +33,7 @@ export default function LogTablingForm({
         sent.current = true;
         action(fd);
       }}
-      className="mt-4 grid gap-3 rounded-md border border-navy-800 bg-navy-950 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
+      className="row mt-4 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
     >
       {members && (
         <label className={label}>
@@ -75,7 +75,7 @@ export default function LogTablingForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-60"
+        className="key key-sm"
       >
         {pending ? "Logging…" : "Log tabling"}
       </button>

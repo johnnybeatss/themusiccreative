@@ -16,7 +16,7 @@ export default function CopyHex({ hex }: { hex: string }) {
           /* clipboard blocked: the hex is visible to copy by hand */
         }
       }}
-      className="rounded-full border border-navy-700 px-2.5 py-1 font-mono text-xs text-steel-light hover:text-ivory"
+      className="act font-mono"
       aria-label={`Copy ${hex}`}
     >
       {copied ? "Copied" : hex}

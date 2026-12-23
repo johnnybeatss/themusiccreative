@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Bleed from "@/components/Bleed";
 import EboardLoginForm from "./EboardLoginForm";
 import { pageOpenGraph } from "@/lib/pageMetadata";
 
@@ -29,8 +30,10 @@ export const metadata: Metadata = {
 // the Supabase dashboard (Authentication > Users > Invite user).
 export default function EboardLoginPage() {
   return (
-    <Suspense fallback={null}>
-      <EboardLoginForm />
-    </Suspense>
+    <Bleed photo="/footage/mixer.webp" alt="A DJ mixer up close">
+      <Suspense fallback={null}>
+        <EboardLoginForm />
+      </Suspense>
+    </Bleed>
   );
 }

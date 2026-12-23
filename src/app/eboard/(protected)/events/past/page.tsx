@@ -58,11 +58,11 @@ export default async function PastEventsPage() {
 
   return (
     <div>
-      <Link href="/eboard/events" className="text-xs text-steel-light hover:text-accent">
+      <Link href="/eboard/events" className="act">
         &larr; Upcoming events
       </Link>
-      <h1 className="mt-3 font-display text-3xl text-ivory">Past events</h1>
-      <p className="mt-4 text-sm text-steel-light">
+      <h1 className="mt-3 hub-title">Past events</h1>
+      <p className="lede mt-4 text-steel-light">
         Everything that&apos;s already happened, newest first. Edit an event to
         add its recap and photos.
       </p>
@@ -70,32 +70,32 @@ export default async function PastEventsPage() {
       {list.length === 0 ? (
         <p className="mt-6 text-steel-light">No past events yet.</p>
       ) : (
-        <div className="mt-6 space-y-6">
+        <div className="rows mt-6">
           {list.map((e) => {
             const eventRsvps = rsvpsByEvent.get(e.id) ?? [];
             const counts = attendance.get(e.id);
             const checked = counts?.checkins ?? 0;
             const rsvpTotal = counts?.rsvps ?? eventRsvps.length;
             return (
-              <div key={e.id}>
+              <div key={e.id} className="border-b border-navy-800 [&>.row]:border-0 [&>.row]:pb-1">
                 <EventListItem event={e} editable={editable} />
                 {editable && (
-                  <div className="mt-2 rounded-md border border-navy-800 bg-navy-950 p-4">
+                  <div className="pb-6">
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                       <span className="font-semibold text-ivory">
                         {rsvpTotal} RSVP{rsvpTotal === 1 ? "" : "s"}
                       </span>
                       <span className="font-semibold text-ivory">{checked} checked in</span>
-                      <Link href={`/eboard/events/${e.id}/rsvps`} className="text-accent hover:underline">
+                      <Link href={`/eboard/events/${e.id}/rsvps`} className="link">
                         RSVP list
                       </Link>
-                      <Link href={`/eboard/checkin/${e.id}`} className="text-accent hover:underline">
+                      <Link href={`/eboard/checkin/${e.id}`} className="link">
                         Attendance
                       </Link>
                     </div>
                     {eventRsvps.length > 0 && (
                       <details className="mt-3">
-                        <summary className="cursor-pointer text-xs font-semibold text-steel-light hover:text-accent">
+                        <summary className="act">
                           Show RSVPs
                         </summary>
                         <ul className="mt-2 divide-y divide-navy-800">

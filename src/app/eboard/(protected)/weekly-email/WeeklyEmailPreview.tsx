@@ -27,9 +27,12 @@ export type WeeklyEmailDraft = {
 // only ever one active draft to review at a time).
 export default function WeeklyEmailPreview({
   draft,
+  latest = false,
 }: {
   draft: WeeklyEmailDraft;
+  latest?: boolean;
 }) {
+  const [startOpen] = useState(latest || !draft.reviewed_at);
   const [reviewed, setReviewed] = useState(!!draft.reviewed_at);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -55,16 +58,14 @@ export default function WeeklyEmailPreview({
   return (
     <div
       ref={ref}
-      className={`rounded-md border p-5 ${
-        reviewed ? "border-navy-800 bg-navy-900" : "border-gold/50 bg-navy-900"
-      }`}
+      className="row"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-semibold text-ivory">{draft.subject}</p>
+            <p className="text-xl font-medium">{draft.subject}</p>
             {!reviewed && (
-              <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
+              <span className="tag tag-new">
                 New
               </span>
             )}
@@ -74,7 +75,7 @@ export default function WeeklyEmailPreview({
             drafted {new Date(draft.created_at).toLocaleString()}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-5">
           {draft.status === "draft" ? (
             <form
               action={sendWeeklyEmailDraft}
@@ -91,13 +92,13 @@ export default function WeeklyEmailPreview({
               <input type="hidden" name="id" value={draft.id} />
               <button
                 type="submit"
-                className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light"
+                className="key key-sm"
               >
                 Send to subscribers
               </button>
             </form>
           ) : (
-            <span className="rounded-lg border border-navy-800 px-3 py-1.5 text-xs font-semibold text-steel-light">
+            <span className="text-steel-light">
               Sent {draft.sent_at ? new Date(draft.sent_at).toLocaleString() : ""}
             </span>
           )}
@@ -119,7 +120,7 @@ export default function WeeklyEmailPreview({
             />
             <button
               type="submit"
-              className="rounded-lg border border-navy-800 px-3 py-2 text-xs text-steel-light transition-colors hover:border-red-400 hover:text-red-400"
+              className="act act-danger"
             >
               Delete
             </button>
@@ -127,12 +128,17 @@ export default function WeeklyEmailPreview({
         </div>
       </div>
 
-      <iframe
-        srcDoc={draft.html}
-        sandbox=""
-        title={`Preview — ${draft.subject}`}
-        className="mt-4 h-[520px] w-full rounded-lg border border-navy-800 bg-white"
-      />
+      {/* New drafts and the latest one start open; older ones fold away. */}
+      <details open={startOpen} className="mt-2">
+        <summary className="act">Preview</summary>
+        <iframe
+          srcDoc={draft.html}
+          sandbox=""
+          loading="lazy"
+          title={`Preview — ${draft.subject}`}
+          className="mt-3 h-[34rem] w-full max-w-3xl bg-white"
+        />
+      </details>
     </div>
   );
 }

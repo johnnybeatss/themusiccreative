@@ -20,13 +20,10 @@ export default function Pagination({
     .filter((p) => p >= 1 && p <= pageCount)
     .sort((a, b) => a - b);
 
-  const base = "min-w-9 rounded-lg px-3 py-1.5 text-center text-sm font-semibold transition-colors";
-  const idle = `${base} border border-navy-800 text-steel-light hover:border-gold hover:text-ivory`;
-
   return (
     <nav aria-label="Pages" className="mt-8 flex flex-wrap items-center gap-2">
       {page > 1 && (
-        <Link href={href(page - 1)} className={idle} aria-label="Previous page">
+        <Link href={href(page - 1)} className="pad pad-sm" aria-label="Previous page">
           ‹
         </Link>
       )}
@@ -36,18 +33,18 @@ export default function Pagination({
           <Link
             href={href(p)}
             aria-current={p === page ? "page" : undefined}
-            className={p === page ? `${base} bg-gold text-ivory` : idle}
+            className="pad pad-sm"
           >
             {p}
           </Link>
         </span>
       ))}
       {page < pageCount && (
-        <Link href={href(page + 1)} className={idle} aria-label="Next page">
+        <Link href={href(page + 1)} className="pad pad-sm" aria-label="Next page">
           ›
         </Link>
       )}
-      <span className="ml-2 text-sm text-steel-light">{total} total</span>
+      <span className="ml-2 text-steel-light">{total} total</span>
     </nav>
   );
 }

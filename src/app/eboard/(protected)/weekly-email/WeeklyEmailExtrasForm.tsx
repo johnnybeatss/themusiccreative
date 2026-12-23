@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { saveWeeklyEmailExtras, type ExtrasFormState } from "./actions";
 
 export type WeeklyEmailExtras = {
@@ -17,7 +17,7 @@ export type WeeklyEmailExtras = {
 const initialState: ExtrasFormState = { error: null };
 
 const inputClass =
-  "mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none";
+  "field";
 const labelClass = "block text-sm";
 const sublabelClass = "text-steel-light";
 
@@ -39,12 +39,8 @@ export default function WeeklyEmailExtrasForm({
   // no feedback that anything actually happened. Skips the very first
   // render so it doesn't flash "Saved" before you've submitted anything.
   const [showSaved, setShowSaved] = useState(false);
-  const mounted = useRef(false);
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (state === initialState) return; // nothing submitted yet
     if (state.error === null) {
       setShowSaved(true);
       const t = setTimeout(() => setShowSaved(false), 3000);
@@ -55,10 +51,10 @@ export default function WeeklyEmailExtrasForm({
   return (
     <form
       action={formAction}
-      className="mt-6 space-y-5 rounded-md border border-navy-800 bg-navy-900 p-5"
+      className="hub-form"
     >
       <div>
-        <h2 className="font-display text-lg text-ivory">
+        <h2 className="hub-h2">
           Queue content for next week
         </h2>
         <p className="mt-1 text-sm text-steel-light">
@@ -74,7 +70,7 @@ export default function WeeklyEmailExtrasForm({
           The banner at the top of the email. Leave blank to auto-pick the
           nearest upcoming event.
         </p>
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <div className="mt-2 grid gap-x-8 gap-y-6 sm:grid-cols-2">
           <label className={labelClass}>
             <span className={sublabelClass}>Label</span>
             <input
@@ -116,7 +112,7 @@ export default function WeeklyEmailExtrasForm({
         <p className="mt-0.5 text-xs text-steel-light">
           Needs both a name and a blurb to show up — link is optional.
         </p>
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <div className="mt-2 grid gap-x-8 gap-y-6 sm:grid-cols-2">
           <label className={labelClass}>
             <span className={sublabelClass}>Name</span>
             <input
@@ -159,10 +155,10 @@ export default function WeeklyEmailExtrasForm({
             <img
               src={extras.recap_photo_url}
               alt=""
-              className="h-20 w-20 rounded-lg object-cover"
+              className="h-20 w-20 object-cover"
             />
             <label className="flex items-center gap-2 text-xs text-steel-light">
-              <input type="checkbox" name="remove_photo" className="accent-gold" />
+              <input type="checkbox" name="remove_photo" className="h-5 w-5 accent-gold" />
               Remove this photo
             </label>
           </div>
@@ -175,7 +171,7 @@ export default function WeeklyEmailExtrasForm({
             type="file"
             name="recap_photo"
             accept="image/*"
-            className="mt-1 block w-full text-sm text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-gold file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-gold-light"
+            className="file"
           />
           <span className="mt-1 block text-xs text-steel-light">
             Under 4MB.
@@ -197,7 +193,7 @@ export default function WeeklyEmailExtrasForm({
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+          className="key key-sm"
         >
           {isPending ? "Saving..." : "Save for next week"}
         </button>

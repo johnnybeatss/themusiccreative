@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Instagram } from "lucide-react";
+import MemberPhoto from "@/components/hub/MemberPhoto";
 import MemberForm from "./MemberForm";
 import { deleteMember } from "./actions";
 import { AREA_META, isTeamArea } from "@/lib/delegations";
@@ -34,29 +35,14 @@ export default function MemberListItem({
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
-      {member.photo_url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-            loading="lazy"
-            decoding="async"
-          src={member.photo_url}
-          alt=""
-          className="h-14 w-14 shrink-0 rounded-lg object-cover"
-        />
-      ) : (
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-navy-950">
-          <span className="font-display text-lg text-steel-light">
-            {member.name.charAt(0)}
-          </span>
-        </div>
-      )}
-      <div className="flex-1">
-        <p className="font-semibold text-ivory">{member.name}</p>
+    <div className="row flex flex-wrap items-center gap-x-5 gap-y-2">
+      <MemberPhoto url={member.photo_url} name={member.name} />
+      <div className="min-w-0 flex-1 basis-52">
+        <p className="text-xl font-medium">{member.name}</p>
         <p className="text-xs text-steel-light">
           {member.role}
           {isTeamArea(member.area) && (
-            <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${AREA_META[member.area].badge}`}>
+            <span className={`tag ml-2 ${AREA_META[member.area].badge}`}>
               {AREA_META[member.area].label}
             </span>
           )}
@@ -73,10 +59,10 @@ export default function MemberListItem({
               ? "Another member also has this order value"
               : "Display order"
           }
-          className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
+          className={`tag shrink-0 ${
             orderIsDuplicate
               ? "bg-red-500/15 text-red-400"
-              : "bg-navy-950 text-steel-light"
+              : ""
           }`}
         >
           #{member.sort_order}
@@ -100,7 +86,7 @@ export default function MemberListItem({
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="text-xs text-steel-light hover:text-accent"
+            className="act"
           >
             Edit
           </button>
@@ -115,7 +101,7 @@ export default function MemberListItem({
             <input type="hidden" name="id" value={member.id} />
             <button
               type="submit"
-              className="text-xs text-steel-light transition-colors hover:text-red-400"
+              className="act act-danger"
             >
               Delete
             </button>

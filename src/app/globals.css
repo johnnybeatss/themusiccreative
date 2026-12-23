@@ -271,6 +271,137 @@
     outline-offset: 3px;
   }
 
+  /* E-Board hub. Same parts as the public site, set a little smaller. Bumping
+     the two small text sizes here lifts every small line in the hub. */
+  .hub {
+    --text-xs: 0.9375rem;
+    --text-xs--line-height: 1.45;
+    --text-sm: 1.0625rem;
+    --text-sm--line-height: 1.5;
+    --radius-md: 0;
+    --radius-lg: 0;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  .hub-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 6vw, 5rem);
+    line-height: 0.9;
+    word-spacing: 0.06em;
+    text-wrap: balance;
+  }
+  .hub-h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.9rem;
+    line-height: 1;
+    word-spacing: 0.06em;
+  }
+  .hub-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    color: var(--color-steel-light);
+    font-weight: 450;
+  }
+  .hub-link:hover {
+    color: var(--color-ivory);
+  }
+  .hub-link[aria-current="page"] {
+    background: var(--color-gold);
+    color: #fff;
+    font-weight: 550;
+  }
+  .hub-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding-inline: 0.45rem;
+    border-radius: 999px;
+    background: #eef0ff;
+    color: #070919;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  /* A list item: a line under it, no box. */
+  .row {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--color-navy-800);
+  }
+  .rows {
+    border-top: 1px solid var(--color-navy-800);
+  }
+  .hub-form {
+    display: grid;
+    gap: 1.6rem;
+    max-width: 48rem;
+    padding-block: 2rem 2.5rem;
+  }
+  .hub-form > .key {
+    justify-self: start;
+  }
+  .hub-form .text-xs,
+  .label .text-xs {
+    font-weight: 400;
+  }
+  /* Small text actions: Edit, Delete, Cancel. Padded so they're tappable. */
+  .act {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    color: var(--color-accent);
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+  }
+  .act:hover {
+    color: var(--color-ivory);
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+  }
+  .act-danger:hover {
+    color: var(--color-red-400);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-navy-800);
+    color: var(--color-ivory);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .tag-new {
+    background: var(--color-gold);
+    color: #fff;
+  }
+  .pad-sm {
+    min-height: 2.5rem;
+    padding: 0.3rem 0.9rem;
+  }
+  .pad[aria-pressed="true"] {
+    box-shadow: none;
+    background: #eef0ff;
+    color: #070919;
+  }
+  .field-sm {
+    min-height: 2.5rem;
+    margin-top: 0;
+    padding-block: 0.3rem;
+    font-size: 1.0625rem;
+  }
+
   /* Footage (components/Footage.tsx). Two layers grade it blue; both have a
      hole at the light. */
   .footage-grade,
@@ -317,6 +448,13 @@
       mask: linear-gradient(transparent, #000 14%, #000 62%, transparent) no-repeat;
       clip-path: none;
     }
+  }
+  .hub-melt {
+    mask:
+      linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent),
+      linear-gradient(transparent, #000 18%, #000 45%, transparent 96%);
+    mask-composite: intersect;
+    mask-repeat: no-repeat;
   }
   /* For sections that stay stacked until the desktop layout. */
   @media (max-width: 1023px) {

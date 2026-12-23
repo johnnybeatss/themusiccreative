@@ -36,7 +36,7 @@ export default function EventListItem({
   }
 
   return (
-    <div className="rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
+    <div className="row">
       <div className="flex items-start gap-3">
         {event.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -45,20 +45,20 @@ export default function EventListItem({
             decoding="async"
             src={event.image_url}
             alt=""
-            className="h-14 w-14 shrink-0 rounded-lg object-cover"
+            className="h-14 w-14 shrink-0 object-cover"
           />
         )}
-        <div className="flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <p className="font-semibold text-ivory">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+            <p className="min-w-0 text-xl font-medium [overflow-wrap:anywhere]">
               {event.name}
               {event.posh_embed_html && (
-                <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
+                <span className="tag ml-2">
                   Posh
                 </span>
               )}
               {event.recap && (
-                <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
+                <span className="tag ml-2">
                   Recap
                 </span>
               )}
@@ -75,14 +75,14 @@ export default function EventListItem({
         <div className="mt-3 flex items-center gap-4">
           <Link
             href={`/eboard/events/${event.id}/rsvps`}
-            className="text-xs text-steel-light hover:text-accent"
+            className="act"
           >
             View RSVPs
           </Link>
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="text-xs text-steel-light hover:text-accent"
+            className="act"
           >
             Edit
           </button>
@@ -97,7 +97,7 @@ export default function EventListItem({
             <input type="hidden" name="id" value={event.id} />
             <button
               type="submit"
-              className="text-xs text-steel-light hover:text-red-400"
+              className="act act-danger"
             >
               Delete
             </button>

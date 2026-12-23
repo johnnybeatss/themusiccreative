@@ -43,7 +43,7 @@ export default async function EboardProtectedLayout({
   const canToggleDemo = isOwner(realRole);
 
   return (
-    <div className="hub wrap flex flex-col gap-8 py-10 sm:flex-row sm:items-start">
+    <div className="hub wrap flex flex-col gap-8 pt-4 md:flex-row md:items-start md:gap-12 md:pt-10 lg:gap-16">
       <SessionGuard />
       <EboardNav
         profile={profile}
@@ -51,7 +51,7 @@ export default async function EboardProtectedLayout({
         canToggleDemo={canToggleDemo}
         unreadCounts={unreadCounts}
       />
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="min-w-0 flex-1 pb-24">{children}</div>
     </div>
   );
 }

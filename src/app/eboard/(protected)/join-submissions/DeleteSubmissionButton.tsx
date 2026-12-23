@@ -21,7 +21,7 @@ export default function DeleteSubmissionButton({
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
-        className="text-xs text-steel-light transition-colors hover:text-red-400"
+        className="act act-danger"
       >
         Delete
       </button>
