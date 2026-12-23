@@ -138,7 +138,7 @@ export default async function HomePage() {
         </div>
       </HeroFootage>
 
-      <section className="pt-20 sm:pt-28" aria-label="Events">
+      <section className="overflow-x-clip pt-20 sm:pt-28" aria-label="Events">
         {nextEvent && (
           <div className="wrap mb-20 sm:mb-28">
             <EventTicket event={nextEvent} />

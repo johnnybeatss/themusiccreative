@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import TicketStub from "@/components/play/TicketStub";
+import { STRIP } from "@/components/play/paperTear";
 import { breakable } from "@/lib/breakable";
 
 export type NextEvent = { id: string; name: string; date: string; location: string | null };
@@ -18,18 +18,14 @@ function parts(ms: number) {
   ] as const;
 }
 
-const TEAR = 90;
-
-// The next event as a ticket. The stub is a normal link, and it also tears
-// off if you pull it. Countdown renders client-side only: the server's clock
+// The next event as a ticket. The stub is a normal link that rips off, by
+// pulling it or tapping it (play/TicketStub). Countdown renders client-side only: the server's clock
 // would never match the visitor's at hydration.
 export default function EventTicket({ event }: { event: NextEvent }) {
-  const router = useRouter();
   const href = `/events/${event.id}`;
   const [now, setNow] = useState<number | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotate = useTransform(x, [0, TEAR, 300], [0, 5, 22]);
+  // Once the stub can draw the paper along the rip, the ticket stops short of it.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     setNow(Date.now());
@@ -49,7 +45,11 @@ export default function EventTicket({ event }: { event: NextEvent }) {
 
   return (
     <div className="flex flex-col md:flex-row">
-      <Link href={href} className="paper min-w-0 flex-1 p-6 sm:p-10">
+      <Link
+        href={href}
+        style={{ "--rip": `${STRIP - 2}px` } as React.CSSProperties}
+        className={`paper min-w-0 flex-1 p-6 sm:p-10 ${ready ? "[clip-path:inset(0_0_var(--rip)_0)] md:[clip-path:inset(0_var(--rip)_0_0)]" : ""}`}
+      >
         <h2 className="title-lg break-words">{breakable(event.name.trim())}</h2>
         <p className="mt-4 text-lg font-medium">{when}</p>
         {event.location && <p className="text-lg text-steel-light">{event.location}</p>}
@@ -64,26 +64,7 @@ export default function EventTicket({ event }: { event: NextEvent }) {
             : now !== null && <p className="title-md text-accent">Happening right now</p>}
         </div>
       </Link>
-      <motion.div
-        drag
-        dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-        dragElastic={{ left: 0.02, right: 0.9, top: 0.15, bottom: 0.9 }}
-        dragTransition={{ bounceStiffness: 420, bounceDamping: 16 }}
-        onDragEnd={(_, i) => {
-          if (Math.hypot(i.offset.x, i.offset.y) < TEAR) return;
-          animate(x, 420, { duration: 0.35 });
-          animate(y, 260, { duration: 0.35, onComplete: () => router.push(href) });
-        }}
-        style={{ x, y, rotate, transformOrigin: "0 0" }}
-        className="grab pan-y paper relative border-t-[3px] border-dashed border-t-navy-700 md:w-56 md:border-l-[3px] md:border-t-0 md:border-l-navy-700"
-      >
-        <Link href={href} draggable={false} className="flex h-full items-center justify-center p-6 text-center">
-          <span className="title-md text-accent">
-            RSVP
-            <span className="mt-1 block font-sans text-sm font-medium tracking-normal text-steel-light">Tap or tear</span>
-          </span>
-        </Link>
-      </motion.div>
+      <TicketStub href={href} onReady={setReady} />
     </div>
   );
 }
