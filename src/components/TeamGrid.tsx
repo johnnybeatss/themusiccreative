@@ -47,7 +47,7 @@ export default function TeamGrid({ members }: { members: TeamMember[] }) {
                 )
               }
             >
-              {alias && <p className="marker pointer-events-none absolute bottom-4 left-4 -rotate-3 !text-[2.4rem]">{alias}</p>}
+              {alias && <p className="title-md pointer-events-none absolute bottom-4 left-4">{alias}</p>}
             </Footage>
             <h2 className="title-md mt-5">{name}</h2>
             <p className="mt-1.5 text-lg text-accent">{m.role}</p>

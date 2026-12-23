@@ -70,7 +70,7 @@ export default async function CollabPage({
               </p>
               {/* A blank note where the first post will hang. */}
               <a href="#post" className="paper mt-8 grid aspect-square w-full max-w-72 -rotate-2 place-items-center p-6 text-center transition-transform duration-200 hover:rotate-1">
-                <span className="marker !text-[2.6rem] text-accent">yours goes here</span>
+                <span className="title-md text-accent">yours goes here</span>
               </a>
             </div>
           ) : (

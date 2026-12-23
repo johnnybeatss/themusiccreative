@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
+import { breakable } from "@/lib/breakable";
 
 export type NextEvent = { id: string; name: string; date: string; location: string | null };
 
@@ -49,7 +50,7 @@ export default function EventTicket({ event }: { event: NextEvent }) {
   return (
     <div className="flex flex-col md:flex-row">
       <Link href={href} className="paper min-w-0 flex-1 p-6 sm:p-10">
-        <h2 className="title-lg break-words">{event.name.trim()}</h2>
+        <h2 className="title-lg break-words">{breakable(event.name.trim())}</h2>
         <p className="mt-4 text-lg font-medium">{when}</p>
         {event.location && <p className="text-lg text-steel-light">{event.location}</p>}
         <div className="mt-7 flex min-h-16 gap-7">

@@ -1,3 +1,4 @@
+import { breakable } from "@/lib/breakable";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -132,11 +133,11 @@ export default async function EventsPage({
                 <li key={e.id} className="mb-12 break-inside-avoid">
                   <Link href={`/events/${e.id}`} className="group block">
                     {src && <Flyer src={src} eager={i < 3} className="mb-4 w-full transition-transform duration-300 ease-out group-hover:-translate-y-1.5" />}
-                    <p className="marker text-accent">
+                    <p className="text-accent">
                       {new Date(e.date).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" })}
                     </p>
                     <h2 className={`break-words group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 ${src ? "title-md" : "title-lg"}`}>
-                      {shortEventName(e.name)}
+                      {breakable(shortEventName(e.name))}
                     </h2>
                     <p className="mt-2 text-lg text-steel-light">
                       {e.type}

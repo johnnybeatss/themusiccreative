@@ -1,3 +1,4 @@
+import { breakable } from "@/lib/breakable";
 import { upcomingCutoffIso } from "@/lib/eventTimezone";
 import Image from "next/image";
 import Link from "next/link";
@@ -166,11 +167,11 @@ export default async function HomePage() {
               <li key={e.id} className="shrink-0">
                 <Link href={`/events/${e.id}`} draggable={false} className="group block">
                   <Flyer src={e.src} eager={i < 3} className={`w-auto max-w-none transition-transform duration-300 ease-out group-hover:-translate-y-2 ${FLYER_H[i % 4]}`} />
-                  <p className="marker mt-4 text-accent">
+                  <p className="mt-4 text-accent">
                     {new Date(e.date).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" })}
                   </p>
                   {/* w-0 + min-w-full: the flyer sets the width, the name wraps to it. */}
-                  <p className="title-md w-0 min-w-full">{shortEventName(e.name)}</p>
+                  <p className="title-md w-0 min-w-full">{breakable(shortEventName(e.name))}</p>
                 </Link>
               </li>
             ))}

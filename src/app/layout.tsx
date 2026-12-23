@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Covered_By_Your_Grace, Special_Gothic, Special_Gothic_Condensed_One } from "next/font/google";
+import { BBH_Bogle, Familjen_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -7,9 +7,8 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PointerLight from "@/components/PointerLight";
 
-const condensed = Special_Gothic_Condensed_One({ subsets: ["latin"], adjustFontFallback: false, weight: "400", variable: "--font-condensed" });
-const gothic = Special_Gothic({ subsets: ["latin"], adjustFontFallback: false, variable: "--font-gothic" });
-const marker = Covered_By_Your_Grace({ subsets: ["latin"], weight: "400", variable: "--font-marker" });
+const heading = BBH_Bogle({ subsets: ["latin"], adjustFontFallback: false, weight: "400", variable: "--font-heading" });
+const text = Familjen_Grotesk({ subsets: ["latin"], adjustFontFallback: false, variable: "--font-text" });
 
 const SITE_URL = "https://themusiccreative.org";
 const SITE_TITLE = "The Music Creative @ FIU";
@@ -62,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${condensed.variable} ${gothic.variable} ${marker.variable}`}>
+    <html lang="en" className={`${heading.variable} ${text.variable}`}>
       <body className="flex min-h-screen flex-col overflow-x-clip bg-navy-950 font-sans text-ivory antialiased">
         <script
           type="application/ld+json"

@@ -9,8 +9,8 @@
  * 2027 "footage" look:
  *   - Club footage and photos run edge to edge, graded blue. The pointer
  *     carries a light that shows their real color (components/Footage.tsx).
- *   - Headlines: Special Gothic Condensed One. Text: Special Gothic.
- *     .marker (Covered By Your Grace) is only for notes written on things.
+ *   - Headlines: BBH Bogle, a tall gig-poster face that only has capitals.
+ *     Text: Familjen Grotesk. Nothing else.
  *   - No boxes. Photos fade into the page, forms are lines on the page.
  *   - Chrome gear is always something you can grab, never decoration.
  */
@@ -28,8 +28,8 @@
   /* Text-safe blue on navy. --color-gold is for fills only. */
   --color-accent: #9aa5ff;
 
-  --font-display: var(--font-condensed), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-gothic), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-heading), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-text), "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
@@ -55,13 +55,12 @@
 }
 
 @layer components {
-  .font-display {
+  .font-display,
+  .title-xl,
+  .title-lg,
+  .title-md {
     font-weight: 400;
-  }
-  .marker {
-    font-family: var(--font-marker), cursive;
-    font-size: 1.45em;
-    line-height: 1;
+    word-spacing: 0.06em;
   }
 
   .wrap {
@@ -75,18 +74,15 @@
   .title-lg,
   .title-md {
     font-family: var(--font-display);
-    font-weight: 400;
     text-wrap: balance;
   }
   .title-xl {
-    font-size: clamp(3.75rem, 11vw, 10rem);
-    line-height: 0.86;
-    letter-spacing: -0.012em;
+    font-size: clamp(3.4rem, 10.5vw, 9.5rem);
+    line-height: 0.84;
   }
   .title-lg {
-    font-size: clamp(2.6rem, 5.6vw, 5.25rem);
-    line-height: 0.92;
-    letter-spacing: -0.008em;
+    font-size: clamp(2.5rem, 5.4vw, 5rem);
+    line-height: 0.9;
   }
   .title-md {
     font-size: clamp(1.6rem, 2.2vw, 2.1rem);

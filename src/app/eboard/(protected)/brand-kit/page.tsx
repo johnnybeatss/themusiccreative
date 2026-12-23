@@ -71,12 +71,12 @@ export default function BrandKitPage() {
       <section className="mt-8 grid gap-3 sm:grid-cols-2">
         <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
           <p className="text-xs font-semibold text-steel-light">Headlines</p>
-          <p className="mt-2 font-display text-4xl text-ivory">Special Gothic Condensed One</p>
-          <p className="mt-1 text-xs text-steel-light">Sentence case, set tight. Free on Google Fonts.</p>
+          <p className="mt-2 font-display text-4xl text-ivory">BBH Bogle</p>
+          <p className="mt-1 text-xs text-steel-light">Capitals only, set tight. Free on Google Fonts.</p>
         </div>
         <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
           <p className="text-xs font-semibold text-steel-light">Body</p>
-          <p className="mt-2 text-3xl font-semibold text-ivory">Special Gothic</p>
+          <p className="mt-2 text-3xl font-semibold text-ivory">Familjen Grotesk</p>
           <p className="mt-1 text-xs text-steel-light">Everything else. Free on Google Fonts.</p>
         </div>
       </section>
