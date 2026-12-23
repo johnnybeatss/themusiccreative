@@ -51,7 +51,7 @@ export default async function TeamPage() {
           <TeamGrid members={members} />
         )}
       </div>
-      <Bleed photo="/footage/laptop.webp" alt="Two people around a DJ controller at a workshop">
+      <Bleed photo="/footage/laptop.webp" alt="Two people around a DJ controller at a workshop" focus="50% 5%">
         <h2 className="title-lg">There&apos;s room for one more</h2>
         <p className="lede mt-5 text-steel-light">We&apos;re always looking for people to help run the club.</p>
         <Link href="/join-team" className="key mt-7">

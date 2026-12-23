@@ -8,7 +8,7 @@ export default function Bleed({
   photo,
   alt,
   flip,
-  tall = "lg:min-h-[min(52rem,92svh)]",
+  tall = "md:min-h-[min(34rem,80svh)] lg:min-h-[min(52rem,92svh)]",
   focus,
   children,
 }: {
@@ -20,15 +20,15 @@ export default function Bleed({
   children: ReactNode;
 }) {
   return (
-    <div className="grid items-stretch lg:grid-cols-2 lg:gap-x-[5vw]">
+    <div className="grid items-stretch md:grid-cols-2 md:gap-x-[5vw]">
       <Footage
         radius={240}
         mediaClassName={flip ? "melt-l" : "melt-r"}
-        className={`h-[95vw] max-h-[36rem] lg:h-auto lg:max-h-none ${tall} ${flip ? "lg:order-2" : ""}`}
-        media={<Image src={photo} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" style={{ objectPosition: focus }} />}
+        className={`h-[88vw] sm:h-[60vw] md:h-auto ${tall} ${flip ? "md:order-2" : ""}`}
+        media={<Image src={photo} alt={alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: focus }} />}
       />
       <div
-        className={`relative -mt-16 self-center px-[clamp(1.25rem,3.2vw,3.25rem)] lg:mt-0 lg:py-16 ${flip ? "lg:pr-0" : "lg:pl-0"}`}
+        className={`relative -mt-16 self-center px-[clamp(1.25rem,3.2vw,3.25rem)] pb-20 md:mt-0 md:py-16 ${flip ? "md:pr-0" : "md:pl-0"}`}
       >
         {children}
       </div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Instagram, Linkedin } from "lucide-react";
 import Footage from "./Footage";
+import { photoFrame } from "@/lib/photoFrame";
 
 export type TeamMember = {
   id: string;
@@ -41,6 +42,7 @@ export default function TeamGrid({ members }: { members: TeamMember[] }) {
                     unoptimized
                     draggable={false}
                     className="h-full w-full object-cover object-top"
+                    style={photoFrame(m.photo_url)}
                   />
                 ) : (
                   <div className="flex h-full items-center justify-center bg-navy-800 font-display text-8xl">{name.charAt(0)}</div>

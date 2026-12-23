@@ -140,7 +140,7 @@ export default async function OpportunitiesPage() {
           Sign up to DJ
         </Link>
       </Bleed>
-      <Bleed photo="/footage/guitar.webp" alt="Someone playing guitar at Studio 24" flip>
+      <Bleed photo="/footage/guitar.webp" alt="Someone playing guitar at Studio 24" focus="50% 8%" flip>
         <h2 className="title-lg">Find someone to make music with</h2>
         <p className="lede mt-5 text-steel-light">
           Producers, artists, songwriters and DJs post what they&apos;re looking for.

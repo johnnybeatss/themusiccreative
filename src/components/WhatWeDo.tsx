@@ -38,8 +38,8 @@ export default function WhatWeDo() {
     <div className="grid items-center gap-y-8 lg:grid-cols-[1fr_1fr] lg:gap-x-[6vw]">
       <Footage
         radius={240}
-        mediaClassName="melt-r"
-        className="h-[88vw] max-h-[34rem] lg:h-[min(58rem,100svh)] lg:max-h-none"
+        mediaClassName="melt-r melt-stacked"
+        className="h-[88vw] max-h-[34rem] sm:h-[60vw] lg:h-[min(58rem,100svh)] lg:max-h-none"
         media={THINGS.map((t, i) => (
           <Image
             key={t.name}

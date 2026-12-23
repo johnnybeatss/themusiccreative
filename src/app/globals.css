@@ -311,9 +311,16 @@
     /* Blend layers leave a hairline on a fractional edge; cut it off. */
     clip-path: inset(0 0 0 2px);
   }
-  @media (max-width: 1023px) {
+  @media (max-width: 767px) {
     .melt-r,
     .melt-l {
+      mask: linear-gradient(transparent, #000 14%, #000 62%, transparent) no-repeat;
+      clip-path: none;
+    }
+  }
+  /* For sections that stay stacked until the desktop layout. */
+  @media (max-width: 1023px) {
+    .melt-stacked {
       mask: linear-gradient(transparent, #000 14%, #000 62%, transparent) no-repeat;
       clip-path: none;
     }

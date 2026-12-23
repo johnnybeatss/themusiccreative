@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footage from "./Footage";
 import Strip from "./Strip";
+import { photoFrame } from "@/lib/photoFrame";
 import { splitName, type TeamMember } from "./TeamGrid";
 
 export default function Crew({ members }: { members: TeamMember[] }) {
@@ -36,7 +37,7 @@ export default function Crew({ members }: { members: TeamMember[] }) {
                 media={
                   m.photo_url ? (
                     // unoptimized: see TeamGrid
-                    <Image src={m.photo_url} alt="" width={544} height={680} unoptimized draggable={false} className="h-full w-full object-cover object-top" />
+                    <Image src={m.photo_url} alt="" width={544} height={680} unoptimized draggable={false} className="h-full w-full object-cover object-top" style={photoFrame(m.photo_url)} />
                   ) : (
                     <div className="h-full bg-navy-800" />
                   )
