@@ -48,7 +48,7 @@ export default function WhatWeDo() {
             aria-hidden={i !== on}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
-            className={`object-cover transition-opacity duration-500 ${i === on ? "opacity-100" : "opacity-0"}`}
+            className={`object-cover object-[50%_12%] transition-opacity duration-500 lg:object-center ${i === on ? "opacity-100" : "opacity-0"}`}
           />
         ))}
       />
