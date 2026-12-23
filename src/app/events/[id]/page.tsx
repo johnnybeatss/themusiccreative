@@ -173,13 +173,6 @@ export default async function EventDetailPage({
   // field (a video, say) shows as is.
   const posh = poshEventUrl(event.posh_embed_html);
   const embed = posh ? null : event.posh_embed_html;
-  const poshButton = (className: string) =>
-    posh && !isPast ? (
-      <a href={posh} target="_blank" rel="noreferrer" className={`key ${className}`}>
-        RSVP on Posh
-        <ArrowUpRight size={18} aria-hidden />
-      </a>
-    ) : null;
 
   return (
     <article>
@@ -200,7 +193,12 @@ export default async function EventDetailPage({
       >
         <p>{formatEventDateTime(event.date)}</p>
         <p className="text-steel-light">{eventPlace(event)}</p>
-        {poshButton("mt-6")}
+        {posh && !isPast && (
+          <a href={posh} target="_blank" rel="noreferrer" className="key mt-6">
+            RSVP on Posh
+            <ArrowUpRight size={18} aria-hidden />
+          </a>
+        )}
       </PageHead>
 
       <div className={`wrap grid gap-10 pb-24 lg:gap-16 ${flyer ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
@@ -216,8 +214,6 @@ export default async function EventDetailPage({
             </p>
           )}
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            {/* The flyer puts the one up top off screen on phones. */}
-            {flyer && poshButton("w-full sm:w-auto lg:hidden")}
             {!isPast && <AddToCalendarButton event={event} />}
             <ShareEventButton eventName={event.name} />
             {event.guest_instagram_url && (
