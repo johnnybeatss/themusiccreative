@@ -52,12 +52,6 @@ export const RULES: ReplyRule[] = [
       `We'd love to have you! Join The Music Creative here: ${siteUrl}/join`,
   },
   {
-    id: "submit_track",
-    pattern: /\b(submit|submission|feature me|my (track|beat|song|music)|send (you )?my)\b/i,
-    reply: ({ siteUrl }) =>
-      `Want your music featured? Submit your track here: ${siteUrl}/#submit-track`,
-  },
-  {
     id: "collab",
     pattern: /\b(collab|collabs|collaborate|collaboration)\b/i,
     reply: ({ siteUrl }) =>
@@ -88,7 +82,6 @@ export const WELCOME_RULE: ReplyRule = {
       `• Events: ${siteUrl}/events`,
       `• Join TMC: ${siteUrl}/join`,
       `• Book a DJ: ${siteUrl}/dj-booking`,
-      `• Submit your music: ${siteUrl}/#submit-track`,
     ].join("\n"),
 };
 

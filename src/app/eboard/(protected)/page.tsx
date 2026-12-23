@@ -63,7 +63,7 @@ const sections = [
   {
     href: "/eboard/track-submissions",
     label: "Track Submissions",
-    description: "Music sent in from the homepage — export to Excel.",
+    description: "Music sent in before the homepage form was removed.",
     icon: Mic2,
   },
   {

@@ -81,7 +81,7 @@ export default async function TrackSubmissionsPage({
         )}
       </div>
       <p className="mt-4 text-sm text-steel-light">
-        Music people send in from the homepage.
+        Music people sent in while the homepage form was up. The form is gone, so nothing new comes in here.
       </p>
 
       {total === 0 ? (

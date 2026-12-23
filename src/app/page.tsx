@@ -13,7 +13,6 @@ import Crew from "@/components/Crew";
 import Questions from "@/components/Questions";
 import VideoWheel, { type FeedVideo } from "@/components/VideoWheel";
 import EventTicket, { type NextEvent } from "@/components/EventTicket";
-import TrackSubmitSection from "@/components/trackSubmit/TrackSubmitSection";
 import type { TeamMember } from "@/components/TeamGrid";
 import { createClient } from "@/lib/supabase/server";
 import { flyerFor, shortEventName } from "@/lib/flyers";
@@ -186,8 +185,6 @@ export default async function HomePage() {
       <section className="pt-16 sm:pt-20">
         <WhatWeDo />
       </section>
-
-      <TrackSubmitSection />
 
       {videos.length > 0 && (
         <section className="overflow-hidden pt-24 sm:pt-36">

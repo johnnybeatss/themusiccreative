@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of use" updated="October 5, 2026">
+    <LegalPage title="Terms of use" updated="December 23, 2026">
       <p>
         These terms cover your use of themusiccreative.org, run by The Music
         Creative @ FIU (&ldquo;TMC,&rdquo; &ldquo;we&rdquo;), a student-led
@@ -34,21 +34,12 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>Music you submit</h2>
+        <h2>Music you sent us</h2>
         <p className="mt-2">
-          When you submit a track on this site, you&apos;re
-          confirming that you made it or have the rights to share it, and that
-          it doesn&apos;t use anyone else&apos;s work without permission.
-        </p>
-        <p className="mt-2">
-          You keep full ownership of your music. By submitting, you give TMC
-          permission to play it on this site and to share it on TMC&apos;s
-          social accounts, with credit to you. If you
-          want a track taken down, reach out and we&apos;ll remove it.
-        </p>
-        <p className="mt-2">
-          We may decline or remove
-          any submission.
+          We no longer take track submissions on this site. If you sent us one
+          before, you keep full ownership of it, and we may still share it on
+          TMC&apos;s social accounts with credit to you. If you want it taken
+          down, reach out and we&apos;ll remove it.
         </p>
       </section>
 

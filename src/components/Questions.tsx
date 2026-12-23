@@ -37,16 +37,6 @@ const QA: [string, ReactNode][] = [
       and we&apos;ll call when a night fits.
     </>,
   ],
-  [
-    "Can I send you my music?",
-    <>
-      Yes.{" "}
-      <Link href="/#submit-track" className="link">
-        Upload it here
-      </Link>
-      . A beat, a song or a mix all work.
-    </>,
-  ],
 ];
 
 export default function Questions() {

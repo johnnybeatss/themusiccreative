@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 // third-party service gets added, update this page in the same change.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy policy" updated="October 5, 2026">
+    <LegalPage title="Privacy policy" updated="December 23, 2026">
       <p>
         The Music Creative @ FIU (&ldquo;TMC,&rdquo; &ldquo;we&rdquo;) is a
         student-led music organization at Florida International University.
@@ -50,8 +50,9 @@ export default function PrivacyPage() {
             notes you add.
           </li>
           <li>
-            <strong>Track submissions:</strong> track title, artist name,
-            Instagram handle, streaming links, and the audio file you upload.
+            <strong>Track submissions (no longer open):</strong> if you sent us
+            music before, we still have the track title, artist name,
+            Instagram handle, streaming links, and audio file.
           </li>
           <li>
             <strong>Feedback (/feedback):</strong> your message, and your name
@@ -72,7 +73,7 @@ export default function PrivacyPage() {
         <h2>How we use it</h2>
         <ul>
           <li>To contact you about the club, events, and opportunities you signed up for.</li>
-          <li>To review E-Board applications, DJ sign-ups, and track submissions.</li>
+          <li>To review E-Board applications and DJ sign-ups.</li>
           <li>To plan events (like headcounts from RSVPs).</li>
           <li>To send the weekly update email, if you subscribed.</li>
           <li>To improve the club and the site based on feedback.</li>

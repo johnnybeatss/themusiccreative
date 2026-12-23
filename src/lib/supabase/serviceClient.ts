@@ -14,7 +14,6 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 // Deliberate exceptions (each validates every input itself before writing):
 //   * src/app/checkin/[code]/actions.ts — check-ins have no public
 //     RLS policies, so they can ONLY be written through that action.
-//   * src/lib/discardUpload.ts — removes orphaned public uploads (guarded).
 //   * src/lib/delegationNotify.ts — reads one assignee's member row and
 //     login email to send a task email, only after the RLS-checked insert
 //     in delegation/actions.ts createDelegation succeeded. Read-only.
