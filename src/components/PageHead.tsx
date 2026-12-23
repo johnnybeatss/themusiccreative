@@ -21,7 +21,7 @@ export default function PageHead({
   title: string;
   // Link shown above the title on detail pages.
   back?: ReactNode;
-  // Event and battle names run long, so they're set a step smaller.
+  // Event names run long, so they're set a step smaller.
   long?: boolean;
   children?: ReactNode;
   photo: string;

@@ -147,16 +147,6 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  // Spotlight Battle open for voting → add a vote link (0037).
-  const { data: votingBattle } = await supabase
-    .from("beat_battles")
-    .select("id")
-    .eq("status", "voting")
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  const battleVoteUrl = votingBattle ? `${siteUrl}/battles/${votingBattle.id}` : null;
-
   // Miami Music teaser — same Ticketmaster source as /opportunities, just
   // a 7-day window instead of the full month, and capped smaller for an
   // email. Quietly empty if TICKETMASTER_API_KEY isn't set.
@@ -177,7 +167,6 @@ export async function GET(request: NextRequest) {
     events: weeklyEvents,
     siteUrl: siteUrl!,
     primaryCta,
-    battleVoteUrl,
     memberSpotlight,
     recap,
     miamiEvents,

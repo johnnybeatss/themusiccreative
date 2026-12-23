@@ -5,21 +5,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // Counting happens in Postgres, so results stay correct past Supabase's
 // 1,000-row response cap and the payload stays tiny.
 
-// entry_id -> vote count. battleId null = every battle (keyed the same way;
-// entry ids are globally unique).
-export async function voteTally(
-  supabase: SupabaseClient,
-  battleId: string | null
-): Promise<Map<string, number>> {
-  const { data, error } = await supabase.rpc("battle_vote_tally", { p_battle_id: battleId });
-  if (error) console.error("battle_vote_tally failed:", error.message);
-  const tally = new Map<string, number>();
-  for (const r of (data ?? []) as { entry_id: string; votes: number | string }[]) {
-    tally.set(r.entry_id, Number(r.votes));
-  }
-  return tally;
-}
-
 // event_id -> { rsvps, checkins }.
 export async function attendanceCounts(
   supabase: SupabaseClient

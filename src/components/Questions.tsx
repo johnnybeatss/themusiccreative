@@ -37,7 +37,16 @@ const QA: [string, ReactNode][] = [
       and we&apos;ll call when a night fits.
     </>,
   ],
-  ["Do I need an account to vote in a battle?", "No. Listen, pick one, done. It's one vote per person."],
+  [
+    "Can I send you my music?",
+    <>
+      Yes.{" "}
+      <Link href="/#submit-track" className="link">
+        Upload it here
+      </Link>
+      . A beat, a song or a mix all work.
+    </>,
+  ],
 ];
 
 export default function Questions() {

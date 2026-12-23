@@ -36,14 +36,14 @@ export default function TermsPage() {
       <section>
         <h2>Music you submit</h2>
         <p className="mt-2">
-          When you submit a track for the weekly Spotlight Battle, you&apos;re
+          When you submit a track on this site, you&apos;re
           confirming that you made it or have the rights to share it, and that
           it doesn&apos;t use anyone else&apos;s work without permission.
         </p>
         <p className="mt-2">
           You keep full ownership of your music. By submitting, you give TMC
           permission to play it on this site and to share it on TMC&apos;s
-          social accounts to promote the battle, with credit to you. If you
+          social accounts, with credit to you. If you
           want a track taken down, reach out and we&apos;ll remove it.
         </p>
         <p className="mt-2">

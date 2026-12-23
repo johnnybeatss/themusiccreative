@@ -13,7 +13,6 @@ import {
   Mail,
   BarChart3,
   Mic2,
-  Swords,
   Handshake,
   QrCode,
   ListChecks,
@@ -66,12 +65,6 @@ const sections = [
     label: "Track Submissions",
     description: "Music sent in from the homepage — export to Excel.",
     icon: Mic2,
-  },
-  {
-    href: "/eboard/battles",
-    label: "Spotlight Battles",
-    description: "Weekly vote — add tracks, open voting, crown the winner.",
-    icon: Swords,
   },
   {
     href: "/eboard/checkin",
@@ -164,7 +157,6 @@ export default async function EboardHomePage() {
     "/eboard/team-applications",
     "/eboard/weekly-email",
     "/eboard/track-submissions",
-    "/eboard/battles",
     "/eboard/checkin",
     "/eboard/collab",
   ];

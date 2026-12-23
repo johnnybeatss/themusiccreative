@@ -15,7 +15,6 @@ async function getUnreadCount(
     | "dj_inquiries"
     | "team_applications"
     | "track_submissions"
-    | "battle_entries"
     | "collab_posts"
 ) {
   const role = await getMyRole();
@@ -70,12 +69,8 @@ export async function getUnreadWeeklyEmailDraftCount(): Promise<number> {
   return count ?? 0;
 }
 
-// battle_entries / collab_posts use the same read_at inbox model — "unread"
+// collab_posts uses the same read_at inbox model — "unread"
 // = submitted but not yet opened in the hub (see 0033/0035 migrations).
-export function getUnreadBattleEntryCount(): Promise<number> {
-  return getUnreadCount("battle_entries");
-}
-
 export function getUnreadCollabPostCount(): Promise<number> {
   return getUnreadCount("collab_posts");
 }
@@ -86,7 +81,7 @@ export function getUnreadCollabPostCount(): Promise<number> {
 // of threading another prop through three files.
 // cache(): the E-Board layout and dashboard both call this in one request.
 export const getUnreadCountsByHref = cache(async (): Promise<Record<string, number>> => {
-  const [feedback, join, dj, team, email, track, battles, collab] =
+  const [feedback, join, dj, team, email, track, collab] =
     await Promise.all([
       getUnreadFeedbackCount(),
       getUnreadJoinSubmissionCount(),
@@ -94,7 +89,6 @@ export const getUnreadCountsByHref = cache(async (): Promise<Record<string, numb
       getUnreadTeamApplicationCount(),
       getUnreadWeeklyEmailDraftCount(),
       getUnreadTrackSubmissionCount(),
-      getUnreadBattleEntryCount(),
       getUnreadCollabPostCount(),
     ]);
   return {
@@ -104,7 +98,6 @@ export const getUnreadCountsByHref = cache(async (): Promise<Record<string, numb
     "/eboard/team-applications": team,
     "/eboard/weekly-email": email,
     "/eboard/track-submissions": track,
-    "/eboard/battles": battles,
     "/eboard/collab": collab,
   };
 });

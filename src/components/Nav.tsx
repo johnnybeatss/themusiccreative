@@ -8,7 +8,6 @@ import { ChevronDown, Instagram, Menu, X } from "lucide-react";
 
 const links = [
   { href: "/events", label: "Events" },
-  { href: "/battles", label: "Battles" },
   { href: "/opportunities", label: "Opportunities" },
   { href: "/calendar", label: "Calendar" },
   { href: "/team", label: "Team" },

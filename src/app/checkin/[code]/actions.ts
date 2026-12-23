@@ -6,7 +6,7 @@ import { checkinWindow, getEventByCheckinCode, schoolYearStart } from "@/lib/che
 
 // Writes with the service client on purpose — event_checkins has no public
 // RLS policies, so this action (which validates the code and the time
-// window) is the only way in. Same model as beat battle votes.
+// window) is the only way in.
 //
 // No honeypot/min-fill-time here: the form remembers people on their
 // device, so a returning member can legitimately submit in under a second.

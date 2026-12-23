@@ -52,12 +52,6 @@ export const RULES: ReplyRule[] = [
       `We'd love to have you! Join The Music Creative here: ${siteUrl}/join`,
   },
   {
-    id: "battles",
-    pattern: /\b(battle|battles|vote|voting)\b/i,
-    reply: ({ siteUrl }) =>
-      `Spotlight Battles, entries, and voting all live here: ${siteUrl}/battles`,
-  },
-  {
     id: "submit_track",
     pattern: /\b(submit|submission|feature me|my (track|beat|song|music)|send (you )?my)\b/i,
     reply: ({ siteUrl }) =>

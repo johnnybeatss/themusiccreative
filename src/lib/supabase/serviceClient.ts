@@ -12,10 +12,8 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 // role key directly instead of a session.
 //
 // Deliberate exceptions (each validates every input itself before writing):
-//   * src/app/battles/[id]/actions.ts castVote — battle_votes has no public
-//     RLS policies, so votes can ONLY be written through that action.
-//   * src/lib/battles.ts — signs URLs for approved entries only.
-//   * src/app/checkin/[code]/actions.ts — check-ins, same reasoning as votes.
+//   * src/app/checkin/[code]/actions.ts — check-ins have no public
+//     RLS policies, so they can ONLY be written through that action.
 //   * src/lib/discardUpload.ts — removes orphaned public uploads (guarded).
 //   * src/lib/delegationNotify.ts — reads one assignee's member row and
 //     login email to send a task email, only after the RLS-checked insert

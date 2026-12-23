@@ -29,7 +29,9 @@ const nextConfig = {
   async redirects() {
     // Pages retired in the 2027 redesign.
     return [
-      { source: "/spotlights", destination: "/battles", permanent: true },
+      { source: "/spotlights", destination: "/events", permanent: true },
+      { source: "/battles", destination: "/events", permanent: true },
+      { source: "/battles/:id", destination: "/events", permanent: true },
       { source: "/leaderboard", destination: "/events", permanent: true },
     ];
   },

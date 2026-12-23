@@ -15,7 +15,6 @@ import {
   Mail,
   BarChart3,
   Mic2,
-  Swords,
   Handshake,
   QrCode,
   ListChecks,
@@ -43,7 +42,6 @@ const NAV_GROUPS = [
       { href: "/eboard/team", label: "Team", icon: Users },
       { href: "/eboard/opportunities", label: "Opportunities", icon: Briefcase },
       { href: "/eboard/videos", label: "Feed Videos", icon: Video },
-      { href: "/eboard/battles", label: "Spotlight Battles", icon: Swords },
       { href: "/eboard/checkin", label: "Check-in", icon: QrCode },
     ],
   },
@@ -136,7 +134,6 @@ export default function EboardNav({
     "/eboard/videos",
     "/eboard/track-submissions",
     // 0033/0034/0035 — all owner/admin-only at the RLS level.
-    "/eboard/battles",
     "/eboard/checkin",
     "/eboard/collab",
   ];

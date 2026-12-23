@@ -7,7 +7,6 @@ import HeroFootage from "@/components/HeroFootage";
 import Strip from "@/components/Strip";
 import Flyer from "@/components/Flyer";
 import WhatWeDo from "@/components/WhatWeDo";
-import { weekPositionNow } from "@/lib/battleWeek";
 import Footage from "@/components/Footage";
 import Bleed from "@/components/Bleed";
 import Crew from "@/components/Crew";
@@ -17,7 +16,6 @@ import EventTicket, { type NextEvent } from "@/components/EventTicket";
 import TrackSubmitSection from "@/components/trackSubmit/TrackSubmitSection";
 import type { TeamMember } from "@/components/TeamGrid";
 import { createClient } from "@/lib/supabase/server";
-import { getOpenSubmissionsBattleId } from "@/lib/battles";
 import { flyerFor, shortEventName } from "@/lib/flyers";
 
 const BUCKET = "feed-videos";
@@ -110,10 +108,9 @@ const WAYS = [
 ];
 
 export default async function HomePage() {
-  const [videos, nextEvent, openBattleId, flyers, crew] = await Promise.all([
+  const [videos, nextEvent, flyers, crew] = await Promise.all([
     getFeedVideos(),
     getNextEvent(),
-    getOpenSubmissionsBattleId(),
     getFlyers(),
     getCrew(),
   ]);
@@ -190,7 +187,7 @@ export default async function HomePage() {
         <WhatWeDo />
       </section>
 
-      <TrackSubmitSection openBattleId={openBattleId} weekPosition={weekPositionNow()} />
+      <TrackSubmitSection />
 
       {videos.length > 0 && (
         <section className="overflow-hidden pt-24 sm:pt-36">

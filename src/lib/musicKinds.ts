@@ -1,4 +1,4 @@
-// Client-safe — shared by the submit form, battle pages, and admin.
+// Client-safe — shared by the submit form and its server action.
 export const MUSIC_KINDS = ["Beat", "Song", "Mix", "Other"] as const;
 export type MusicKind = (typeof MUSIC_KINDS)[number];
 export function isMusicKind(v: unknown): v is MusicKind {

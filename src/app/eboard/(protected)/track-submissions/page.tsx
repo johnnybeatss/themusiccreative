@@ -4,10 +4,7 @@ import { lastPage, pageRange, parsePage } from "@/lib/pagination";
 import Pagination from "@/components/Pagination";
 import { signedUrlMap } from "@/lib/dbAggregates";
 import { getEffectiveRole, canManage } from "@/lib/supabase/role";
-import TrackSubmissionItem, {
-  type TrackSubmission,
-  type OpenBattle,
-} from "./TrackSubmissionItem";
+import TrackSubmissionItem, { type TrackSubmission } from "./TrackSubmissionItem";
 
 const BUCKET = "track-submissions";
 // Short-lived — regenerated fresh every time this page loads, same reason
@@ -38,34 +35,6 @@ async function getSubmissions(page: number): Promise<{ rows: TrackSubmission[]; 
   return { rows, total: count ?? 0 };
 }
 
-// Battles a submission can be shortlisted into (anything not closed), plus
-// which of those each submission is already in — see
-// 0037_spotlight_battles.sql.
-async function getOpenBattles(): Promise<{
-  battles: OpenBattle[];
-  bySubmission: Record<string, string[]>;
-}> {
-  const supabase = await createClient();
-  const { data: battles } = await supabase
-    .from("beat_battles")
-    .select("id, title, status")
-    .neq("status", "closed")
-    .order("created_at", { ascending: false });
-  const ids = (battles ?? []).map((b) => b.id);
-  const bySubmission: Record<string, string[]> = {};
-  if (ids.length) {
-    const { data: entries } = await supabase
-      .from("battle_entries")
-      .select("battle_id, source_submission_id")
-      .in("battle_id", ids)
-      .not("source_submission_id", "is", null);
-    for (const e of entries ?? []) {
-      (bySubmission[e.source_submission_id] ??= []).push(e.battle_id);
-    }
-  }
-  return { battles: (battles ?? []) as OpenBattle[], bySubmission };
-}
-
 // Same owner/admin-only pattern as Team Applications / Join Submissions —
 // RLS already blocks eboard-tier reads at the database level (see
 // supabase/migrations/0029_track_submissions.sql).
@@ -90,7 +59,7 @@ export default async function TrackSubmissionsPage({
     );
   }
 
-  const [{ rows: submissions, total }, openBattles] = await Promise.all([getSubmissions(page), getOpenBattles()]);
+  const { rows: submissions, total } = await getSubmissions(page);
   // e.g. ?page=9 after deletes shrank the list: jump to the real last page.
   if (page > lastPage(total)) redirect(`/eboard/track-submissions?page=${lastPage(total)}`);
 
@@ -112,10 +81,7 @@ export default async function TrackSubmissionsPage({
         )}
       </div>
       <p className="mt-4 text-sm text-steel-light">
-        Responses from the &quot;Get your music heard&quot; card on the
-        homepage. Shortlist the best ones with &quot;Add to battle&quot; — they
-        go into this week&apos;s Spotlight Battle for the community to vote
-        on.
+        Music people send in from the homepage.
       </p>
 
       {total === 0 ? (
@@ -123,12 +89,7 @@ export default async function TrackSubmissionsPage({
       ) : (
         <ul className="mt-6 space-y-4">
           {submissions.map((s) => (
-            <TrackSubmissionItem
-              key={s.id}
-              submission={s}
-              openBattles={openBattles.battles}
-              inBattleIds={openBattles.bySubmission[s.id] ?? []}
-            />
+            <TrackSubmissionItem key={s.id} submission={s} />
           ))}
         </ul>
       )}

@@ -9,7 +9,7 @@ const groups = [
   [
     { href: "/events", label: "Events" },
     { href: "/calendar", label: "Calendar" },
-    { href: "/battles", label: "Spotlight Battles" },
+    { href: "/#submit-track", label: "Send us music" },
   ],
   [
     { href: "/opportunities", label: "Opportunities" },

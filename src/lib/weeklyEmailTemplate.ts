@@ -12,7 +12,7 @@
 // despite some email clients (Outlook desktop in particular) handling
 // dark backgrounds less predictably than light ones.
 //
-// Every optional section (battle vote link, member spotlight, recap,
+// Every optional section (member spotlight, recap,
 // Miami teaser) is opt-in: pass null/[] and it's simply omitted, not
 // rendered empty. See src/app/api/cron/weekly-email-draft/route.ts for how
 // weekly_email_extras controls which of these show up in a given week.
@@ -155,22 +155,6 @@ function buildPrimaryCta(cta: PrimaryCta): string {
     </tr>`;
 }
 
-function buildBattleSection(voteUrl: string): string {
-  return `
-    <tr>
-      <td style="padding:16px 32px 0;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:${COLOR.cardBg};border:1px solid ${COLOR.cardBorder};border-radius:10px;">
-          <tr>
-            <td style="padding:18px 20px;">
-              <p style="margin:0;font-size:15px;font-weight:bold;color:${COLOR.heading};font-family:Arial,Helvetica,sans-serif;">This week&rsquo;s Spotlight Battle is open</p>
-              <p style="margin:10px 0 0;font-size:12px;font-family:Arial,Helvetica,sans-serif;"><a href="${escapeHtml(voteUrl)}" style="font-weight:bold;color:${COLOR.accent};text-decoration:none;">Listen and vote &rarr;</a></p>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>`;
-}
-
 function buildMemberSpotlightSection(spotlight: MemberSpotlight): string {
   const name = escapeHtml(spotlight.name);
   const text = escapeHtmlMultiline(spotlight.text);
@@ -247,7 +231,6 @@ export function buildWeeklyEmailHtml({
   events,
   siteUrl,
   primaryCta,
-  battleVoteUrl,
   memberSpotlight,
   recap,
   miamiEvents,
@@ -257,8 +240,6 @@ export function buildWeeklyEmailHtml({
   events: WeeklyEmailEvent[];
   siteUrl: string;
   primaryCta: PrimaryCta;
-  // Spotlight Battle currently open for voting, if any.
-  battleVoteUrl?: string | null;
   memberSpotlight?: MemberSpotlight | null;
   recap?: WeeklyRecap | null;
   miamiEvents?: MiamiMusicEvent[];
@@ -287,7 +268,6 @@ export function buildWeeklyEmailHtml({
               </td>
             </tr>
             ${eventsHtml}
-            ${battleVoteUrl ? buildBattleSection(battleVoteUrl) : ""}
             ${memberSpotlight ? buildMemberSpotlightSection(memberSpotlight) : ""}
             ${recap ? buildRecapSection(recap) : ""}
             ${miamiEvents && miamiEvents.length > 0 ? buildMiamiMusicSection(miamiEvents) : ""}

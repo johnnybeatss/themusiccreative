@@ -12,8 +12,8 @@ import { createServiceClient } from "@/lib/supabase/serviceClient";
 const UPLOAD_PATH_RE = /^(?:[0-9a-f-]{36}\/)?[0-9a-f-]{36}\.[a-z0-9]{1,10}$/i;
 
 export async function discardUpload(
-  bucket: "track-submissions" | "battle-entries",
-  table: "track_submissions" | "battle_entries",
+  bucket: "track-submissions",
+  table: "track_submissions",
   path: string
 ): Promise<void> {
   if (!UPLOAD_PATH_RE.test(path)) return;

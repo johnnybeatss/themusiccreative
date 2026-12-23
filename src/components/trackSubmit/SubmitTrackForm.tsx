@@ -4,16 +4,12 @@ import { useRef, useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { normalizeInstagram } from "@/lib/normalizeInstagram";
 import { submitTrackSubmission } from "./actions";
-import { submitBattleEntry } from "@/app/battles/[id]/actions";
 import { MUSIC_KINDS } from "@/lib/musicKinds";
 import HoneypotFields from "@/components/HoneypotFields";
 import { HONEYPOT_FIELD, STARTED_AT_FIELD, looksLikeSpam } from "@/lib/formGuard";
 
-// One form for all music. With a `battleId` (a Spotlight Battle is taking
-// submissions) the entry goes straight into that battle; otherwise it lands
-// in the Track Submissions inbox for E-Board to add to the next battle.
-const INBOX_BUCKET = "track-submissions";
-const BATTLE_BUCKET = "battle-entries";
+// One form for all music. It lands in the hub's Track Submissions inbox.
+const BUCKET = "track-submissions";
 const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20MB — same cap as the admin uploader
 
 const inputClass = "field";
@@ -21,10 +17,8 @@ const labelClass = "label";
 
 export default function SubmitTrackForm({
   onSubmitted,
-  battleId = null,
 }: {
   onSubmitted: () => void;
-  battleId?: string | null;
 }) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -74,12 +68,9 @@ export default function SubmitTrackForm({
     try {
       const supabase = createClient();
       const ext = file.name.split(".").pop() || "mp3";
-      const bucket = battleId ? BATTLE_BUCKET : INBOX_BUCKET;
-      const path = battleId
-        ? `${battleId}/${crypto.randomUUID()}.${ext}`
-        : `${crypto.randomUUID()}.${ext}`;
+      const path = `${crypto.randomUUID()}.${ext}`;
       const { error: uploadError } = await supabase.storage
-        .from(bucket)
+        .from(BUCKET)
         .upload(path, file, { contentType: file.type });
       if (uploadError) {
         setError(uploadError.message);
@@ -87,28 +78,16 @@ export default function SubmitTrackForm({
       }
       storagePath = path;
 
-      const result = battleId
-        ? await submitBattleEntry({
-            battleId,
-            storagePath,
-            producerName: artistName,
-            beatTitle: trackTitle,
-            instagram: artistInstagramUrl,
-            kind,
-            spotifyUrl,
-            appleMusicUrl,
-            guard,
-          })
-        : await submitTrackSubmission({
-            storagePath,
-            trackTitle,
-            artistName,
-            artistInstagramUrl,
-            appleMusicUrl,
-            spotifyUrl,
-            kind,
-            guard,
-          });
+      const result = await submitTrackSubmission({
+        storagePath,
+        trackTitle,
+        artistName,
+        artistInstagramUrl,
+        appleMusicUrl,
+        spotifyUrl,
+        kind,
+        guard,
+      });
       if (result.error) {
         // The server action already removed the orphaned upload.
         setError(result.error);
@@ -212,7 +191,7 @@ export default function SubmitTrackForm({
         disabled={pending}
         className="key"
       >
-        {pending ? "Uploading..." : battleId ? "Enter the battle" : "Submit"}
+        {pending ? "Uploading..." : "Send it"}
       </button>
     </form>
   );
