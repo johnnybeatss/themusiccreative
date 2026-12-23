@@ -31,6 +31,10 @@ type Opportunity = {
   deadline: string | null;
 };
 
+// A deadline is a plain date with no time, so it's read and written in UTC.
+// Anything else can land on the day before.
+const deadlineDay = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+
 const STALE_AFTER_DAYS = 60;
 
 // Postings older than this stop showing on the public page (still visible
@@ -117,6 +121,11 @@ export default async function OpportunitiesPage() {
                 <div className="flex flex-1 flex-col items-start pt-4">
                   <h2 className="title-md">{o.title}</h2>
                   {o.type !== "Other" && <p className="mt-1.5 text-steel-light">{o.type}</p>}
+                  {o.deadline && (
+                    <p className="mt-1 text-lg font-medium text-accent">
+                      {o.type === "Showcase" ? "Enter" : "Apply"} by {deadlineDay(o.deadline)}
+                    </p>
+                  )}
                   {o.contact_link && (
                     <div className="mt-auto pt-5">
                       <a href={o.contact_link} target="_blank" rel="noreferrer" className="key key-sm">
