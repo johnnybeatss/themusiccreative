@@ -32,6 +32,8 @@ export default function HeroFootage({ children }: { children: ReactNode }) {
         drift
         className="-mt-16 h-svh min-h-[600px]"
         media={
+          // On phones the top clip runs a little long and fades into the one
+          // under it, so there's no hard line across the screen.
           <div className="grid h-full grid-rows-2 md:grid-cols-3 md:grid-rows-1">
             {CLIPS.map((c, i) => (
               <video
@@ -43,7 +45,7 @@ export default function HeroFootage({ children }: { children: ReactNode }) {
                 playsInline
                 preload="none"
                 aria-hidden
-                className={`h-full w-full object-cover ${i === 1 ? "hidden md:block" : ""}`}
+                className={`w-full object-cover md:h-full ${["hero-top relative z-10 h-[124%]", "hidden md:block", "h-full"][i]}`}
               />
             ))}
           </div>

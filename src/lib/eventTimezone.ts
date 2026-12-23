@@ -109,6 +109,15 @@ export function formatEventDateTime(
   });
 }
 
+// "Tuesday, January 19 at 6 PM". For emails and link previews, where there's
+// room for the weekday and nobody needs the year.
+export function formatEventDay(iso: string, timeZone: string = EVENT_TIMEZONE): string {
+  const d = new Date(iso);
+  const day = d.toLocaleDateString("en-US", { timeZone, weekday: "long", month: "long", day: "numeric" });
+  const time = d.toLocaleTimeString("en-US", { timeZone, hour: "numeric", minute: "2-digit" }).replace(":00", "");
+  return `${day} at ${time}`;
+}
+
 // An event counts as upcoming until this long after its start time, so a
 // show that's happening right now doesn't flip to "past" the moment it
 // begins. Shared by /events, the event page, and the homepage countdown.

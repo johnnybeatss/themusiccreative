@@ -15,6 +15,12 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  // Event link previews read these off disk when they're asked for, so they
+  // have to ship with that route (src/app/og/event/[id]). The key is a glob,
+  // where [id] would mean "i or d".
+  outputFileTracingIncludes: {
+    "/og/**": ["./public/footage/*.webp", "./public/logo-white.webp"],
+  },
   // Event flyers are uploaded as multi-megabyte PNGs, so they go through the
   // optimizer. Uploads get a fresh UUID name, so a cached copy is never stale.
   images: {

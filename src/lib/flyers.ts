@@ -21,3 +21,14 @@ export function flyerFor(imageUrl: string | null): string | null {
 export function shortEventName(name: string): string {
   return name.trim().replace(/^TMC\s*x\s+/i, "");
 }
+
+// What to show for an event: its flyer, or the first photo from the night.
+export function eventPicture(e: { image_url: string | null; photo_urls?: string[] | null }): string | null {
+  return flyerFor(e.image_url) ?? e.photo_urls?.[0] ?? null;
+}
+
+// "Workshop at GC 150". "Other" is only there for the hub, so it's left out.
+export function eventPlace(e: { type: string; location: string | null }): string {
+  if (e.type === "Other") return e.location ?? "";
+  return e.location ? `${e.type} at ${e.location}` : e.type;
+}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareCardUrl } from "@/lib/shareCards";
 
 const SITE_URL = "https://themusiccreative.org";
 const SITE_TITLE = "The Music Creative @ FIU";
@@ -24,16 +25,15 @@ export function pageOpenGraph(
       url: `${SITE_URL}${path}`,
       siteName: SITE_TITLE,
       type: "website",
-      // Defining `openGraph` here replaces the root one wholesale, which
-      // also dropped the shared share-card image on every subpage. Point
-      // back at the root /opengraph-image explicitly.
-      images: [{ url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630, alt: SITE_TITLE }],
+      // Each page has its own card (src/lib/shareCards.ts). It has to be set
+      // here: defining `openGraph` drops the root layout's image.
+      images: [{ url: shareCardUrl(path), width: 1200, height: 630, alt: SITE_TITLE }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/opengraph-image`],
+      images: [shareCardUrl(path)],
     },
   };
 }

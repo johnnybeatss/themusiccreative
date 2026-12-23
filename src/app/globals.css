@@ -402,6 +402,14 @@
     font-size: 1.0625rem;
   }
 
+  @media (width < 48rem) {
+    /* It's 124% of its row, so 81% is where the clip under it starts: solid
+       up to there, then the fade. */
+    .hero-top {
+      mask-image: linear-gradient(#000 81%, transparent);
+    }
+  }
+
   /* Footage (components/Footage.tsx). Two layers grade it blue; both have a
      hole at the light. */
   .footage-grade,
