@@ -17,7 +17,6 @@ const ROUTES = [
   "/feedback",
   "/battles",
   "/collab",
-  "/leaderboard",
   "/privacy",
   "/terms",
 ];

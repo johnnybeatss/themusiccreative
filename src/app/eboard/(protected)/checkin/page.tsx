@@ -36,11 +36,6 @@ export default async function CheckinAdminPage() {
       <p className="mt-4 text-sm text-steel-light">
         Open an event to get its QR code — put it on the projector or a table
         sign. Check-in works from 3 hours before start until 12 hours after.
-        Public{" "}
-        <Link href="/leaderboard" className="text-accent hover:underline">
-          leaderboard
-        </Link>{" "}
-        shows first name + last initial only.
       </p>
 
       {(events ?? []).length === 0 ? (

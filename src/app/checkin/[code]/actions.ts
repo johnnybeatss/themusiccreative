@@ -16,7 +16,6 @@ export async function checkIn(input: {
   firstName: string;
   lastName: string;
   email: string;
-  showOnLeaderboard: boolean;
 }): Promise<{ error: string | null; total?: number; already?: boolean }> {
   const event = await getEventByCheckinCode(input.code);
   if (!event) return { error: "This check-in link isn't valid." };
@@ -44,21 +43,13 @@ export async function checkIn(input: {
     last_name: lastName,
     fiu_email: email || null,
     identity_key: identityKey,
-    show_on_leaderboard: input.showOnLeaderboard,
+    // The public leaderboard is gone, so nobody is asked to appear on one.
+    show_on_leaderboard: false,
   });
   const already = error?.code === "23505";
   if (error && !already) {
     console.error("Check-in failed:", error.message);
     return { error: "Couldn't check you in — try again." };
-  }
-  if (already) {
-    // Checking in again still updates their leaderboard choice.
-    const { error: prefError } = await service
-      .from("event_checkins")
-      .update({ show_on_leaderboard: input.showOnLeaderboard })
-      .eq("event_id", event.id)
-      .eq("identity_key", identityKey);
-    if (prefError) console.error("Check-in preference update failed:", prefError.message);
   }
 
   // School-year total for the "that's N events" confirmation.

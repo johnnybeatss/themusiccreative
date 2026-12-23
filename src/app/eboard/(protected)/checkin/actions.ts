@@ -31,5 +31,4 @@ export async function deleteCheckin(formData: FormData) {
   const { error } = await supabase.from("event_checkins").delete().eq("id", id);
   if (error) console.error("Failed to delete check-in:", error.message);
   revalidatePath(`/eboard/checkin/${eventId}`);
-  revalidatePath("/leaderboard");
 }

@@ -8,7 +8,7 @@ import { createServiceClient } from "@/lib/supabase/serviceClient";
 export const SITE_URL = "https://themusiccreative.org";
 
 // Check-in is only accepted from a bit before the event's start time until
-// well after, so a leaked link can't be used to farm leaderboard points
+// well after, so a leaked link can't be used to farm attendance
 // days later.
 export const CHECKIN_OPENS_BEFORE_MS = 3 * 60 * 60 * 1000;
 export const CHECKIN_CLOSES_AFTER_MS = 12 * 60 * 60 * 1000;
@@ -49,27 +49,8 @@ export async function getEventByCheckinCode(code: string): Promise<CheckinEvent 
   return Array.isArray(ev) ? ev[0] ?? null : ev;
 }
 
-// School year starts Aug 1 — leaderboard resets each fall.
+// School year starts Aug 1 — event totals reset each fall.
 export function schoolYearStart(now = new Date()): Date {
   const year = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
   return new Date(Date.UTC(year, 7, 1, 4)); // Aug 1, 00:00 Eastern (EDT)
-}
-
-export type LeaderboardRow = { display_name: string; events_attended: number };
-
-export async function getLeaderboard(maxRows = 25): Promise<LeaderboardRow[]> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return [];
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("checkin_leaderboard", {
-    since: schoolYearStart().toISOString(),
-    max_rows: maxRows,
-  });
-  if (error) {
-    console.error("Failed to load leaderboard:", error.message);
-    return [];
-  }
-  return ((data ?? []) as { display_name: string; events_attended: number | string }[]).map((r) => ({
-    display_name: r.display_name,
-    events_attended: Number(r.events_attended),
-  }));
 }

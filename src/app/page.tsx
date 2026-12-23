@@ -2,14 +2,11 @@ import { upcomingCutoffIso } from "@/lib/eventTimezone";
 import Link from "next/link";
 import GearPile from "@/components/play/GearPile";
 import PhotoPile from "@/components/play/PhotoPile";
-import BeatMachine from "@/components/play/BeatMachine";
 import VideoWheel, { type FeedVideo } from "@/components/VideoWheel";
 import EventTicket, { type NextEvent } from "@/components/EventTicket";
 import TrackSubmitSection from "@/components/trackSubmit/TrackSubmitSection";
 import { createClient } from "@/lib/supabase/server";
 import { getOpenSubmissionsBattleId } from "@/lib/battles";
-import { getLeaderboard } from "@/lib/checkins";
-import LeaderboardList from "@/components/LeaderboardList";
 
 const BUCKET = "feed-videos";
 
@@ -55,11 +52,10 @@ async function getNextEvent(): Promise<NextEvent | null> {
 }
 
 export default async function HomePage() {
-  const [videos, nextEvent, openBattleId, leaders] = await Promise.all([
+  const [videos, nextEvent, openBattleId] = await Promise.all([
     getFeedVideos(),
     getNextEvent(),
     getOpenSubmissionsBattleId(),
-    getLeaderboard(5),
   ]);
 
   return (
@@ -128,37 +124,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="wrap py-16 sm:py-24">
-        <h2 className="title-xl">Make a beat right now</h2>
-        <p className="lede mb-9 mt-5 text-steel-light">
-          Tap the steps, drag to paint, turn the knobs. If it&apos;s any good, finish it and enter the battle.
-        </p>
-        <BeatMachine />
-      </section>
-
       <TrackSubmitSection openBattleId={openBattleId} />
 
-      {/* Top 5 from the check-in leaderboard (real QR check-ins only —
-          see supabase/migrations/0034_event_checkins.sql). */}
-      <section className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <div>
-          <h2 className="title-lg">Who shows up most</h2>
-          <p className="lede mt-4 text-steel-light">
-            Scan the QR code at any event to check in. The count resets every August.
-          </p>
-          <Link href="/leaderboard" className="link mt-5 inline-block py-1">
-            Full leaderboard
-          </Link>
-        </div>
-        {leaders.length === 0 ? (
-          <p className="text-lg">No check-ins yet this year. First person to scan in takes the top spot.</p>
-        ) : (
-          <LeaderboardList rows={leaders} />
-        )}
-      </section>
-
       {videos.length > 0 && (
-        <section className="overflow-hidden pb-20">
+        <section className="overflow-hidden py-16 sm:py-24">
           <div className="wrap mb-8 flex flex-wrap items-end justify-between gap-4">
             <h2 className="title-lg">From our Instagram</h2>
             <p className="text-steel-light">Drag to browse. Tap a clip to watch it in full.</p>

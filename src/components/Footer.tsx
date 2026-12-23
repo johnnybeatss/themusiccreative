@@ -10,7 +10,6 @@ const groups = [
     { href: "/events", label: "Events" },
     { href: "/calendar", label: "Calendar" },
     { href: "/battles", label: "Spotlight Battles" },
-    { href: "/leaderboard", label: "Leaderboard" },
   ],
   [
     { href: "/opportunities", label: "Opportunities" },

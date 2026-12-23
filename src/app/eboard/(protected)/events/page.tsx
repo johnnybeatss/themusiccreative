@@ -62,7 +62,7 @@ export default async function EventsAdminPage({
       {deleteBlocked && (
         <p className="mt-4 rounded-lg border border-red-400/40 bg-navy-900 p-3 text-sm text-red-300">
           That event has RSVPs or check-ins, so it can&apos;t be deleted —
-          deleting it would wipe that attendance (and the leaderboard). It&apos;s
+          deleting it would wipe that attendance. It&apos;s
           kept under Past Events instead.
         </p>
       )}

@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import Link from "next/link";
 import { checkIn } from "./actions";
 
 // Remembered on this device only, so returning members can check in with
 // one tap. Never sent anywhere except the check-in action.
 const STORAGE_KEY = "tmc_checkin_profile";
-type Saved = { firstName: string; lastName: string; email: string; showOnLeaderboard: boolean };
+type Saved = { firstName: string; lastName: string; email: string };
 
 const inputClass = "field";
 
 export default function CheckinForm({ code, eventName }: { code: string; eventName: string }) {
-  const [form, setForm] = useState<Saved>({ firstName: "", lastName: "", email: "", showOnLeaderboard: true });
+  const [form, setForm] = useState<Saved>({ firstName: "", lastName: "", email: "" });
   const [remembered, setRemembered] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +22,7 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw) as Partial<Saved>;
-        setForm((f) => ({ ...f, ...saved }));
+        setForm({ firstName: saved.firstName ?? "", lastName: saved.lastName ?? "", email: saved.email ?? "" });
         if (saved.firstName && saved.lastName) setRemembered(true);
       }
     } catch {
@@ -51,7 +50,7 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {}
-    setForm({ firstName: "", lastName: "", email: "", showOnLeaderboard: true });
+    setForm({ firstName: "", lastName: "", email: "" });
     setRemembered(false);
   }
 
@@ -62,15 +61,12 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
         <p className="mt-3 text-lg">
           That&apos;s {result.total} event{result.total === 1 ? "" : "s"} for you this school year. Enjoy {eventName}.
         </p>
-        <Link href="/leaderboard" className="key key-ivory mt-6">
-          See the leaderboard
-        </Link>
       </div>
     );
   }
 
   const set = (k: keyof Saved) => (e: ChangeEvent<HTMLInputElement>) =>
-    setForm((f) => ({ ...f, [k]: k === "showOnLeaderboard" ? e.target.checked : e.target.value }));
+    setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
     <form onSubmit={handleSubmit} className="paper sheet relative space-y-5">
@@ -102,10 +98,6 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
           autoComplete="email"
           className={inputClass}
         />
-      </label>
-      <label className="flex items-center gap-3 py-1">
-        <input type="checkbox" checked={form.showOnLeaderboard} onChange={set("showOnLeaderboard")} className="h-5 w-5 shrink-0 accent-[#2436db]" />
-        Show me on the leaderboard (first name + last initial only)
       </label>
       {error && <p role="alert" className="font-medium text-red-400">{error}</p>}
       <button
