@@ -52,10 +52,9 @@ export default async function WeeklyEmailPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          WEEKLY EMAIL
+        <h1 className="font-display text-3xl text-ivory">
+          Weekly email
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-steel-light">
           The weekly email tool is restricted to owner/admin accounts.
         </p>
@@ -67,10 +66,9 @@ export default async function WeeklyEmailPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        WEEKLY EMAIL
+      <h1 className="font-display text-3xl text-ivory">
+        Weekly email
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         A draft assembles automatically every Monday morning from that
         week&apos;s upcoming events and is sent to newsletter subscribers —

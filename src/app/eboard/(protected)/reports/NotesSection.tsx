@@ -57,7 +57,7 @@ export default function NotesSection({
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   {n.is_priority && (
-                    <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                    <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
                       Priority
                     </span>
                   )}
@@ -95,7 +95,7 @@ export default function NotesSection({
         <form
           ref={formRef}
           action={formAction}
-          className="mt-4 space-y-2 rounded-xl border border-navy-800 bg-navy-900 p-4"
+          className="mt-4 space-y-2 rounded-md border border-navy-800 bg-navy-900 p-4"
         >
           <input type="hidden" name="report_id" value={reportId} />
           <textarea

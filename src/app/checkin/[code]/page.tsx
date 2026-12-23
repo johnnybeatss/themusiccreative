@@ -24,15 +24,14 @@ export default async function CheckinPage({ params }: { params: Promise<{ code: 
   }
 
   return (
-    <div className="mx-auto max-w-md">
-      <h1 className="font-display text-3xl tracking-wide text-ivory">CHECK IN</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-      {event && <p className="mt-4 font-semibold text-ivory">{event.name}</p>}
-      <div className="mt-6">
+    <div className="mx-auto max-w-lg px-5 pb-20 pt-10">
+      <h1 className="title-xl">Check in</h1>
+      {event && <p className="mt-4 text-xl font-semibold">{event.name.trim()}</p>}
+      <div className="mt-7">
         {notice || !event ? (
-          <p className="text-steel-light">{notice}</p>
+          <p className="text-lg">{notice}</p>
         ) : (
-          <CheckinForm code={code} eventName={event.name} />
+          <CheckinForm code={code} eventName={event.name.trim()} />
         )}
       </div>
     </div>

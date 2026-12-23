@@ -4,11 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import SubmitTrackForm from "./SubmitTrackForm";
 
-// The homepage's "Weekly Contest" promo card — the button that used to
-// open an Instagram DM now expands this same card into the actual
-// submission form in place, instead of sending people off-site. The
-// FeaturedTrackBar's "Submit yours" link (site-wide bottom bar) points at
-// /#submit-track to land back here from any page.
+// The homepage's way into the weekly Spotlight Battle. The button swaps for
+// the real submission form in place.
 export default function TrackSubmitSection({
   openBattleId = null,
 }: {
@@ -19,71 +16,46 @@ export default function TrackSubmitSection({
   const [done, setDone] = useState(false);
 
   return (
-    <div
-      id="submit-track"
-      className="relative mt-16 overflow-hidden rounded-2xl border border-gold/40 bg-navy-900 p-8 sm:mt-20 sm:p-10"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gold/20 blur-3xl"
-      />
-      <p className="relative text-xs font-semibold uppercase tracking-wide text-accent">
-        Weekly Contest
-      </p>
-      <h2 className="relative mt-2 font-display text-3xl leading-snug tracking-wide text-ivory sm:text-4xl">
-        GET YOUR MUSIC ON THE SITE
-      </h2>
-      <p className="relative mt-4 max-w-lg text-lg font-semibold text-ivory">
-        Beats, songs, mixes — whatever you made. Everything goes head to head
-        in the weekly Spotlight Battle, everyone votes, and the winner plays
-        at the bottom of the site for the whole week.
-      </p>
+    <section id="submit-track" className="blue">
+      <div className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-[7fr_5fr] lg:items-start">
+        <div>
+          <h2 className="title-lg">Put your music up against everyone else&apos;s</h2>
+          <p className="lede mt-6">
+            The Spotlight Battle runs Monday to Friday. Send in a beat, a song or a mix, get people to
+            vote, and the winner is crowned on Sunday.
+          </p>
+        </div>
 
-      {done ? (
-        <div className="relative mt-6 max-w-lg rounded-xl border border-gold/50 bg-navy-950 p-5">
-          <p className="font-display text-lg tracking-wide text-accent">
-            TRACK RECEIVED
-          </p>
-          <p className="mt-2 text-sm text-steel-light">
-            {openBattleId
-              ? "You're in this week's Spotlight Battle. Share the link and get your people to vote before Friday 11:59 PM. "
-              : "Got it — E-Board will add it to the next Spotlight Battle. "}
-            <Link
-              href={openBattleId ? `/battles/${openBattleId}` : "/battles"}
-              className="font-semibold text-accent hover:underline"
-            >
-              See the battle &rarr;
-            </Link>
-          </p>
-        </div>
-      ) : open ? (
-        <div className="relative mt-6 max-w-lg">
-          <SubmitTrackForm battleId={openBattleId} onSubmitted={() => setDone(true)} />
-        </div>
-      ) : (
-        <div className="relative mt-6 flex flex-wrap items-center gap-5">
-          {openBattleId ? (
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="inline-block w-fit rounded-full bg-gold px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-light"
-            >
-              Submit Your Music
-            </button>
-          ) : (
-            // Weekend: battles run Mon 12 AM - Fri 11:59 PM, winner Sunday (0042).
-            <p className="text-sm font-semibold text-ivory">
-              Submissions open Monday at 12 AM.
+        {done ? (
+          <div role="status" className="paper sheet">
+            <p className="title-lg">Track received.</p>
+            <p className="mt-3 text-lg">
+              {openBattleId
+                ? "You're in this week's battle. Share the link and get your votes in before Friday at 11:59 PM."
+                : "E-Board will add it to the next battle."}
             </p>
-          )}
-          <Link
-            href="/battles"
-            className="text-sm font-semibold text-accent transition-colors hover:text-accent"
-          >
-            Vote in this week&apos;s battle &rarr;
-          </Link>
-        </div>
-      )}
-    </div>
+            <Link href={openBattleId ? `/battles/${openBattleId}` : "/battles"} className="key mt-6">
+              See the battle
+            </Link>
+          </div>
+        ) : open ? (
+          <SubmitTrackForm battleId={openBattleId} onSubmitted={() => setDone(true)} />
+        ) : (
+          <div className="flex flex-wrap items-center gap-4 self-end lg:justify-end">
+            {openBattleId ? (
+              <button type="button" onClick={() => setOpen(true)} className="key key-ivory">
+                Submit your music
+              </button>
+            ) : (
+              // Weekend: battles run Mon 12 AM - Fri 11:59 PM, winner Sunday (0042).
+              <p className="text-lg font-semibold">Submissions open Monday at 12 AM.</p>
+            )}
+            <Link href="/battles" className="key key-navy">
+              Listen and vote
+            </Link>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }

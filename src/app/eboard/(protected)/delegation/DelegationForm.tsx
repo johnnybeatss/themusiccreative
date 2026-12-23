@@ -41,7 +41,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         submitted.current = true;
         action(fd);
       }}
-      className="mt-6 grid gap-3 rounded-[18px] border border-navy-800 bg-navy-950 p-4 md:grid-cols-4 md:items-end"
+      className="mt-6 grid gap-3 rounded-md border border-navy-800 bg-navy-950 p-4 md:grid-cols-4 md:items-end"
     >
       <div role="radiogroup" aria-label="Type" className="flex gap-2 md:col-span-4">
         {(
@@ -52,7 +52,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
         ).map(([k, text]) => (
           <label
             key={k}
-            className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition-colors ${
+            className={`cursor-pointer rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
               kind === k ? "border-gold bg-gold text-white" : "border-navy-800 text-steel-light hover:text-ivory"
             }`}
           >
@@ -147,7 +147,7 @@ export default function DelegationForm({ members }: { members: Member[] }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-light disabled:opacity-60"
+        className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-60"
       >
         {pending ? "Adding…" : flyer ? "Request flyer" : "Add task"}
       </button>

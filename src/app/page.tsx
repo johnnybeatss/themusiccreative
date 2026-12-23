@@ -1,12 +1,10 @@
-import Image from "next/image";
 import { upcomingCutoffIso } from "@/lib/eventTimezone";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
-import CharmScatter from "@/components/CharmScatter";
+import GearPile from "@/components/play/GearPile";
+import PhotoPile from "@/components/play/PhotoPile";
+import BeatMachine from "@/components/play/BeatMachine";
 import VideoWheel, { type FeedVideo } from "@/components/VideoWheel";
-import NextEventCountdown, {
-  type NextEvent,
-} from "@/components/NextEventCountdown";
+import EventTicket, { type NextEvent } from "@/components/EventTicket";
 import TrackSubmitSection from "@/components/trackSubmit/TrackSubmitSection";
 import { createClient } from "@/lib/supabase/server";
 import { getOpenSubmissionsBattleId } from "@/lib/battles";
@@ -65,219 +63,109 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div>
-      {/* Full-bleed: breaks out of <main>'s max-w-4xl column to span the
-          entire viewport width, regardless of how narrow the page content
-          column is. left-1/2 + -translate-x-1/2 re-centers a 100vw-wide box
-          under a constrained parent. */}
-      <div className="relative left-1/2 -mt-10 min-h-[380px] w-screen -translate-x-1/2 overflow-hidden border-b border-navy-800 sm:min-h-[440px]">
-        <Image
-          src="/photos/concert-band.jpg"
-          alt="A live show hosted by The Music Creative"
-          fill
-          priority
-          // Source photo is a tall portrait shot — the performer on stage
-          // sits around a third of the way down, with the crowd's
-          // silhouettes filling the bottom half+. Default center-crop (50%
-          // 50%) was splitting the difference and cropping into the stage,
-          // showing more crowd than performer. Biasing toward the top
-          // keeps the singer/band in frame in this wide, short hero strip.
-          className="object-cover object-[50%_41%]"
-        />
-        {/* Dark scrim behind the text (left side), fading out toward the
-            right so the photo itself still reads clearly. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/75 to-navy-950/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent" />
-
-        {nextEvent && <NextEventCountdown event={nextEvent} />}
-
-        <div className="relative mx-auto flex h-full max-w-4xl flex-col justify-center px-6 py-12 sm:px-10">
-          <div className="sm:max-w-lg">
-            <h1 className="font-display text-4xl leading-tight tracking-wide text-ivory sm:text-5xl">
-              WHERE IDEAS TURN INTO REALITY
-            </h1>
-            <div className="mt-4 h-1 w-16 bg-gold" />
-            <p className="mt-6 text-steel-light">
-              A student-led community bringing together producers, artists,
-              DJs, songwriters, and music industry professionals on campus —
-              collaborate, network, and grow within the music industry.
+    <>
+      <section className="blue relative select-none overflow-hidden">
+        <div className="wrap relative flex min-h-[calc(100svh-4rem)] flex-col pb-56 pt-10 md:min-h-[min(calc(100svh-4rem),54rem)] md:justify-between md:pb-12 md:pt-12">
+          <h1 className="font-display text-[clamp(2.7rem,12.4vw,11rem)] leading-[0.86] tracking-[-0.045em]">
+            <span className="block">The</span>
+            <span className="block">Music</span>
+            <span className="block">Creative</span>
+          </h1>
+          <div data-solid className="relative z-20 mt-8 max-w-md">
+            <p className="text-lg font-medium leading-snug sm:text-xl">
+              FIU&apos;s club for producers, artists, DJs, songwriters and everyone who works around music.
             </p>
-            <Link
-              href="/join"
-              className="mt-6 inline-block w-fit rounded-full bg-gold px-6 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-light"
-            >
-              Join The Music Creative
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/join" className="key key-ivory">
+                Join the club
+              </Link>
+              <Link href="/events" className="key key-navy">
+                See events
+              </Link>
+            </div>
+          </div>
+        </div>
+        <GearPile />
+      </section>
+
+      <section className="wrap py-14 sm:py-20" aria-label="Next event">
+        {nextEvent ? (
+          <EventTicket event={nextEvent} />
+        ) : (
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <h2 className="title-lg">Next event drops soon</h2>
+              <p className="lede mt-4 text-steel-light">
+                Nothing on the calendar yet. Sign up for the weekly email below and you&apos;ll hear first.
+              </p>
+            </div>
+            <Link href="/events?tab=past" className="key">
+              See what we&apos;ve done
             </Link>
           </div>
-        </div>
+        )}
+      </section>
 
-        <CharmScatter
-          items={[
-            { name: "star", className: "left-[8%] top-[14%] w-10 -rotate-12" },
-            {
-              name: "mic-vintage",
-              className: "right-[10%] top-[55%] w-10 rotate-6",
-            },
-          ]}
-        />
-
-        <div className="absolute bottom-6 right-6 hidden rounded-xl border border-navy-800 bg-navy-900/90 p-4 backdrop-blur-sm sm:block">
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-            Est. 2025
-          </p>
-          <p className="mt-1 text-sm text-ivory">
-            Producers · DJs · Songwriters · Industry Pros
-          </p>
-        </div>
-      </div>
-
-      <div className="relative mt-16 grid gap-8 sm:mt-20 sm:grid-cols-2 sm:items-center sm:gap-10">
-        <CharmScatter
-          items={[
-            { name: "star", className: "-left-6 -top-10 w-20 -rotate-12" },
-            {
-              name: "guitar-les-paul",
-              className: "-bottom-12 right-0 w-16 rotate-6",
-            },
-            {
-              name: "cd",
-              className: "left-[45%] top-1/2 w-24 rotate-[18deg]",
-            },
-            {
-              name: "guitar-flying-v",
-              className: "right-[6%] bottom-[4%] w-16 rotate-[-10deg]",
-            },
-          ]}
-        />
-        <div>
-          <p className="font-display text-3xl leading-snug tracking-wide text-ivory sm:text-4xl">
-            WHAT WE DO
-          </p>
-          <div className="mt-3 h-1 w-16 bg-gold" />
-          <p className="mt-4 text-lg font-semibold text-ivory">
-            We host workshops, networking events, beat showcases, and
-            collaborations that help members sharpen their skills, share
-            opportunities, and gain exposure. Whether you&apos;re looking to
-            produce, perform, or connect with others in the industry, The
-            Music Creative is where ideas turn into reality.
-          </p>
-        </div>
-        <Reveal delay={0.05}>
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-navy-800">
-            <Image
-              src="/photos/studio-group.jpg"
-              alt="The Music Creative members outside Studio24 after a group workout"
-              width={828}
-              height={992}
-              className="h-full w-full object-cover"
-            />
+      <section className="paper overflow-hidden">
+        <div className="wrap grid gap-12 py-16 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div>
+            <h2 className="title-lg">Show up, make something, meet people</h2>
+            <div className="lede mt-6 space-y-4">
+              <p>
+                We run workshops, studio camps, beat showcases and networking nights. You leave with new
+                skills, new music and people to make the next one with.
+              </p>
+              <p>
+                Just starting out is fine. The goal is a music community at FIU that pushes
+                every student in it to the next level.
+              </p>
+            </div>
+            <Link href="/team" className="key mt-8">
+              Meet the E-Board
+            </Link>
           </div>
-        </Reveal>
-      </div>
-
-      <div className="relative mt-10 grid gap-8 sm:grid-cols-2 sm:items-center sm:gap-10">
-        <CharmScatter
-          items={[
-            {
-              name: "speaker",
-              className: "-right-6 -top-10 w-20 rotate-6",
-            },
-            {
-              name: "mic-handheld",
-              className: "-bottom-10 left-0 w-16 -rotate-12",
-            },
-            {
-              name: "headphones",
-              className: "left-[42%] top-[10%] w-16 rotate-[-8deg]",
-            },
-            {
-              name: "mic-vintage",
-              className: "right-[8%] bottom-[6%] w-12 rotate-12",
-            },
-          ]}
-        />
-        <Reveal delay={0.05}>
-          <div className="order-2 aspect-[4/3] overflow-hidden rounded-2xl border border-navy-800 sm:order-1">
-            <Image
-              src="/photos/stage-purple.jpg"
-              alt="A band performing live at a Music Creative show"
-              width={828}
-              height={1093}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </Reveal>
-        <div className="order-1 sm:order-2">
-          <p className="font-display text-3xl leading-snug tracking-wide text-ivory sm:text-4xl">
-            OUR GOAL
-          </p>
-          <div className="mt-3 h-1 w-16 bg-gold" />
-          <p className="mt-4 text-lg font-semibold text-ivory">
-            Build a supportive music community at FIU that empowers
-            students to take their creativity to the next level.
-          </p>
+          <PhotoPile className="mx-auto aspect-[10/11] w-full max-w-xl" />
         </div>
-      </div>
+      </section>
+
+      <section className="wrap py-16 sm:py-24">
+        <h2 className="title-xl">Make a beat right now</h2>
+        <p className="lede mb-9 mt-5 text-steel-light">
+          Tap the steps, drag to paint, turn the knobs. If it&apos;s any good, finish it and enter the battle.
+        </p>
+        <BeatMachine />
+      </section>
 
       <TrackSubmitSection openBattleId={openBattleId} />
 
       {/* Top 5 from the check-in leaderboard (real QR check-ins only —
           see supabase/migrations/0034_event_checkins.sql). */}
-      <div className="relative mt-16 sm:mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="font-display text-3xl tracking-wide text-ivory">
-              LEADERBOARD
-            </h2>
-            <div className="mt-3 h-1 w-16 bg-gold" />
-          </div>
-          <Link href="/leaderboard" className="text-sm font-semibold text-accent hover:underline">
-            Full leaderboard &rarr;
+      <section className="wrap grid gap-10 py-16 sm:py-24 lg:grid-cols-[5fr_7fr] lg:gap-16">
+        <div>
+          <h2 className="title-lg">Who shows up most</h2>
+          <p className="lede mt-4 text-steel-light">
+            Scan the QR code at any event to check in. The count resets every August.
+          </p>
+          <Link href="/leaderboard" className="link mt-5 inline-block py-1">
+            Full leaderboard
           </Link>
         </div>
-        <p className="mt-4 text-sm text-steel-light">
-          Most events attended this school year. Scan the QR at any TMC event
-          to check in.
-        </p>
         {leaders.length === 0 ? (
-          <p className="mt-6 rounded-xl border border-navy-800 bg-navy-900 p-5 text-steel-light">
-            No check-ins yet — the first person to scan in at an event takes #1.
-          </p>
+          <p className="text-lg">No check-ins yet this year. First person to scan in takes the top spot.</p>
         ) : (
-          <div className="mt-6">
-            <LeaderboardList rows={leaders} />
-          </div>
+          <LeaderboardList rows={leaders} />
         )}
-      </div>
+      </section>
 
       {videos.length > 0 && (
-        <div className="relative mt-16 sm:mt-20">
-          <CharmScatter
-            items={[
-              { name: "cd", className: "right-[4%] top-0 w-16 rotate-12" },
-              {
-                name: "star",
-                className: "left-[2%] bottom-[10%] w-12 -rotate-12",
-              },
-              {
-                name: "guitar-les-paul",
-                className: "left-[45%] top-[2%] w-12 rotate-[14deg]",
-              },
-            ]}
-          />
-          <h2 className="font-display text-2xl tracking-wide text-ivory">
-            STRAIGHT FROM THE FEED
-          </h2>
-          <div className="mt-2 h-1 w-16 bg-gold" />
-          <p className="mt-3 max-w-md text-sm text-steel-light">
-            Drag through, or just watch it drift — tap any clip to catch the
-            full video on Instagram.
-          </p>
-          <Reveal delay={0.1}>
-            <VideoWheel videos={videos} />
-          </Reveal>
-        </div>
+        <section className="overflow-hidden pb-20">
+          <div className="wrap mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="title-lg">From our Instagram</h2>
+            <p className="text-steel-light">Drag to browse. Tap a clip to watch it in full.</p>
+          </div>
+          <VideoWheel videos={videos} />
+        </section>
       )}
-    </div>
+    </>
   );
 }

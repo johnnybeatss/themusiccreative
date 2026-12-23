@@ -78,8 +78,7 @@ export default async function BattlesAdminPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">SPOTLIGHT BATTLES</h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
+        <h1 className="font-display text-3xl text-ivory">Spotlight battles</h1>
         <p className="mt-6 text-steel-light">Spotlight battles are managed by owner/admin accounts.</p>
       </div>
     );
@@ -90,13 +89,12 @@ export default async function BattlesAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">SPOTLIGHT BATTLES</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="font-display text-3xl text-ivory">Spotlight battles</h1>
       <p className="mt-4 text-sm text-steel-light">
         Runs itself every week (Eastern time): a new battle opens Monday
         12:00 AM and people can submit and vote until Friday 11:59 PM. Saturday
         nothing happens (results stay hidden), and Sunday around noon the most-voted entry (tie →
-        earliest submitted) becomes the site player. New entries show up
+        earliest submitted) gets crowned. New entries show up
         instantly, so your job is to delete junk and void suspicious votes.
         Old items still in{" "}
         <Link href="/eboard/track-submissions" className="text-accent hover:underline">
@@ -106,8 +104,8 @@ export default async function BattlesAdminPage() {
         as manual overrides.
       </p>
 
-      <form action={createBattle} className="mt-6 max-w-lg space-y-3 rounded-xl border border-navy-800 bg-navy-900 p-5">
-        <p className="font-display text-lg tracking-wide text-ivory">NEW BATTLE</p>
+      <form action={createBattle} className="mt-6 max-w-lg space-y-3 rounded-md border border-navy-800 bg-navy-900 p-5">
+        <p className="font-display text-lg text-ivory">New battle</p>
         <label className="block text-sm">
           <span className="text-steel-light">Title</span>
           <input name="title" required maxLength={120} placeholder="e.g. Sample Flip — Oct 2026" className={inputClass} />
@@ -134,10 +132,10 @@ export default async function BattlesAdminPage() {
               return e ? `${e.beat_title || "Untitled"} (${e.producer_name})` : "Removed track";
             };
             return (
-              <section key={b.id} className="rounded-xl border border-navy-800 bg-navy-900 p-5">
+              <section key={b.id} className="rounded-md border border-navy-800 bg-navy-900 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="font-display text-xl tracking-wide text-ivory">{b.title}</p>
+                    <p className="font-display text-xl text-ivory">{b.title}</p>
                     <p className="mt-1 text-xs text-steel-light">
                       {b.week_start ? "Auto · " : ""}
                       {STATUS_LABEL[b.status]} · {mine.length} entr{mine.length === 1 ? "y" : "ies"}
@@ -183,7 +181,7 @@ export default async function BattlesAdminPage() {
                 </div>
                 {flagged.length > 0 && (
                   <div className="mt-4 rounded-lg border border-red-400/40 bg-navy-950 p-3">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-red-300">
+                    <p className="text-xs font-semibold text-red-300">
                       Check these networks
                     </p>
                     <p className="mt-1 text-xs text-steel-light">

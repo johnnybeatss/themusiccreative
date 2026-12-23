@@ -114,8 +114,7 @@ export default async function DelegationPage() {
   return (
     <div>
       <LiveRefresh tables={LIVE_TABLES} />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">DELEGATION</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="font-display text-3xl text-ivory">Delegation</h1>
       <p className="mt-4 text-sm text-steel-light">Who owns what, in priority order.</p>
       <DelegationTabs active="tasks" />
 
@@ -160,7 +159,7 @@ export default async function DelegationPage() {
                 </option>
               ))}
             </select>
-            <button type="submit" className="rounded-full border border-navy-700 px-3 py-1 text-xs font-semibold uppercase tracking-wide hover:text-ivory">
+            <button type="submit" className="rounded-full border border-navy-700 px-3 py-1 text-xs font-semibold hover:text-ivory">
               Change
             </button>
           </form>

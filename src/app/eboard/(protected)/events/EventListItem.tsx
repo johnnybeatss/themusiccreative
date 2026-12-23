@@ -36,7 +36,7 @@ export default function EventListItem({
   }
 
   return (
-    <div className="rounded-xl border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
+    <div className="rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
       <div className="flex items-start gap-3">
         {event.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -53,12 +53,12 @@ export default function EventListItem({
             <p className="font-semibold text-ivory">
               {event.name}
               {event.posh_embed_html && (
-                <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+                <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
                   Posh
                 </span>
               )}
               {event.recap && (
-                <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-accent">
+                <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[10px] font-semibold text-accent">
                   Recap
                 </span>
               )}

@@ -12,13 +12,10 @@ export function LegalPage({
   children: ReactNode;
 }) {
   return (
-    <article className="max-w-2xl">
-      <h1 className="font-display text-3xl tracking-wide text-ivory">{title}</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-      <p className="mt-4 text-xs uppercase tracking-wide text-steel-light">
-        Last updated {updated}
-      </p>
-      <div className="mt-6 space-y-6 text-sm leading-relaxed text-steel-light [&_a]:text-accent [&_a]:underline [&_h2]:font-display [&_h2]:text-lg [&_h2]:tracking-wide [&_h2]:text-ivory [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ivory [&_ul]:mt-2 [&_ul]:space-y-1">
+    <article className="wrap pb-20 pt-12 sm:pt-20">
+      <h1 className="title-xl">{title}</h1>
+      <p className="mt-5 text-steel-light">Last updated {updated}</p>
+      <div className="mt-12 max-w-[68ch] space-y-10 text-lg leading-relaxed text-steel-light [&_a]:text-accent [&_a]:underline [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:tracking-tight [&_h2]:text-ivory [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-ivory [&_ul]:mt-2 [&_ul]:space-y-2">
         {children}
       </div>
     </article>

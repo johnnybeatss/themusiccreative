@@ -99,9 +99,9 @@ export default function EventForm({
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 space-y-3 rounded-xl border border-navy-800 bg-navy-900 p-4"
+      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
     >
-      <h2 className="font-display text-lg tracking-wide text-ivory">
+      <h2 className="font-display text-lg text-ivory">
         {event ? "EDIT EVENT" : "ADD AN EVENT"}
       </h2>
       {event && <input type="hidden" name="id" value={event.id} />}
@@ -204,7 +204,7 @@ export default function EventForm({
       </label>
       <div className="rounded-lg border border-navy-800 p-3">
         <label className="block text-sm">
-          <span className="font-semibold uppercase tracking-wide text-steel-light">
+          <span className="font-semibold text-steel-light">
             Posh embed (optional)
           </span>
           <textarea
@@ -225,7 +225,7 @@ export default function EventForm({
 
       <div className="rounded-lg border border-navy-800 p-3">
         <label className="block text-sm">
-          <span className="font-semibold uppercase tracking-wide text-steel-light">
+          <span className="font-semibold text-steel-light">
             Cover image
           </span>
           <span className="ml-1.5 text-steel-light">
@@ -252,7 +252,7 @@ export default function EventForm({
       </div>
 
       <div className="rounded-lg border border-navy-800 p-3">
-        <span className="text-sm font-semibold uppercase tracking-wide text-steel-light">
+        <span className="text-sm font-semibold text-steel-light">
           Gallery photos
         </span>
 

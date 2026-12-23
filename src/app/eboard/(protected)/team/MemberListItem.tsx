@@ -34,7 +34,7 @@ export default function MemberListItem({
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
+    <div className="flex items-center gap-3 rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
       {member.photo_url ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -56,7 +56,7 @@ export default function MemberListItem({
         <p className="text-xs text-steel-light">
           {member.role}
           {isTeamArea(member.area) && (
-            <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${AREA_META[member.area].badge}`}>
+            <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold ${AREA_META[member.area].badge}`}>
               {AREA_META[member.area].label}
             </span>
           )}

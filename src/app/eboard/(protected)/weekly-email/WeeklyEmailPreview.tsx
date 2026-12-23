@@ -55,7 +55,7 @@ export default function WeeklyEmailPreview({
   return (
     <div
       ref={ref}
-      className={`rounded-xl border p-5 ${
+      className={`rounded-md border p-5 ${
         reviewed ? "border-navy-800 bg-navy-900" : "border-gold/50 bg-navy-900"
       }`}
     >
@@ -64,7 +64,7 @@ export default function WeeklyEmailPreview({
           <div className="flex flex-wrap items-center gap-2">
             <p className="font-semibold text-ivory">{draft.subject}</p>
             {!reviewed && (
-              <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+              <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
                 New
               </span>
             )}

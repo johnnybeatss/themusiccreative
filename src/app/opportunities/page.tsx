@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
-import Reveal from "@/components/Reveal";
-import CharmScatter from "@/components/CharmScatter";
 import { getMiamiMusicEvents } from "@/lib/miamiMusicEvents";
 import { pageOpenGraph } from "@/lib/pageMetadata";
 import { easternToday, formatMiamiEventDate } from "@/lib/eventTimezone";
+import PageHead from "@/components/PageHead";
+import Link from "next/link";
 
 const TITLE = "Opportunities";
 const DESCRIPTION =
@@ -92,142 +92,88 @@ export default async function OpportunitiesPage() {
   ]);
 
   return (
-    <div className="relative">
-      <CharmScatter
-        items={[
-          {
-            name: "mic-vintage",
-            className: "right-[3%] top-0 w-12 rotate-6",
-          },
-          { name: "star", className: "left-[2%] top-[6%] w-14 -rotate-12" },
-        ]}
-      />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        OPPORTUNITIES
-      </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+    <>
+      <PageHead title="Opportunities" gear="headphones" gearHeight={240}>
+        <p>Internships, contests, gigs and rooms worth being in. We post what we find.</p>
+      </PageHead>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gold/50 bg-navy-900 p-5">
-        <div>
-          <p className="font-display text-lg tracking-wide text-ivory">
-            WANT TO DJ FOR US?
-          </p>
-          <p className="mt-1 text-sm text-steel-light">
-            We keep a running list of DJs to pull from when we&apos;re
-            booking future events — sign up to get on it.
-          </p>
-        </div>
-        <a
-          href="/dj-booking"
-          className="rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light"
-        >
-          Sign Up &rarr;
-        </a>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-navy-800 bg-navy-900 p-5">
-        <div>
-          <p className="font-display text-lg tracking-wide text-ivory">
-            LOOKING FOR A COLLAB?
-          </p>
-          <p className="mt-1 text-sm text-steel-light">
-            Producers, artists, songwriters, DJs — find people to make music with.
-          </p>
-        </div>
-        <a
-          href="/collab"
-          className="rounded-lg border border-gold px-5 py-2.5 text-sm font-semibold text-accent transition-colors hover:bg-gold hover:text-white"
-        >
-          Collab Board &rarr;
-        </a>
-      </div>
-
-      {opportunities.length === 0 ? (
-        <p className="mt-6 text-steel-light">
-          No opportunities posted right now — check back soon.
-        </p>
-      ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {opportunities.map((o, i) => (
-            <Reveal key={o.id} delay={i * 0.05} className="h-full">
-              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-navy-800 bg-navy-900 transition-colors hover:border-gold">
+      <div className="wrap pb-16">
+        {opportunities.length === 0 ? (
+          <div className="rounded-md bg-navy-900 p-6 sm:p-9">
+            <p className="title-md">No open listings today.</p>
+            <p className="lede mt-3 text-steel-light">
+              Listings come down once their deadline passes. Check back, or tell us about one we should post.
+            </p>
+          </div>
+        ) : (
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {opportunities.map((o, i) => (
+              <li key={o.id} className="flex flex-col overflow-hidden rounded-md bg-navy-900">
                 {o.image_url && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img
-            loading={i < 3 ? "eager" : "lazy"}
-            decoding="async"
-                    src={o.image_url}
-                    alt=""
-                    className="h-32 w-full object-cover"
-                  />
+                  <img loading={i < 3 ? "eager" : "lazy"} decoding="async" src={o.image_url} alt="" className="aspect-[16/9] w-full object-cover" />
                 )}
-                <div className="flex flex-1 flex-col p-4">
-                  <p className="font-semibold text-ivory">{o.title}</p>
-                  {o.type !== "Other" && (
-                    <p className="mt-1 text-sm text-steel-light">{o.type}</p>
-                  )}
+                <div className="flex flex-1 flex-col items-start p-5">
+                  <h2 className="text-xl font-bold leading-snug">{o.title}</h2>
+                  {o.type !== "Other" && <p className="mt-1.5 text-steel-light">{o.type}</p>}
                   {o.contact_link && (
-                    <a
-                      href={o.contact_link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-gold px-4 py-1.5 text-sm font-semibold text-accent transition-colors hover:bg-gold hover:text-white"
-                    >
-                      Learn More
-                      <span aria-hidden="true">&rarr;</span>
-                    </a>
+                    <div className="mt-auto pt-5">
+                      <a href={o.contact_link} target="_blank" rel="noreferrer" className="key key-sm">
+                        Learn more
+                      </a>
+                    </div>
                   )}
                 </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="grid md:grid-cols-2">
+        <section className="blue px-[clamp(1.25rem,4vw,3rem)] py-14 sm:py-20">
+          <div className="mx-auto max-w-md">
+            <h2 className="title-lg">DJ one of our events</h2>
+            <p className="mt-4 text-lg">We book from a running list of DJs. Get on it and we&apos;ll call when the night fits.</p>
+            <Link href="/dj-booking" className="key key-ivory mt-7">
+              Sign up to DJ
+            </Link>
+          </div>
+        </section>
+        <section className="paper px-[clamp(1.25rem,4vw,3rem)] py-14 sm:py-20">
+          <div className="mx-auto max-w-md">
+            <h2 className="title-lg">Find someone to make music with</h2>
+            <p className="mt-4 text-lg">Producers, artists, songwriters and DJs post what they&apos;re looking for.</p>
+            <Link href="/collab" className="key mt-7">
+              Open the collab board
+            </Link>
+          </div>
+        </section>
+      </div>
 
       {miamiEvents.length > 0 && (
-        <div className="mt-12">
-          <h2 className="font-display text-2xl tracking-wide text-ivory">
-            COMING UP IN MIAMI
-          </h2>
-          <div className="mt-2 h-1 w-16 bg-gold" />
-          <p className="mt-4 text-sm text-steel-light">
-            Music industry events around Miami in the next 30 days — updates
-            automatically.
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {miamiEvents.map((e, i) => (
-              <Reveal key={e.id} delay={i * 0.05}>
-                <a
-                  href={e.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block overflow-hidden rounded-xl border border-navy-800 bg-navy-900 transition-colors hover:border-gold"
-                >
+        <section className="wrap py-16 sm:py-24">
+          <h2 className="title-lg">Coming up in Miami</h2>
+          <p className="lede mt-4 text-steel-light">Shows around the city in the next 30 days.</p>
+          <ul className="mt-9 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {miamiEvents.map((e) => (
+              <li key={e.id}>
+                <a href={e.url} target="_blank" rel="noreferrer" className="group block">
                   {e.imageUrl && (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img
-            loading="lazy"
-            decoding="async"
-                      src={e.imageUrl}
-                      alt=""
-                      className="h-32 w-full object-cover"
-                    />
+                    <img loading="lazy" decoding="async" src={e.imageUrl} alt="" className="aspect-[16/9] w-full rounded-md object-cover" />
                   )}
-                  <div className="p-4">
-                    <p className="font-semibold text-ivory group-hover:text-accent">
-                      {e.name}
-                    </p>
-                    <p className="mt-1 text-sm text-steel-light">
-                      {formatMiamiEventDate(e.date)}
-                      {e.venue ? ` · ${e.venue}` : ""}
-                    </p>
-                  </div>
+                  <h3 className="mt-3.5 text-lg font-bold leading-snug group-hover:underline">{e.name}</h3>
+                  <p className="mt-1 text-steel-light">
+                    {formatMiamiEventDate(e.date)}
+                    {e.venue ? `, ${e.venue}` : ""}
+                  </p>
                 </a>
-              </Reveal>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </section>
       )}
-    </div>
+    </>
   );
 }

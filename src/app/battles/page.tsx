@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Reveal from "@/components/Reveal";
 import { pageOpenGraph } from "@/lib/pageMetadata";
 import { getPublicBattles, STATUS_LABEL } from "@/lib/battles";
+import PageHead from "@/components/PageHead";
 
 const TITLE = "Spotlight Battles";
 const DESCRIPTION =
-  "Vote on who gets the weekly spotlight at The Music Creative @ FIU. Winner plays site-wide.";
+  "A weekly head-to-head for beats, songs and mixes at The Music Creative @ FIU. Listen, vote, or send in your own.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -21,61 +21,52 @@ export default async function BattlesPage() {
   const past = battles.filter((b) => b.status === "closed");
 
   return (
-    <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">SPOTLIGHT BATTLES</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-      <p className="mt-4 max-w-2xl text-sm text-steel-light">
-        Beats, songs, mixes — everything submitted goes head to head here.
-        Anyone can vote (one vote per person), and the winner takes over the
-        player at the bottom of the site for the week.{" "}
-        <a href="/#submit-track" className="text-accent hover:underline">
-          Submit your music
-        </a>
-        {" · "}
-        <Link href="/spotlights" className="text-accent hover:underline">
-          See past spotlights
-        </Link>
-      </p>
+    <>
+      <PageHead title="Spotlight Battles" gear="speaker" gearHeight={250}>
+        <p>
+          A new battle every Monday. Listen to what people sent in, vote for one, and the winner is crowned on
+          Sunday.
+        </p>
+      </PageHead>
 
       {battles.length === 0 && (
-        <p className="mt-6 text-steel-light">No battles yet — check back soon.</p>
+        <p className="wrap pb-20 text-lg">No battles yet. The first one opens on a Monday at 12 AM.</p>
       )}
 
-      {live.length > 0 && (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {live.map((b, i) => (
-            <Reveal key={b.id} delay={i * 0.05}>
-              <Link
-                href={`/battles/${b.id}`}
-                className="block rounded-xl border border-gold/50 bg-navy-900 p-5 transition-colors hover:border-gold"
-              >
-                <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                  {STATUS_LABEL[b.status]}
-                </span>
-                <p className="mt-2 font-display text-xl tracking-wide text-ivory">{b.title}</p>
-                {b.description && (
-                  <p className="mt-1 line-clamp-2 text-sm text-steel-light">{b.description}</p>
-                )}
+      {live.map((b) => (
+        <section key={b.id} className="blue">
+          <div className="wrap flex flex-wrap items-center justify-between gap-8 py-14 sm:py-20">
+            <div className="max-w-2xl">
+              <h2 className="title-lg">{b.title.replace(/\s+—\s+/, ", ")}</h2>
+              <p className="mt-3 text-lg font-semibold">{STATUS_LABEL[b.status]}</p>
+              {b.description && <p className="mt-2 line-clamp-3 text-lg">{b.description}</p>}
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href={`/battles/${b.id}`} className="key key-ivory">
+                Listen and vote
               </Link>
-            </Reveal>
-          ))}
-        </div>
-      )}
+              <Link href="/#submit-track" className="key key-navy">
+                Submit your music
+              </Link>
+            </div>
+          </div>
+        </section>
+      ))}
 
       {past.length > 0 && (
-        <div className="mt-12">
-          <h2 className="font-display text-2xl tracking-wide text-ivory">PAST BATTLES</h2>
-          <ul className="mt-4 space-y-2">
+        <section className="wrap py-16 sm:py-20">
+          <h2 className="title-lg">Past battles</h2>
+          <ul className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {past.map((b) => (
               <li key={b.id}>
-                <Link href={`/battles/${b.id}`} className="text-sm text-accent hover:underline">
-                  {b.title} &rarr;
+                <Link href={`/battles/${b.id}`} className="block h-full rounded-md bg-navy-900 px-5 py-4 text-lg font-semibold transition-colors hover:bg-gold">
+                  {b.title.replace(/^Spotlight Battle\s+—\s+/, "")}
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
-    </div>
+    </>
   );
 }

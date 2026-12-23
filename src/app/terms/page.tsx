@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="TERMS OF USE" updated="October 5, 2026">
+    <LegalPage title="Terms of use" updated="October 5, 2026">
       <p>
         These terms cover your use of themusiccreative.org, run by The Music
         Creative @ FIU (&ldquo;TMC,&rdquo; &ldquo;we&rdquo;), a student-led
@@ -25,7 +25,7 @@ export default function TermsPage() {
       </p>
 
       <section>
-        <h2>USING THE SITE</h2>
+        <h2>Using the site</h2>
         <ul>
           <li>Give accurate info when you fill out a form.</li>
           <li>Don&apos;t spam the forms, submit someone else&apos;s info, or try to break or misuse the site.</li>
@@ -34,26 +34,26 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>MUSIC YOU SUBMIT</h2>
+        <h2>Music you submit</h2>
         <p className="mt-2">
-          When you submit a track for the weekly spotlight, you&apos;re
+          When you submit a track for the weekly Spotlight Battle, you&apos;re
           confirming that you made it or have the rights to share it, and that
           it doesn&apos;t use anyone else&apos;s work without permission.
         </p>
         <p className="mt-2">
           You keep full ownership of your music. By submitting, you give TMC
           permission to play it on this site and to share it on TMC&apos;s
-          social accounts to promote the spotlight, with credit to you. If you
+          social accounts to promote the battle, with credit to you. If you
           want a track taken down, reach out and we&apos;ll remove it.
         </p>
         <p className="mt-2">
-          We pick spotlight tracks at our discretion and may decline or remove
+          We may decline or remove
           any submission.
         </p>
       </section>
 
       <section>
-        <h2>EVENTS</h2>
+        <h2>Events</h2>
         <p className="mt-2">
           RSVPing helps us plan but doesn&apos;t guarantee entry if space runs
           out. Event details (time, location, guests) can change. Some events
@@ -62,7 +62,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>OPPORTUNITIES &amp; OUTSIDE LINKS</h2>
+        <h2>Opportunities &amp; outside links</h2>
         <p className="mt-2">
           We share outside opportunities (contests, internships, gigs) and
           links to other sites as a resource. We don&apos;t run those programs
@@ -72,7 +72,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>CONTENT ON THIS SITE</h2>
+        <h2>Content on this site</h2>
         <p className="mt-2">
           The TMC name, logo, photos, and site content belong to TMC or the
           people who made them. Don&apos;t reuse them commercially without
@@ -81,7 +81,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>NO GUARANTEES</h2>
+        <h2>No guarantees</h2>
         <p className="mt-2">
           The site is provided as-is. We do our best to keep it accurate and
           working, but can&apos;t promise it always will be.
@@ -89,7 +89,7 @@ export default function TermsPage() {
       </section>
 
       <section>
-        <h2>CHANGES &amp; QUESTIONS</h2>
+        <h2>Changes &amp; questions</h2>
         <p className="mt-2">
           We may update these terms and will change the date at the top when
           we do. Questions? Use the <Link href="/feedback">feedback page</Link>{" "}

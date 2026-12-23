@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import Reveal from "@/components/Reveal";
-import CharmScatter from "@/components/CharmScatter";
-import { formatEventDateTime, upcomingCutoffIso } from "@/lib/eventTimezone";
 import { pageOpenGraph } from "@/lib/pageMetadata";
+import PageHead from "@/components/PageHead";
+import { upcomingCutoffIso } from "@/lib/eventTimezone";
+import EventRow from "@/components/EventRow";
 
 const TITLE = "Events";
 const DESCRIPTION =
@@ -83,84 +83,54 @@ export default async function EventsPage({
   const eventSchema = tab === "upcoming" ? buildEventSchema(events) : null;
 
   return (
-    <div className="relative">
+    <>
       {eventSchema && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
         />
       )}
-      {/* Top-anchored only -- event cards below are full-width opaque
-          bg-navy-900 blocks, so a charm anchored to the bottom of a
-          variable-length list would just end up hidden behind one. */}
-      <CharmScatter
-        items={[
-          { name: "cd", className: "right-[2%] top-0 w-16 rotate-12" },
-          {
-            name: "guitar-flying-v",
-            className: "left-[3%] top-[8%] w-20 -rotate-6",
-          },
-        ]}
-      />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        {tab === "past" ? "PAST EVENTS" : "UPCOMING EVENTS"}
-      </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-      <nav
-        aria-label="Event filter"
-        className="mt-6 inline-flex rounded-full border border-navy-800 bg-navy-900 p-1"
-      >
-        {(["upcoming", "past"] as const).map((t) => (
-          <Link
-            key={t}
-            href={t === "past" ? "/events?tab=past" : "/events"}
-            aria-current={tab === t ? "page" : undefined}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
-              tab === t
-                ? "bg-gold text-ivory"
-                : "text-steel-light hover:text-ivory"
-            }`}
-          >
-            {t === "past" ? "Past" : "Upcoming"}
-          </Link>
-        ))}
-      </nav>
-      {events.length === 0 ? (
-        <p className="mt-6 text-steel-light">
-          {tab === "past"
-            ? "No past events yet."
-            : "No upcoming events right now. Check back soon!"}
-        </p>
-      ) : (
-        <div className="mt-6 space-y-4">
-          {events.map((e, i) => (
-            <Reveal key={e.id} delay={i * 0.05}>
-              <Link
-                href={`/events/${e.id}`}
-                className="block overflow-hidden rounded-xl border border-navy-800 bg-navy-900 transition-colors hover:border-gold"
-              >
-                {e.image_url && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-            loading={i < 3 ? "eager" : "lazy"}
-            decoding="async"
-                    src={e.image_url}
-                    alt=""
-                    className="h-40 w-full object-cover"
-                  />
-                )}
-                <div className="p-4">
-                  <p className="font-semibold text-ivory">{e.name}</p>
-                  <p className="mt-1 text-sm text-steel-light">
-                    {formatEventDateTime(e.date)}
-                    {e.location ? ` · ${e.location}` : ""} · {e.type}
-                  </p>
-                </div>
-              </Link>
-            </Reveal>
+      <PageHead title={tab === "past" ? "Past events" : "Events"} gear="mic-vintage" gearHeight={250}>
+        <p>Workshops, studio camps, showcases and meetups.</p>
+      </PageHead>
+      <div className="wrap pb-20">
+        <nav aria-label="Event filter" className="flex gap-2">
+          {(["upcoming", "past"] as const).map((t) => (
+            <Link
+              key={t}
+              href={t === "past" ? "/events?tab=past" : "/events"}
+              aria-current={tab === t ? "page" : undefined}
+              className="pad !bg-navy-800 aria-[current=page]:!bg-gold"
+            >
+              {t === "past" ? "Past" : "Upcoming"}
+            </Link>
           ))}
-        </div>
-      )}
-    </div>
+        </nav>
+        {events.length === 0 ? (
+          <div className="mt-10">
+            <p className="title-md">
+              {tab === "past" ? "No past events yet." : "Nothing on the calendar right now."}
+            </p>
+            {tab === "upcoming" && (
+              <p className="lede mt-3 text-steel-light">
+                New dates go up here first. Sign up for the weekly email at the bottom of the page, or{" "}
+                <Link href="/events?tab=past" className="link">
+                  look through past events
+                </Link>
+                .
+              </p>
+            )}
+          </div>
+        ) : (
+          <ul className="mt-8 space-y-3">
+            {events.map((e, i) => (
+              <li key={e.id}>
+                <EventRow event={e} eager={i < 3} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
   );
 }

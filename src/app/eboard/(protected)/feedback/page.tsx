@@ -24,10 +24,9 @@ export default async function FeedbackHubPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          FEEDBACK
+        <h1 className="font-display text-3xl text-ivory">
+          Feedback
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-steel-light">
           Feedback responses are restricted to owner/admin accounts.
         </p>
@@ -39,10 +38,9 @@ export default async function FeedbackHubPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        FEEDBACK
+      <h1 className="font-display text-3xl text-ivory">
+        Feedback
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         Responses from the public /feedback board — never visible outside
         the E-Board area. New ones are marked read as you scroll past them.

@@ -60,9 +60,9 @@ export default function OpportunityForm({
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 space-y-3 rounded-xl border border-navy-800 bg-navy-900 p-4"
+      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
     >
-      <h2 className="font-display text-lg tracking-wide text-ivory">
+      <h2 className="font-display text-lg text-ivory">
         {opportunity ? "EDIT OPPORTUNITY" : "ADD AN OPPORTUNITY"}
       </h2>
       {opportunity && (

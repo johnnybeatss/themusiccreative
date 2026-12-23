@@ -6,7 +6,7 @@ import { toAppleMusicEmbedUrl, toSpotifyEmbedUrl } from "@/lib/streamingEmbeds";
 // Replaces plain "open in a new tab" links with toggleable inline players
 // — clicking "Spotify"/"Apple Music" expands the platform's own official
 // embed widget right on the page instead of navigating away. Used
-// anywhere in normal page flow (admin panels, the spotlights archive);
+// anywhere in normal page flow (admin panels);
 // NOT used in the site-wide FeaturedTrackBar, whose fixed-height bottom
 // bar has no room for a ~150px iframe — that one keeps plain link-out
 // buttons.

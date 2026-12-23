@@ -39,10 +39,9 @@ export default async function OpportunitiesAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        OPPORTUNITIES
+      <h1 className="font-display text-3xl text-ivory">
+        Opportunities
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         {editable
           ? "Manage what shows up on the public Opportunities page. Postings with a deadline auto-hide once it passes; others auto-hide 60 days after they're added."

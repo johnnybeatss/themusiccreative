@@ -57,7 +57,7 @@ export default function OpportunityListItem({
   const isStale = deadlinePassed || (!opportunity.deadline && age >= STALE_AFTER_DAYS);
 
   return (
-    <div className="rounded-xl border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
+    <div className="rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
       <div className="flex items-start gap-3">
         {opportunity.image_url && (
           // eslint-disable-next-line @next/next/no-img-element

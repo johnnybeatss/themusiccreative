@@ -1,7 +1,6 @@
 "use server";
 
-import { revalidatePath, updateTag } from "next/cache";
-import { SITE_PLAYER_TAG } from "@/lib/sitePlayer";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getMyRole, canManage, isOwner } from "@/lib/supabase/role";
 import { BATTLE_ENTRIES_BUCKET, type BattleStatus } from "@/lib/battles";
@@ -13,8 +12,6 @@ const STATUSES: BattleStatus[] = ["draft", "submissions", "voting", "closed"];
 // too — the role checks are defense in depth, same as other inboxes.
 
 function revalidateBattle(battleId?: string) {
-  // Battle status / winner feed the site-wide player (sitePlayer.ts).
-  updateTag(SITE_PLAYER_TAG);
   revalidatePath("/eboard/battles");
   revalidatePath("/battles");
   if (battleId) revalidatePath(`/battles/${battleId}`);
@@ -165,9 +162,7 @@ export async function voidNetworkVotes(formData: FormData) {
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-// Owner-only, like every weekly_track write. Sets the winner, closes the
-// battle, and copies the winning beat into the site-wide player — same
-// copy-then-insert flow as featureSubmission in track-submissions/actions.ts.
+// Owner-only. Sets the winner and closes the battle.
 export async function crownWinner(formData: FormData) {
   if (!isOwner(await getMyRole())) return;
   const entryId = formData.get("entry_id") as string;
@@ -183,6 +178,5 @@ export async function crownWinner(formData: FormData) {
 
   revalidatePath("/eboard/track-submissions");
   revalidateBattle(battleId);
-  revalidatePath("/eboard/track");
   revalidatePath("/", "layout");
 }

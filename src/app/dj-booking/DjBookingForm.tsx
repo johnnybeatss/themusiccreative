@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { submitDjBooking, type DjBookingFormState } from "./actions";
+import FormDone from "@/components/FormDone";
 import HoneypotFields from "@/components/HoneypotFields";
 
 const EXPERIENCE_OPTIONS = [
@@ -12,9 +13,8 @@ const EXPERIENCE_OPTIONS = [
 ];
 
 const initialState: DjBookingFormState = { error: null };
-const inputClass =
-  "mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none";
-const labelClass = "block text-sm";
+const inputClass = "field";
+const labelClass = "label";
 
 export default function DjBookingForm() {
   const [state, formAction, isPending] = useActionState(
@@ -22,14 +22,11 @@ export default function DjBookingForm() {
     initialState
   );
   const formRef = useRef<HTMLFormElement>(null);
-  const mounted = useRef(false);
   const [justSubmitted, setJustSubmitted] = useState(false);
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    // Nothing submitted yet.
+    if (state === initialState) return;
     if (state.error === null) {
       formRef.current?.reset();
       setJustSubmitted(true);
@@ -40,15 +37,8 @@ export default function DjBookingForm() {
 
   if (justSubmitted) {
     return (
-      <div className="mt-6 rounded-xl border border-gold/50 bg-navy-900 p-6">
-        <p className="font-display text-lg tracking-wide text-accent">
-          YOU&apos;RE ON THE LIST
-        </p>
-        <p className="mt-2 text-sm text-steel-light">
-          Thanks for signing up — we&apos;ll reach out when we&apos;re
-          booking a DJ that fits.
-        </p>
-      </div>
+      <FormDone title="You&apos;re on the list.">Thanks for signing up — we&apos;ll reach out when we&apos;re
+          booking a DJ that fits.</FormDone>
     );
   }
 
@@ -56,11 +46,11 @@ export default function DjBookingForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 max-w-lg space-y-4 rounded-xl border border-navy-800 bg-navy-900 p-5"
+      className="paper sheet relative space-y-5"
     >
       <HoneypotFields />
       <label className={labelClass}>
-        <span className="text-steel-light">Your name</span>
+        <span>Your name</span>
         <input
           type="text"
           name="requester_name"
@@ -70,16 +60,16 @@ export default function DjBookingForm() {
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className={labelClass}>
-          <span className="text-steel-light">Email</span>
+          <span>Email</span>
           <input type="email" name="email" required className={inputClass} />
         </label>
         <label className={labelClass}>
-          <span className="text-steel-light">Phone</span>
+          <span>Phone</span>
           <input type="tel" name="phone" required className={inputClass} />
         </label>
       </div>
       <label className={labelClass}>
-        <span className="text-steel-light">What kind of events do you DJ?</span>
+        <span>What kind of events do you DJ?</span>
         <input
           type="text"
           name="event_type"
@@ -89,7 +79,7 @@ export default function DjBookingForm() {
         />
       </label>
       <label className={labelClass}>
-        <span className="text-steel-light">
+        <span>
           Link to your page/work (Instagram, SoundCloud, Mixcloud, etc.)
         </span>
         <input
@@ -101,7 +91,7 @@ export default function DjBookingForm() {
         />
       </label>
       <label className={labelClass}>
-        <span className="text-steel-light">How long have you been DJing?</span>
+        <span>How long have you been DJing?</span>
         <select
           name="experience"
           required
@@ -119,16 +109,16 @@ export default function DjBookingForm() {
         </select>
       </label>
       <label className={labelClass}>
-        <span className="text-steel-light">
+        <span>
           Anything else we should know? (optional)
         </span>
         <textarea name="details" rows={4} className={inputClass} />
       </label>
-      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
+      {state.error && <p role="alert" className="font-medium text-red-400">{state.error}</p>}
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+        className="key"
       >
         {isPending ? "Submitting..." : "Sign up"}
       </button>

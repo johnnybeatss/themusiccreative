@@ -20,8 +20,8 @@ function formatDay(timestamp: string | undefined): string {
 
 function SummaryCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-navy-800 bg-navy-900 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-steel-light">
+    <div className="rounded-md border border-navy-800 bg-navy-900 p-5">
+      <p className="text-xs font-semibold text-steel-light">
         {label}
       </p>
       <p className="mt-2 font-display text-3xl text-accent">
@@ -39,8 +39,8 @@ function DailyTrendChart({
 }) {
   const max = Math.max(1, ...rows.map((r) => r.pageviews));
   return (
-    <div className="rounded-xl border border-navy-800 bg-navy-900 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-steel-light">
+    <div className="rounded-md border border-navy-800 bg-navy-900 p-5">
+      <p className="text-xs font-semibold text-steel-light">
         Page Views by Day
       </p>
       {rows.length === 0 ? (
@@ -90,8 +90,8 @@ function RankedTable({
 }) {
   const max = Math.max(1, ...rows.map((r) => Number(r.pageviews) || 0));
   return (
-    <div className="rounded-xl border border-navy-800 bg-navy-900 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-steel-light">
+    <div className="rounded-md border border-navy-800 bg-navy-900 p-5">
+      <p className="text-xs font-semibold text-steel-light">
         {title}
       </p>
       {rows.length === 0 ? (
@@ -130,10 +130,9 @@ export default async function AnalyticsPage() {
   if (!isOwner(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          ANALYTICS
+        <h1 className="font-display text-3xl text-ivory">
+          Analytics
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-steel-light">
           Site analytics are restricted to the owner account.
         </p>
@@ -145,17 +144,16 @@ export default async function AnalyticsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        ANALYTICS
+      <h1 className="font-display text-3xl text-ivory">
+        Analytics
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         Website traffic from Vercel Web Analytics — visible to the owner
         account only.
       </p>
 
       {!configStatus.configured ? (
-        <div className="mt-6 rounded-xl border border-gold/50 bg-navy-900 p-5">
+        <div className="mt-6 rounded-md border border-gold/50 bg-navy-900 p-5">
           <p className="font-semibold text-ivory">Not set up yet</p>
           <p className="mt-2 text-sm text-steel-light">
             Missing env var{configStatus.missing.length > 1 ? "s" : ""}:{" "}
@@ -179,7 +177,7 @@ async function AnalyticsData() {
 
   if (!result.ok) {
     return (
-      <div className="mt-6 rounded-xl border border-navy-800 bg-navy-900 p-5">
+      <div className="mt-6 rounded-md border border-navy-800 bg-navy-900 p-5">
         <p className="font-semibold text-ivory">Couldn&apos;t load analytics</p>
         <p className="mt-2 text-sm text-steel-light">{result.error}</p>
         <p className="mt-2 text-xs text-steel-light">

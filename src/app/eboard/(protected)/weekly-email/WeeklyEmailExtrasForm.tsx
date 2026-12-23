@@ -55,11 +55,11 @@ export default function WeeklyEmailExtrasForm({
   return (
     <form
       action={formAction}
-      className="mt-6 space-y-5 rounded-xl border border-navy-800 bg-navy-900 p-5"
+      className="mt-6 space-y-5 rounded-md border border-navy-800 bg-navy-900 p-5"
     >
       <div>
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          QUEUE CONTENT FOR NEXT WEEK
+        <h2 className="font-display text-lg text-ivory">
+          Queue content for next week
         </h2>
         <p className="mt-1 text-sm text-steel-light">
           Everything below is optional. Leave a section blank and it just

@@ -12,8 +12,7 @@ export default async function CheckinAdminPage() {
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">CHECK-IN</h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
+        <h1 className="font-display text-3xl text-ivory">Check-in</h1>
         <p className="mt-6 text-steel-light">Attendance is restricted to owner/admin accounts.</p>
       </div>
     );
@@ -33,8 +32,7 @@ export default async function CheckinAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">CHECK-IN</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="font-display text-3xl text-ivory">Check-in</h1>
       <p className="mt-4 text-sm text-steel-light">
         Open an event to get its QR code — put it on the projector or a table
         sign. Check-in works from 3 hours before start until 12 hours after.
@@ -53,7 +51,7 @@ export default async function CheckinAdminPage() {
             <li key={e.id}>
               <Link
                 href={`/eboard/checkin/${e.id}`}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold"
               >
                 <div>
                   <p className="font-semibold text-ivory">{e.name}</p>

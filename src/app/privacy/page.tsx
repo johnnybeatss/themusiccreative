@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 // third-party service gets added, update this page in the same change.
 export default function PrivacyPage() {
   return (
-    <LegalPage title="PRIVACY POLICY" updated="October 5, 2026">
+    <LegalPage title="Privacy policy" updated="October 5, 2026">
       <p>
         The Music Creative @ FIU (&ldquo;TMC,&rdquo; &ldquo;we&rdquo;) is a
         student-led music organization at Florida International University.
@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       </p>
 
       <section>
-        <h2>WHAT WE COLLECT</h2>
+        <h2>What we collect</h2>
         <p className="mt-2">Only what you choose to submit:</p>
         <ul>
           <li>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>HOW WE USE IT</h2>
+        <h2>How we use it</h2>
         <ul>
           <li>To contact you about the club, events, and opportunities you signed up for.</li>
           <li>To review E-Board applications, DJ sign-ups, and track submissions.</li>
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>WHERE IT&apos;S STORED</h2>
+        <h2>Where it&apos;s stored</h2>
         <p className="mt-2">We use a few services to run the site:</p>
         <ul>
           <li><strong>Supabase</strong> — stores form submissions and uploaded files.</li>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>COOKIES</h2>
+        <h2>Cookies</h2>
         <p className="mt-2">
           The public site doesn&apos;t use advertising or tracking cookies. The
           only cookies we set are the ones needed to keep E-Board members
@@ -110,7 +110,7 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>YOUR CHOICES</h2>
+        <h2>Your choices</h2>
         <ul>
           <li>You can unsubscribe from the weekly email using the link in any email.</li>
           <li>
@@ -123,7 +123,7 @@ export default function PrivacyPage() {
       </section>
 
       <section>
-        <h2>CHANGES</h2>
+        <h2>Changes</h2>
         <p className="mt-2">
           If we change what we collect or how we use it, we&apos;ll update this
           page and the date at the top.

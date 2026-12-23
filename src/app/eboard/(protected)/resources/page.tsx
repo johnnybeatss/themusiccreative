@@ -22,15 +22,14 @@ const RESOURCES_FOLDER_ID = "1PhjT86mEep5Vyt87zcP6V3RpaozYwupS";
 export default function ResourcesPage() {
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        DRIVE RESOURCES
+      <h1 className="font-display text-3xl text-ivory">
+        Drive resources
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
 
       <section className="mt-8">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-display text-lg tracking-wide text-ivory">
-            MUSIC CREATIVE FOLDER
+          <h2 className="font-display text-lg text-ivory">
+            Music creative folder
           </h2>
           <a
             href={`https://drive.google.com/drive/folders/${RESOURCES_FOLDER_ID}`}
@@ -45,7 +44,7 @@ export default function ResourcesPage() {
           Team deck and anything else shared with the club — all in one
           place.
         </p>
-        <div className="mt-3 overflow-hidden rounded-xl border border-navy-800">
+        <div className="mt-3 overflow-hidden rounded-md border border-navy-800">
           <iframe
             src={`https://drive.google.com/embeddedfolderview?id=${RESOURCES_FOLDER_ID}#grid`}
             className="h-[500px] w-full bg-white"

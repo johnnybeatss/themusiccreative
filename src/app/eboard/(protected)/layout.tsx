@@ -43,7 +43,7 @@ export default async function EboardProtectedLayout({
   const canToggleDemo = isOwner(realRole);
 
   return (
-    <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
+    <div className="hub wrap flex flex-col gap-8 py-10 sm:flex-row sm:items-start">
       <SessionGuard />
       <EboardNav
         profile={profile}

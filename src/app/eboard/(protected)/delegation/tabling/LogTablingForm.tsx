@@ -33,7 +33,7 @@ export default function LogTablingForm({
         sent.current = true;
         action(fd);
       }}
-      className="mt-4 grid gap-3 rounded-[18px] border border-navy-800 bg-navy-950 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
+      className="mt-4 grid gap-3 rounded-md border border-navy-800 bg-navy-950 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
     >
       {members && (
         <label className={label}>
@@ -75,7 +75,7 @@ export default function LogTablingForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-light disabled:opacity-60"
+        className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-60"
       >
         {pending ? "Logging…" : "Log tabling"}
       </button>

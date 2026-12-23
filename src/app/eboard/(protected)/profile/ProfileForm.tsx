@@ -28,7 +28,7 @@ export default function ProfileForm({
   return (
     <form
       action={formAction}
-      className="mt-6 max-w-sm space-y-3 rounded-xl border border-navy-800 bg-navy-900 p-4"
+      className="mt-6 max-w-sm space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
     >
       <label className="block text-sm">
         <span className="text-steel-light">Display name</span>

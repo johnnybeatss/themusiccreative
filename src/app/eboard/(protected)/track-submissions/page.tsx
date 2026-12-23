@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { lastPage, pageRange, parsePage } from "@/lib/pagination";
 import Pagination from "@/components/Pagination";
 import { signedUrlMap } from "@/lib/dbAggregates";
-import { getEffectiveRole, canManage, isOwner } from "@/lib/supabase/role";
+import { getEffectiveRole, canManage } from "@/lib/supabase/role";
 import TrackSubmissionItem, {
   type TrackSubmission,
   type OpenBattle,
@@ -68,9 +68,7 @@ async function getOpenBattles(): Promise<{
 
 // Same owner/admin-only pattern as Team Applications / Join Submissions —
 // RLS already blocks eboard-tier reads at the database level (see
-// supabase/migrations/0029_track_submissions.sql). "Feature this" is
-// further restricted to owner-only inside TrackSubmissionItem, matching
-// weekly_track's write policy.
+// supabase/migrations/0029_track_submissions.sql).
 export default async function TrackSubmissionsPage({
   searchParams,
 }: {
@@ -82,10 +80,9 @@ export default async function TrackSubmissionsPage({
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          TRACK SUBMISSIONS
+        <h1 className="font-display text-3xl text-ivory">
+          Track submissions
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-steel-light">
           Track submissions are restricted to owner/admin accounts.
         </p>
@@ -96,16 +93,14 @@ export default async function TrackSubmissionsPage({
   const [{ rows: submissions, total }, openBattles] = await Promise.all([getSubmissions(page), getOpenBattles()]);
   // e.g. ?page=9 after deletes shrank the list: jump to the real last page.
   if (page > lastPage(total)) redirect(`/eboard/track-submissions?page=${lastPage(total)}`);
-  const ownerView = isOwner(role);
 
   return (
     <div>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-ivory">
-            TRACK SUBMISSIONS
+          <h1 className="font-display text-3xl text-ivory">
+            Track submissions
           </h1>
-          <div className="mt-2 h-1 w-16 bg-gold" />
         </div>
         {total > 0 && (
           <a
@@ -117,11 +112,10 @@ export default async function TrackSubmissionsPage({
         )}
       </div>
       <p className="mt-4 text-sm text-steel-light">
-        Responses from the &quot;Get Your Track On The Site&quot; card on the
+        Responses from the &quot;Get your music heard&quot; card on the
         homepage. Shortlist the best ones with &quot;Add to battle&quot; — they
         go into this week&apos;s Spotlight Battle for the community to vote
-        on, and the crowned winner becomes the spotlight. &quot;Feature
-        this&quot; (owner) still skips the vote if you ever need to.
+        on.
       </p>
 
       {total === 0 ? (
@@ -132,7 +126,6 @@ export default async function TrackSubmissionsPage({
             <TrackSubmissionItem
               key={s.id}
               submission={s}
-              isOwnerView={ownerView}
               openBattles={openBattles.battles}
               inBattleIds={openBattles.bySubmission[s.id] ?? []}
             />

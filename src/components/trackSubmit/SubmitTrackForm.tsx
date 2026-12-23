@@ -16,9 +16,8 @@ const INBOX_BUCKET = "track-submissions";
 const BATTLE_BUCKET = "battle-entries";
 const MAX_FILE_BYTES = 20 * 1024 * 1024; // 20MB — same cap as the admin uploader
 
-const inputClass =
-  "mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none";
-const labelClass = "block text-sm";
+const inputClass = "field";
+const labelClass = "label";
 
 export default function SubmitTrackForm({
   onSubmitted,
@@ -127,16 +126,16 @@ export default function SubmitTrackForm({
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="relative space-y-3 rounded-xl border border-navy-800 bg-navy-950 p-4"
+      className="paper sheet relative space-y-5"
     >
       <HoneypotFields />
       <fieldset>
-        <legend className="text-sm text-steel-light">What is it?</legend>
-        <div className="mt-1 flex flex-wrap gap-2">
+        <legend className="label">What is it?</legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
           {MUSIC_KINDS.map((k) => (
             <label
               key={k}
-              className="cursor-pointer rounded-full border border-navy-800 px-3 py-1.5 text-sm text-steel-light transition-colors has-[:checked]:border-gold has-[:checked]:bg-gold has-[:checked]:text-white"
+              className="pad"
             >
               <input type="radio" name="kind" value={k} className="sr-only" />
               {k}
@@ -145,7 +144,7 @@ export default function SubmitTrackForm({
         </div>
       </fieldset>
       <label className={labelClass}>
-        <span className="text-steel-light">Title</span>
+        <span>Title</span>
         <input
           type="text"
           name="track_title"
@@ -155,7 +154,7 @@ export default function SubmitTrackForm({
         />
       </label>
       <label className={labelClass}>
-        <span className="text-steel-light">Artist / producer name</span>
+        <span>Artist / producer name</span>
         <input
           type="text"
           name="artist_name"
@@ -165,7 +164,7 @@ export default function SubmitTrackForm({
         />
       </label>
       <label className={labelClass}>
-        <span className="text-steel-light">Your Instagram</span>
+        <span>Your Instagram</span>
         <input
           type="text"
           name="artist_instagram"
@@ -175,21 +174,21 @@ export default function SubmitTrackForm({
         />
       </label>
       <label className={labelClass}>
-        <span className="text-steel-light">Audio file</span>
+        <span>Audio file</span>
         <input
           type="file"
           name="file"
           accept="audio/*"
           required
-          className="mt-1 block w-full text-sm text-steel-light file:mr-3 file:rounded-lg file:border-0 file:bg-gold file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-gold-light"
+          className="file"
         />
-        <span className="mt-1 block text-xs text-steel-light">
-          Under 20MB — an mp3 exported from the DAW or Instagram works well.
+        <span className="mt-1.5 block text-sm font-normal text-steel-light">
+          Under 20MB. An mp3 exported from your DAW works well.
         </span>
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className={labelClass}>
-          <span className="text-steel-light">Spotify link (optional)</span>
+          <span>Spotify link (optional)</span>
           <input
             type="url"
             name="spotify_url"
@@ -198,7 +197,7 @@ export default function SubmitTrackForm({
           />
         </label>
         <label className={labelClass}>
-          <span className="text-steel-light">Apple Music link (optional)</span>
+          <span>Apple Music link (optional)</span>
           <input
             type="url"
             name="apple_music_url"
@@ -207,11 +206,11 @@ export default function SubmitTrackForm({
           />
         </label>
       </div>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p role="alert" className="font-medium text-red-400">{error}</p>}
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+        className="key"
       >
         {pending ? "Uploading..." : battleId ? "Enter the battle" : "Submit"}
       </button>

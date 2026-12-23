@@ -13,14 +13,11 @@ export default function FeedbackForm() {
     initialState
   );
   const formRef = useRef<HTMLFormElement>(null);
-  const mounted = useRef(false);
   const [justSubmitted, setJustSubmitted] = useState(false);
 
   useEffect(() => {
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    // Nothing submitted yet.
+    if (state === initialState) return;
     if (state.error === null) {
       formRef.current?.reset();
       setJustSubmitted(true);
@@ -33,25 +30,25 @@ export default function FeedbackForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 max-w-lg space-y-4 rounded-xl border border-navy-800 bg-navy-900 p-5"
+      className="paper sheet relative space-y-5"
     >
       <HoneypotFields />
-      <label className="block text-sm">
-        <span className="text-steel-light">Name (optional)</span>
+      <label className="label">
+        <span>Name (optional)</span>
         <input
           type="text"
           name="name"
           maxLength={60}
           placeholder="Leave blank to stay anonymous"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">Category</span>
+      <label className="label">
+        <span>Category</span>
         <select
           name="category"
           defaultValue="General"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory transition-colors focus:border-gold focus:outline-none"
+          className="field"
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>
@@ -60,25 +57,25 @@ export default function FeedbackForm() {
           ))}
         </select>
       </label>
-      <label className="block text-sm">
-        <span className="text-steel-light">Your message</span>
+      <label className="label">
+        <span>Your message</span>
         <textarea
           name="message"
           required
           rows={5}
           maxLength={2000}
           placeholder="What events do you want to see? What's working, what's not?"
-          className="mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm text-ivory placeholder:text-steel-light/60 transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
       </label>
-      {state.error && <p className="text-sm text-red-400">{state.error}</p>}
+      {state.error && <p role="alert" className="font-medium text-red-400">{state.error}</p>}
       {justSubmitted && !state.error && (
-        <p className="text-sm text-accent">Thanks — sent to the E-Board.</p>
+        <p role="status" className="font-semibold text-accent">Sent to the E-Board. Thank you.</p>
       )}
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
+        className="key"
       >
         {isPending ? "Sending..." : "Send feedback"}
       </button>

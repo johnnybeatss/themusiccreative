@@ -30,18 +30,17 @@ export default async function PastReportPage({
       >
         ← Back to this week
       </Link>
-      <h1 className="mt-3 font-display text-3xl tracking-wide text-ivory">
-        WEEKLY REPORT
+      <h1 className="mt-3 font-display text-3xl text-ivory">
+        Weekly report
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm font-semibold text-accent">
         Week of {formatWeekRange(report.week_start, report.week_end)}
       </p>
       <p className="mt-1 text-xs text-steel-light">Read-only archive.</p>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          TO-DO LIST
+        <h2 className="font-display text-lg text-ivory">
+          To-do list
         </h2>
         {todos.length === 0 ? (
           <p className="mt-3 text-sm text-steel-light">No items.</p>
@@ -66,8 +65,8 @@ export default async function PastReportPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          CONTENT IDEAS
+        <h2 className="font-display text-lg text-ivory">
+          Content ideas
         </h2>
         {contentIdeas.length === 0 ? (
           <p className="mt-3 text-sm text-steel-light">No items.</p>
@@ -92,8 +91,8 @@ export default async function PastReportPage({
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          NOTES FROM LEADERSHIP
+        <h2 className="font-display text-lg text-ivory">
+          Notes from leadership
         </h2>
         {notes.length === 0 ? (
           <p className="mt-3 text-sm text-steel-light">No notes.</p>
@@ -110,7 +109,7 @@ export default async function PastReportPage({
               >
                 <div className="flex flex-wrap items-center gap-2">
                   {n.is_priority && (
-                    <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+                    <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
                       Priority
                     </span>
                   )}

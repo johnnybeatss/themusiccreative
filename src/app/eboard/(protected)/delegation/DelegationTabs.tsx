@@ -6,7 +6,7 @@ export default function DelegationTabs({ active }: { active: "tasks" | "tabling"
     <Link
       href={href}
       aria-current={active === key ? "page" : undefined}
-      className={`rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wide transition-colors ${
+      className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
         active === key ? "bg-gold text-white" : "text-steel-light hover:text-ivory"
       }`}
     >

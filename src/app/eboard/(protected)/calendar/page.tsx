@@ -4,17 +4,16 @@ const CALENDAR_EMBED_URL =
 export default function EboardCalendarPage() {
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        MEETING CALENDAR
+      <h1 className="font-display text-3xl text-ivory">
+        Meeting calendar
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         Same calendar as the public page. To edit events, use Google
         Calendar directly — edit access is granted there (Settings → Share
         with specific people → &quot;Make changes to events&quot;), not
         through this site.
       </p>
-      <div className="mt-6 overflow-hidden rounded-xl border border-navy-800">
+      <div className="mt-6 overflow-hidden rounded-md border border-navy-800">
         <iframe
           src={CALENDAR_EMBED_URL}
           style={{ border: 0 }}

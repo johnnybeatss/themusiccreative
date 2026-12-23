@@ -50,10 +50,9 @@ export default async function EventsAdminPage({
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        EVENTS
+      <h1 className="font-display text-3xl text-ivory">
+        Events
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         {editable
           ? "Manage what shows up on the public Events page."

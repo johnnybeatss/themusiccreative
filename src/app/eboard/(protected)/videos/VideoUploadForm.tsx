@@ -96,10 +96,10 @@ export default function VideoUploadForm() {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="mt-6 space-y-3 rounded-xl border border-navy-800 bg-navy-900 p-4"
+      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
     >
-      <h2 className="font-display text-lg tracking-wide text-ivory">
-        ADD A VIDEO
+      <h2 className="font-display text-lg text-ivory">
+        Add a video
       </h2>
       <label className="block text-sm">
         <span className="text-steel-light">Video file</span>

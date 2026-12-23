@@ -1,23 +1,16 @@
 import type { Metadata } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import PageTransition from "@/components/PageTransition";
-import FeaturedTrackBar from "@/components/FeaturedTrackBar";
-import { getSitePlayer } from "@/lib/sitePlayer";
 
-const anton = Anton({
+// Width axis included: display type uses the extended cut (see globals.css).
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-anton",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 const SITE_URL = "https://themusiccreative.org";
@@ -65,31 +58,31 @@ const organizationSchema = {
   sameAs: [INSTAGRAM_URL, PANTHER_CONNECT_URL],
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // Cached 60s + invalidated on every spotlight/battle change (sitePlayer.ts).
-  const { track, votingBattleId } = await getSitePlayer();
-
   return (
-    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
+    <html lang="en" className={archivo.variable}>
       <body className="flex min-h-screen flex-col overflow-x-clip bg-navy-950 font-sans text-ivory antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
+        <a
+          href="#content"
+          className="key key-ivory sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
+        >
+          Skip to content
+        </a>
         <Nav />
-        <main className="relative mx-auto w-full max-w-4xl flex-1 px-4 py-10">
-          <PageTransition>{children}</PageTransition>
+        {/* Full width on purpose: pages lay out their own color blocks and
+            use .wrap for the content column. */}
+        <main id="content" className="relative flex-1">
+          {children}
         </main>
         <Footer />
-        {track && <FeaturedTrackBar track={track} votingBattleId={votingBattleId} />}
-        {/* Retro CRT-TV vignette + scanlines, see globals.css — purely
-            decorative (pointer-events: none), doesn't affect any
-            interaction on the page underneath it. */}
-        <div aria-hidden className="crt-overlay" />
         <Analytics />
         <SpeedInsights />
       </body>

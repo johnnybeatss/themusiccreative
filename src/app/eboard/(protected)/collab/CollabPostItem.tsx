@@ -35,7 +35,7 @@ export default function CollabPostItem({ post: p }: { post: CollabPost }) {
     !!p.approved_at && Date.now() - new Date(p.approved_at).getTime() > COLLAB_POST_DAYS * 86400000;
 
   return (
-    <li ref={ref} className={`rounded-xl border bg-navy-900 p-4 ${read ? "border-navy-800" : "border-gold/50"}`}>
+    <li ref={ref} className={`rounded-md border bg-navy-900 p-4 ${read ? "border-navy-800" : "border-gold/50"}`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className={`${pill} border border-gold text-accent`}>{p.role}</span>
@@ -67,7 +67,7 @@ export default function CollabPostItem({ post: p }: { post: CollabPost }) {
           <input type="hidden" name="approve" value={p.approved_at && !expired ? "0" : "1"} />
           <button
             type="submit"
-            className="rounded-full border border-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-accent hover:bg-gold hover:text-white"
+            className="rounded-full border border-gold px-3 py-1.5 text-xs font-semibold text-accent hover:bg-gold hover:text-white"
           >
             {!p.approved_at ? "Approve" : expired ? "Repost (30 days)" : "Take down"}
           </button>

@@ -8,7 +8,6 @@ import {
   buildWeeklyEmailSubject,
   type MemberSpotlight,
   type PrimaryCta,
-  type SpotlightTrack,
   type WeeklyEmailEvent,
   type WeeklyRecap,
 } from "@/lib/weeklyEmailTemplate";
@@ -148,14 +147,6 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  // Weekly Spotlight track — mirrors src/app/layout.tsx's getFeaturedTrack,
-  // just via the service client instead of the cookie-based one.
-  const { data: trackRow } = await supabase
-    .from("weekly_track")
-    .select("track_title, artist_name, artist_instagram_url")
-    .order("updated_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
   // Spotlight Battle open for voting → add a vote link (0037).
   const { data: votingBattle } = await supabase
     .from("beat_battles")
@@ -164,14 +155,7 @@ export async function GET(request: NextRequest) {
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-  const spotlightTrack: SpotlightTrack | null = trackRow
-    ? {
-        trackTitle: trackRow.track_title,
-        artistName: trackRow.artist_name,
-        artistInstagramUrl: trackRow.artist_instagram_url ?? null,
-        voteUrl: votingBattle ? `${siteUrl}/battles/${votingBattle.id}` : null,
-      }
-    : null;
+  const battleVoteUrl = votingBattle ? `${siteUrl}/battles/${votingBattle.id}` : null;
 
   // Miami Music teaser — same Ticketmaster source as /opportunities, just
   // a 7-day window instead of the full month, and capped smaller for an
@@ -193,7 +177,7 @@ export async function GET(request: NextRequest) {
     events: weeklyEvents,
     siteUrl: siteUrl!,
     primaryCta,
-    spotlightTrack,
+    battleVoteUrl,
     memberSpotlight,
     recap,
     miamiEvents,

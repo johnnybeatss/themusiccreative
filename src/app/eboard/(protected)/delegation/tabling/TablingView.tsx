@@ -51,15 +51,14 @@ export default function TablingView({
   return (
     <div>
       {live}
-      <h1 className="font-display text-3xl tracking-wide text-ivory">DELEGATION</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="font-display text-3xl text-ivory">Delegation</h1>
       <p className="mt-4 text-sm text-steel-light">Who owns what, in priority order.</p>
       <DelegationTabs active="tabling" />
 
       <section className="mt-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-[18px] border border-navy-800 bg-navy-900 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-steel-light">{semesterLabel(semester)} requirement</p>
-          <p className="mt-1 font-display text-3xl tracking-wide text-ivory">
+        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+          <p className="text-xs font-semibold text-steel-light">{semesterLabel(semester)} requirement</p>
+          <p className="mt-1 font-display text-3xl text-ivory">
             {required} tabling{required === 1 ? "" : "s"}
           </p>
           {manager ? (
@@ -81,7 +80,7 @@ export default function TablingView({
                   </option>
                 ))}
               </select>
-              <button type="submit" className="rounded-full border border-navy-700 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-steel-light hover:text-ivory">
+              <button type="submit" className="rounded-full border border-navy-700 px-3 py-1 text-xs font-semibold text-steel-light hover:text-ivory">
                 Set
               </button>
             </form>
@@ -89,16 +88,16 @@ export default function TablingView({
             <p className="text-xs text-steel-light">Per person on E-Board</p>
           )}
         </div>
-        <div className="rounded-[18px] border border-navy-800 bg-navy-900 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-steel-light">You</p>
-          <p className="mt-1 font-display text-3xl tracking-wide text-ivory">{myMemberId ? `${mine} of ${required}` : "Not linked"}</p>
+        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+          <p className="text-xs font-semibold text-steel-light">You</p>
+          <p className="mt-1 font-display text-3xl text-ivory">{myMemberId ? `${mine} of ${required}` : "Not linked"}</p>
           <p className="text-xs text-steel-light">
             {myMemberId ? (mine >= required ? "Done for the semester." : `${required - mine} to go.`) : "An admin can link your login on the Team page."}
           </p>
         </div>
-        <div className="rounded-[18px] border border-navy-800 bg-navy-900 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-steel-light">E-Board</p>
-          <p className="mt-1 font-display text-3xl tracking-wide text-ivory">
+        <div className="rounded-md border border-navy-800 bg-navy-900 p-4">
+          <p className="text-xs font-semibold text-steel-light">E-Board</p>
+          <p className="mt-1 font-display text-3xl text-ivory">
             {metCount} of {roster.length}
           </p>
           <p className="text-xs text-steel-light">have met the requirement</p>
@@ -121,13 +120,13 @@ export default function TablingView({
           const dot = n >= required ? "bg-emerald-400 shadow-[0_0_10px_3px_rgba(52,211,153,0.55)]" : n > 0 ? "bg-amber-300 shadow-[0_0_10px_3px_rgba(252,211,77,0.55)]" : "bg-slate-400";
           const pct = Math.min(100, Math.round((n / Math.max(required, 1)) * 100));
           return (
-            <li key={m.id} className="rounded-[18px] border border-navy-800 bg-navy-900 p-3 sm:p-4">
+            <li key={m.id} className="rounded-md border border-navy-800 bg-navy-900 p-3 sm:p-4">
               <div className="flex items-center gap-3 sm:gap-4">
                 {m.photo_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={m.photo_url} alt="" className="h-11 w-11 shrink-0 rounded-xl object-cover object-top" />
+                  <img src={m.photo_url} alt="" className="h-11 w-11 shrink-0 rounded-md object-cover object-top" />
                 ) : (
-                  <div aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-800 font-display text-steel-light">
+                  <div aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy-800 font-display text-steel-light">
                     {m.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()}
                   </div>
                 )}
@@ -140,7 +139,7 @@ export default function TablingView({
                     <div className="h-full rounded-full bg-gold" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold uppercase tracking-wide text-steel-light">
+                <span className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-steel-light">
                   {n} of {required}
                   <span aria-hidden className={`h-3 w-3 rounded-full ${dot}`} />
                 </span>
@@ -152,7 +151,7 @@ export default function TablingView({
                       <span className="w-20 shrink-0 text-ivory">
                         {new Date(`${l.tabled_on}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                       </span>
-                      <span className="rounded-full bg-navy-800 px-2 py-0.5 font-semibold uppercase tracking-wide">{l.typeName}</span>
+                      <span className="rounded-full bg-navy-800 px-2 py-0.5 font-semibold">{l.typeName}</span>
                       <span className="min-w-0 flex-1 truncate">
                         {[l.event_name, l.note].filter(Boolean).join(" · ")}
                       </span>
@@ -175,8 +174,8 @@ export default function TablingView({
 
       {manager && (
         <section className="mt-8 grid gap-4 lg:grid-cols-2">
-          <div className="rounded-[18px] border border-navy-800 bg-navy-950 p-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-steel-light">Tabling types</h2>
+          <div className="rounded-md border border-navy-800 bg-navy-950 p-4">
+            <h2 className="text-xs font-semibold text-steel-light">Tabling types</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {allTypes.map((t) => (
                 <li key={t.id}>
@@ -186,7 +185,7 @@ export default function TablingView({
                     <button
                       type="submit"
                       title={t.active ? "Click to hide from the log form" : "Click to use again"}
-                      className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
+                      className={`rounded-full px-3 py-1 text-xs font-semibold ${
                         t.active ? "bg-gold text-white" : "border border-navy-700 text-steel-light line-through"
                       }`}
                     >
@@ -207,13 +206,13 @@ export default function TablingView({
                 placeholder="e.g. Songwriting"
                 className="min-w-0 flex-1 rounded-lg border border-navy-800 bg-navy-900 px-3 py-1.5 text-sm text-ivory placeholder:text-steel focus:border-gold focus:outline-none"
               />
-              <button type="submit" className="rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-steel-light hover:text-ivory">
+              <button type="submit" className="rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold text-steel-light hover:text-ivory">
                 Add
               </button>
             </form>
           </div>
-          <div className="rounded-[18px] border border-navy-800 bg-navy-950 p-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wide text-steel-light">Fill-ins from DJ Inquiries</h2>
+          <div className="rounded-md border border-navy-800 bg-navy-950 p-4">
+            <h2 className="text-xs font-semibold text-steel-light">Fill-ins from DJ Inquiries</h2>
             {inquiries.length === 0 ? (
               <p className="mt-3 text-sm text-steel-light">No DJ inquiries yet.</p>
             ) : (

@@ -64,13 +64,13 @@ const sections = [
   {
     href: "/eboard/track-submissions",
     label: "Track Submissions",
-    description: "Songs submitted for the Weekly Spotlight — export to Excel.",
+    description: "Music sent in from the homepage — export to Excel.",
     icon: Mic2,
   },
   {
     href: "/eboard/battles",
     label: "Spotlight Battles",
-    description: "Weekly spotlight vote — add tracks, open voting, crown the winner.",
+    description: "Weekly vote — add tracks, open voting, crown the winner.",
     icon: Swords,
   },
   {
@@ -178,10 +178,9 @@ export default async function EboardHomePage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        E-BOARD
+      <h1 className="font-display text-3xl text-ivory">
+        E-Board
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         Internal tools — none of this is visible on the public site.
       </p>
@@ -190,7 +189,7 @@ export default async function EboardHomePage() {
           <Reveal key={s.href} delay={i * 0.05} className="h-full">
             <Link
               href={s.href}
-              className="group relative flex h-full items-start gap-4 rounded-xl border border-navy-800 bg-navy-900 p-5 transition-colors hover:border-gold"
+              className="group relative flex h-full items-start gap-4 rounded-md border border-navy-800 bg-navy-900 p-5 transition-colors hover:border-gold"
             >
               {(UNREAD_COUNTS[s.href] ?? 0) > 0 && (
                 <span className="absolute right-4 top-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1.5 text-xs font-bold text-white">

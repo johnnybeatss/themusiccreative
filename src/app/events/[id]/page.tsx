@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Instagram, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
@@ -156,110 +157,92 @@ export default async function EventDetailPage({
     },
   };
 
+  const count = isPast ? checkinCount : rsvpCount;
+  const showRsvp = !event.posh_embed_html && !isPast;
+
   return (
-    <div>
+    <article className="wrap pb-20 pt-8 sm:pt-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
       />
+      <Link href={isPast ? "/events?tab=past" : "/events"} className="link inline-block py-2">
+        All {isPast ? "past " : ""}events
+      </Link>
 
-      {event.image_url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={event.image_url}
-          alt=""
-          className="h-56 w-full rounded-xl object-cover sm:h-72"
-        />
-      )}
+      <div className={`mt-5 grid gap-10 lg:gap-14 ${event.image_url ? "lg:grid-cols-[5fr_7fr]" : ""}`}>
+        {event.image_url && (
+          // Whole flyer, never cropped: the details are printed on it.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={event.image_url} alt={`Flyer for ${event.name.trim()}`} className="w-full max-w-md rounded-md lg:max-w-none" />
+        )}
+        <div className="min-w-0">
+          <h1 className="title-lg break-words">{event.name.trim()}</h1>
+          <p className="mt-5 text-xl font-semibold">{formatEventDateTime(event.date)}</p>
+          <p className="text-xl text-steel-light">
+            {event.type}
+            {event.location ? ` at ${event.location}` : ""}
+          </p>
+          {count > 0 && (
+            <p className="mt-4 inline-flex items-center gap-2 text-lg font-semibold text-accent">
+              <Users size={20} />
+              {count} {count === 1 ? "person" : "people"} {isPast ? "pulled up" : "going"}
+            </p>
+          )}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <AddToCalendarButton
+              eventId={event.id}
+              eventName={event.name}
+              description={event.description}
+              location={event.location}
+              startIso={event.date}
+            />
+            <ShareEventButton eventName={event.name} />
+            {event.guest_instagram_url && (
+              <a href={event.guest_instagram_url} target="_blank" rel="noreferrer" className="key key-navy key-sm">
+                <Instagram size={16} />
+                Guest on Instagram
+              </a>
+            )}
+          </div>
 
-      <div className="mt-6 flex flex-wrap items-start justify-between gap-3">
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          {event.name.toUpperCase()}
-        </h1>
-        <div className="flex shrink-0 items-center gap-2">
-          <AddToCalendarButton
-            eventId={event.id}
-            eventName={event.name}
-            description={event.description}
-            location={event.location}
-            startIso={event.date}
-          />
-          <ShareEventButton eventName={event.name} />
+          {isPast && event.recap && (
+            <section className="mt-10">
+              <h2 className="title-md">How it went</h2>
+              <p className="mt-3 max-w-[65ch] whitespace-pre-wrap text-lg leading-relaxed">{event.recap}</p>
+            </section>
+          )}
+          {event.description && (
+            <p className="mt-10 max-w-[65ch] whitespace-pre-wrap text-lg leading-relaxed text-steel-light">
+              {event.description}
+            </p>
+          )}
+
+          {event.posh_embed_html ? (
+            // Admin-authored markup only (owner/admin write access is enforced
+            // by RLS on `events` — see supabase/migrations/0031_posh_embed.sql),
+            // pasted verbatim from Posh's own Settings > Embed panel. Not public
+            // input, so this is safe to render as-is.
+            <div className="mt-10" dangerouslySetInnerHTML={{ __html: event.posh_embed_html }} />
+          ) : (
+            // No RSVPs once an event is over (submitRsvp also refuses them).
+            showRsvp && (
+              <div className="mt-10 max-w-xl">
+                <RsvpForm eventId={event.id} />
+              </div>
+            )
+          )}
         </div>
       </div>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-
-      <p className="mt-4 text-sm text-steel-light">
-        {formatEventDateTime(event.date)}
-        {event.location ? ` · ${event.location}` : ""} · {event.type}
-      </p>
-
-      {isPast && checkinCount > 0 ? (
-        <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-          <Users size={14} />
-          {checkinCount} {checkinCount === 1 ? "person" : "people"} pulled up
-        </p>
-      ) : !isPast && rsvpCount > 0 && (
-        <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
-          <Users size={14} />
-          {rsvpCount} {rsvpCount === 1 ? "person" : "people"} going
-        </p>
-      )}
-
-      {event.guest_instagram_url && (
-        <a
-          href={event.guest_instagram_url}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
-        >
-          <Instagram size={14} />
-          Guest on Instagram
-        </a>
-      )}
-
-      {isPast && event.recap && (
-        <div className="mt-6 max-w-2xl rounded-xl border border-gold/50 bg-navy-900 p-5">
-          <p className="font-display text-lg tracking-wide text-ivory">RECAP</p>
-          <p className="mt-2 whitespace-pre-wrap text-sm text-steel-light">{event.recap}</p>
-        </div>
-      )}
 
       {event.photo_urls.length > 0 && (
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="mt-14 columns-2 gap-3 sm:columns-3">
           {event.photo_urls.map((url) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
-            loading="lazy"
-            decoding="async"
-              key={url}
-              src={url}
-              alt=""
-              className="aspect-square w-full rounded-lg object-cover object-top"
-            />
+            <img loading="lazy" decoding="async" key={url} src={url} alt="" className="mb-3 w-full rounded-md" />
           ))}
         </div>
       )}
-
-      {event.description && (
-        <p className="mt-6 max-w-2xl whitespace-pre-wrap text-sm text-steel-light">
-          {event.description}
-        </p>
-      )}
-
-      {event.posh_embed_html ? (
-        // Admin-authored markup only (owner/admin write access is enforced
-        // by RLS on `events` — see supabase/migrations/0031_posh_embed.sql),
-        // pasted verbatim from Posh's own Settings > Embed panel. Not public
-        // input, so this is safe to render as-is.
-        <div
-          className="mt-8"
-          dangerouslySetInnerHTML={{ __html: event.posh_embed_html }}
-        />
-      ) : (
-        // No RSVPs once an event is over (submitRsvp also refuses them).
-        !isPast && <RsvpForm eventId={event.id} />
-      )}
-    </div>
+    </article>
   );
 }

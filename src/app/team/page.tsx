@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import TeamGrid, { type TeamMember } from "@/components/TeamGrid";
-import CharmScatter from "@/components/CharmScatter";
 import { pageOpenGraph } from "@/lib/pageMetadata";
+import PageHead from "@/components/PageHead";
+import Link from "next/link";
 
 const TITLE = "Meet The E-Board";
 const DESCRIPTION =
@@ -38,48 +39,28 @@ export default async function TeamPage() {
   const members = await getMembers();
 
   return (
-    <div className="relative">
-      {/* Top-anchored only -- the "want to be part of this team" card at
-          the bottom has its own opaque bg-navy-900, which would hide a
-          bottom-anchored charm the same way TrackSubmitSection does on
-          the homepage. */}
-      <CharmScatter
-        items={[
-          { name: "headphones", className: "right-[2%] top-0 w-16 rotate-6" },
-          { name: "speaker", className: "left-[3%] top-[8%] w-14 -rotate-6" },
-        ]}
-      />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        MEET THE E-BOARD
-      </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-      {members.length === 0 ? (
-        <p className="mt-6 text-steel-light">
-          No E-Board members added yet — fills in as members are added from
-          the E-Board area.
-        </p>
-      ) : (
-        <div className="mt-6">
+    <>
+      <PageHead title="The E-Board" gear="speaker" gearHeight={240} tilt={5}>
+        <p>The people who book the rooms, run the workshops and answer your DMs.</p>
+      </PageHead>
+      <div className="wrap pb-20">
+        {members.length === 0 ? (
+          <p className="text-lg text-steel-light">The team page is being updated. Check back soon.</p>
+        ) : (
           <TeamGrid members={members} />
-        </div>
-      )}
-
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-gold/50 bg-navy-900 p-5">
-        <div>
-          <p className="font-display text-lg tracking-wide text-ivory">
-            WANT TO BE PART OF THIS TEAM?
-          </p>
-          <p className="mt-1 text-sm text-steel-light">
-            We&apos;re always looking for people to join E-Board.
-          </p>
-        </div>
-        <a
-          href="/join-team"
-          className="rounded-lg bg-gold px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold-light"
-        >
-          Apply &rarr;
-        </a>
+        )}
       </div>
-    </div>
+      <section className="blue">
+        <div className="wrap flex flex-wrap items-center justify-between gap-6 py-14 sm:py-16">
+          <div>
+            <h2 className="title-lg">There&apos;s a pass with your name on it</h2>
+            <p className="mt-3 text-lg">We&apos;re always looking for people to help run the club.</p>
+          </div>
+          <Link href="/join-team" className="key key-ivory">
+            Apply to join the team
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

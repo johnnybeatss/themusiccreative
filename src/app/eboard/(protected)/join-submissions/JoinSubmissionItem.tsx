@@ -59,7 +59,7 @@ export default function JoinSubmissionItem({
   return (
     <li
       ref={ref}
-      className={`rounded-xl border p-4 transition-colors hover:border-gold ${
+      className={`rounded-md border p-4 transition-colors hover:border-gold ${
         read ? "border-navy-800 bg-navy-900" : "border-gold/50 bg-navy-900"
       }`}
     >
@@ -67,7 +67,7 @@ export default function JoinSubmissionItem({
         <div className="flex flex-wrap items-center gap-2">
           <p className="font-semibold text-ivory">{s.full_name}</p>
           {!read && (
-            <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
               New
             </span>
           )}

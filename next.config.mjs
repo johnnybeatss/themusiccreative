@@ -15,6 +15,10 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  async redirects() {
+    // The spotlight archive was retired in the 2027 redesign.
+    return [{ source: "/spotlights", destination: "/battles", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

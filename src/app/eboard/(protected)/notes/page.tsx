@@ -30,10 +30,9 @@ export default async function NotesPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        LEADERSHIP NOTES
+      <h1 className="font-display text-3xl text-ivory">
+        Leadership notes
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       {!editable && (
         <p className="mt-4 text-sm text-steel-light">
           Viewing only — adding and removing notes is limited to owner/admin
@@ -50,7 +49,7 @@ export default async function NotesPage() {
           {notes.map((n) => (
             <li
               key={n.id}
-              className="rounded-xl border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold"
+              className="rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold"
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold text-ivory">{n.title}</p>

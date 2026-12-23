@@ -26,11 +26,11 @@ export default function VoteButton({
             setError(res.error);
           })
         }
-        className="rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-40"
+        className="key"
       >
         {pending ? "Voting..." : "Vote"}
       </button>
-      {error && <p className="mt-1 text-xs text-red-400">{error}</p>}
+      {error && <p className="mt-1 text-sm text-red-400">{error}</p>}
     </div>
   );
 }

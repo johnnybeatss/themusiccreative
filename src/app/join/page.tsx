@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import JoinForm from "./JoinForm";
-import CharmScatter from "@/components/CharmScatter";
 import { pageOpenGraph } from "@/lib/pageMetadata";
+import FormPage from "@/components/FormPage";
+import ChromeToy from "@/components/play/ChromeToy";
+import Link from "next/link";
 
 const TITLE = "Join";
 const DESCRIPTION =
@@ -18,33 +20,23 @@ export const metadata: Metadata = {
 
 export default function JoinPage() {
   return (
-    <div className="relative">
-      <CharmScatter
-        items={[
-          { name: "star", className: "right-[2%] top-0 w-14 rotate-12" },
-          {
-            name: "mic-handheld",
-            className: "left-[4%] bottom-0 w-12 -rotate-6",
-          },
-        ]}
-      />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        JOIN THE MUSIC CREATIVE
-      </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-      <p className="mt-4 text-sm text-steel-light">
-        Fill out the form below and we&apos;ll be in touch. Takes less than
-        five minutes.
-      </p>
-      <p className="mt-2 text-sm text-steel-light">
-        Looking to join E-Board specifically?{" "}
-        <a href="/join-team" className="text-accent underline">
-          Apply here
-        </a>{" "}
-        instead.
-      </p>
-
+    <FormPage
+      title="Join The Music Creative"
+      intro={
+        <>
+          <p>Fill this out and we&apos;ll be in touch. It takes less than five minutes.</p>
+          <p>
+            Want to help run the club?{" "}
+            <Link href="/join-team" className="link">
+              Apply for the E-Board
+            </Link>{" "}
+            instead.
+          </p>
+        </>
+      }
+      aside={<ChromeToy name="mic-vintage" height={300} tilt={-10} />}
+    >
       <JoinForm />
-    </div>
+    </FormPage>
   );
 }

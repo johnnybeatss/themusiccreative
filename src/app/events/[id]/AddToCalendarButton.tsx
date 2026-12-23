@@ -152,32 +152,32 @@ export default function AddToCalendarButton({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex shrink-0 items-center gap-1.5 rounded-full border border-navy-800 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-steel-light transition-colors hover:border-gold hover:text-accent"
+        className="key key-navy key-sm"
       >
         <CalendarPlus size={14} />
-        Add to Calendar
+        Add to calendar
         <ChevronDown size={12} />
       </button>
       {open && (
-        <div className="absolute right-0 top-full z-10 mt-2 w-44 overflow-hidden rounded-lg border border-navy-800 bg-navy-900 shadow-lg">
+        <div className="absolute left-0 top-full z-10 mt-2 w-44 overflow-hidden rounded-md bg-navy-800 shadow-xl">
           <button
             type="button"
             onClick={handleGoogle}
-            className="block w-full px-4 py-2 text-left text-sm text-steel-light transition-colors hover:bg-navy-800 hover:text-ivory"
+            className="block w-full px-4 py-2 text-left font-medium text-ivory transition-colors hover:bg-navy-700 hover:text-ivory"
           >
             Google Calendar
           </button>
           <button
             type="button"
             onClick={handleIcsDownload}
-            className="block w-full px-4 py-2 text-left text-sm text-steel-light transition-colors hover:bg-navy-800 hover:text-ivory"
+            className="block w-full px-4 py-2 text-left font-medium text-ivory transition-colors hover:bg-navy-700 hover:text-ivory"
           >
             Apple Calendar
           </button>
           <button
             type="button"
             onClick={handleOutlook}
-            className="block w-full px-4 py-2 text-left text-sm text-steel-light transition-colors hover:bg-navy-800 hover:text-ivory"
+            className="block w-full px-4 py-2 text-left font-medium text-ivory transition-colors hover:bg-navy-700 hover:text-ivory"
           >
             Outlook
           </button>

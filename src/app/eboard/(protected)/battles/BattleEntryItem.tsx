@@ -111,7 +111,7 @@ export default function BattleEntryItem({
             onSubmit={(ev) => {
               if (
                 !confirm(
-                  `Crown "${label}" by ${e.producer_name}? This closes the battle and replaces what's live in the site-wide player.`
+                  `Crown "${label}" by ${e.producer_name}? This closes the battle.`
                 )
               )
                 ev.preventDefault();

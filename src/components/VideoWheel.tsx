@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useAnimationFrame } from "framer-motion";
+import { motion, useMotionValue, useAnimationFrame, useReducedMotion } from "framer-motion";
 
 export type FeedVideo = {
   id: string;
@@ -11,9 +11,9 @@ export type FeedVideo = {
   instagram_url: string;
 };
 
-const CARD_W = 220;
-const CARD_H = 275;
-const GAP = 20;
+const CARD_W = 270;
+const CARD_H = 400;
+const GAP = 16;
 // Auto-drift speed, in px/sec — slow enough to read as ambient motion, not a scroller.
 const DRIFT_SPEED = 18;
 // Repeat the set enough times that a full drag never runs out of cards to
@@ -88,7 +88,7 @@ function VideoCard({
       playsInline
       preload="metadata"
       draggable={false}
-      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+      className="h-full w-full object-cover"
     />
   );
 }
@@ -102,6 +102,8 @@ const PLAY_THRESHOLD = 0.6;
 export default function VideoWheel({ videos }: { videos: FeedVideo[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
+  const movedRef = useRef(false);
+  const reduced = useReducedMotion();
   const [paused, setPaused] = useState(false);
   const [containerW, setContainerW] = useState(0);
 
@@ -169,7 +171,7 @@ export default function VideoWheel({ videos }: { videos: FeedVideo[] }) {
   }, []);
 
   useAnimationFrame((_, delta) => {
-    if (!canDrift || paused || draggingRef.current) return;
+    if (!canDrift || reduced || paused || draggingRef.current) return;
     let next = x.get() - (delta / 1000) * DRIFT_SPEED;
     // Content repeats every SET_W, so once we've drifted a full set past the
     // start, jump forward by exactly one set — visually seamless since the
@@ -182,32 +184,24 @@ export default function VideoWheel({ videos }: { videos: FeedVideo[] }) {
 
   return (
     <div
-      className="relative py-8"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Soft haze behind the wheel so it blends into the page instead of
-          sitting on it as a hard-edged block — tinted with the light-blue
-          end of the brand board's pale gradient (#FAFFCD -> #94B9FF)
-          rather than a plain white glow. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -inset-x-6 -inset-y-12 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_70%_70%_at_50%_50%,rgba(148,185,255,0.12),transparent_70%)] blur-3xl"
-      />
-
       <div ref={containerRef} className="overflow-hidden">
         <motion.div
-          className="flex"
+          className="grab pan-y flex w-max"
           style={{ x, gap: GAP }}
           drag={canDrift ? "x" : false}
           dragConstraints={{ left: -(TRACK_W - containerW), right: 0 }}
           dragElastic={0.08}
           onDragStart={() => {
             draggingRef.current = true;
+            movedRef.current = true;
             setPaused(true);
           }}
           onDragEnd={() => {
             draggingRef.current = false;
+            setTimeout(() => (movedRef.current = false), 50);
             setPaused(false);
           }}
         >
@@ -218,14 +212,18 @@ export default function VideoWheel({ videos }: { videos: FeedVideo[] }) {
               target="_blank"
               rel="noopener noreferrer"
               draggable={false}
-              className="group relative shrink-0 overflow-hidden rounded-2xl border border-navy-800 bg-navy-900"
-              style={{ width: CARD_W, height: CARD_H }}
+              // Only the first copy of the set is reachable by keyboard.
+              tabIndex={i < videos.length ? undefined : -1}
+              aria-hidden={i < videos.length ? undefined : true}
+              className="shrink-0"
+              style={{ width: CARD_W }}
+              // Dragging past a card shouldn't open it.
+              onClick={(e) => movedRef.current && e.preventDefault()}
             >
-              <VideoCard video={v} observer={observerRef.current} />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
-              <p className="absolute bottom-3 left-3 right-3 text-xs font-semibold tracking-wide text-ivory">
-                {v.caption}
-              </p>
+              <div className="overflow-hidden rounded-md bg-navy-900" style={{ height: CARD_H }}>
+                <VideoCard video={v} observer={observerRef.current} />
+              </div>
+              <p className="mt-3 line-clamp-2 pr-2 font-medium">{v.caption}</p>
             </a>
           ))}
         </motion.div>

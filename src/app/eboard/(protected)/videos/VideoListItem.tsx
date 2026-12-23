@@ -18,7 +18,7 @@ export default function VideoListItem({
   editable: boolean;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-xl border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
+    <div className="flex items-center gap-4 rounded-md border border-navy-800 bg-navy-900 p-4 transition-colors hover:border-gold">
       <video
         src={video.video_url}
         poster={video.cover_url ?? undefined}
@@ -29,7 +29,7 @@ export default function VideoListItem({
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold text-ivory">{video.caption}</p>
         {!video.cover_url && (
-          <p className="text-[11px] uppercase tracking-wide text-steel-light">No cover image</p>
+          <p className="text-[11px] text-steel-light">No cover image</p>
         )}
         <a
           href={video.instagram_url}

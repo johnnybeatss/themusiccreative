@@ -61,8 +61,7 @@ export default async function PastEventsPage() {
       <Link href="/eboard/events" className="text-xs text-steel-light hover:text-accent">
         &larr; Upcoming events
       </Link>
-      <h1 className="mt-3 font-display text-3xl tracking-wide text-ivory">PAST EVENTS</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="mt-3 font-display text-3xl text-ivory">Past events</h1>
       <p className="mt-4 text-sm text-steel-light">
         Everything that&apos;s already happened, newest first. Edit an event to
         add its recap and photos.
@@ -81,7 +80,7 @@ export default async function PastEventsPage() {
               <div key={e.id}>
                 <EventListItem event={e} editable={editable} />
                 {editable && (
-                  <div className="mt-2 rounded-xl border border-navy-800 bg-navy-950 p-4">
+                  <div className="mt-2 rounded-md border border-navy-800 bg-navy-950 p-4">
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
                       <span className="font-semibold text-ivory">
                         {rsvpTotal} RSVP{rsvpTotal === 1 ? "" : "s"}
@@ -96,7 +95,7 @@ export default async function PastEventsPage() {
                     </div>
                     {eventRsvps.length > 0 && (
                       <details className="mt-3">
-                        <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-steel-light hover:text-accent">
+                        <summary className="cursor-pointer text-xs font-semibold text-steel-light hover:text-accent">
                           Show RSVPs
                         </summary>
                         <ul className="mt-2 divide-y divide-navy-800">

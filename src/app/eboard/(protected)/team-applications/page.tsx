@@ -48,10 +48,9 @@ export default async function TeamApplicationsPage({
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          TEAM APPLICATIONS
+        <h1 className="font-display text-3xl text-ivory">
+          Team applications
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-steel-light">
           Team applications are restricted to owner/admin accounts.
         </p>
@@ -67,10 +66,9 @@ export default async function TeamApplicationsPage({
     <div>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-ivory">
-            TEAM APPLICATIONS
+          <h1 className="font-display text-3xl text-ivory">
+            Team applications
           </h1>
-          <div className="mt-2 h-1 w-16 bg-gold" />
         </div>
         {total > 0 && (
           <a

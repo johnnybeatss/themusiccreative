@@ -12,13 +12,13 @@ const select =
 // Owner/admin panel: marketing pairs and login links used by Delegation.
 export default function MemberLinks({ members, logins }: { members: Member[]; logins: Login[] }) {
   return (
-    <section className="mt-6 rounded-xl border border-navy-800 bg-navy-900 p-4">
-      <h2 className="font-display text-lg tracking-wide text-ivory">PAIRS AND LOGINS</h2>
+    <section className="mt-6 rounded-md border border-navy-800 bg-navy-900 p-4">
+      <h2 className="font-display text-lg text-ivory">Pairs and logins</h2>
       <p className="mt-1 text-sm text-steel-light">
         Each marketing member&apos;s pair is their helping hand on Delegation. Pick someone on the Team page, or type the name of a marketing member who isn&apos;t listed. Linking a login lets that person update their
         own tasks and log their own tablings. Logins show the name people set with &ldquo;Edit name&rdquo; in the sidebar.
       </p>
-      <div className="mt-4 hidden grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-3 px-1 text-xs font-semibold uppercase tracking-wide text-steel-light sm:grid">
+      <div className="mt-4 hidden grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-3 px-1 text-xs font-semibold text-steel-light sm:grid">
         <span>Member</span>
         <span>Pair</span>
         <span>Login</span>
@@ -75,7 +75,7 @@ function Row({ member, members, logins }: { member: Member; members: Member[]; l
         <button
           type="submit"
           disabled={pending}
-          className="w-16 rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-steel-light hover:text-ivory disabled:opacity-60"
+          className="w-16 rounded-full border border-navy-700 px-3 py-1.5 text-xs font-semibold text-steel-light hover:text-ivory disabled:opacity-60"
         >
           {pending ? "…" : state.savedId && !state.error ? "Saved" : "Save"}
         </button>

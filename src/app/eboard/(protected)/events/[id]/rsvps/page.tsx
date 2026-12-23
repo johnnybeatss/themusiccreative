@@ -49,10 +49,9 @@ export default async function EventRsvpsPage({
   if (!canManage(role)) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          RSVPS
+        <h1 className="font-display text-3xl text-ivory">
+          RSVPs
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-steel-light">
           RSVPs are restricted to owner/admin accounts.
         </p>
@@ -76,10 +75,9 @@ export default async function EventRsvpsPage({
       </Link>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-ivory">
-            RSVPS
+          <h1 className="font-display text-3xl text-ivory">
+            RSVPs
           </h1>
-          <div className="mt-2 h-1 w-16 bg-gold" />
         </div>
         {rsvps.length > 0 && (
           <a
@@ -99,7 +97,7 @@ export default async function EventRsvpsPage({
           {rsvps.map((r) => (
             <li
               key={r.id}
-              className="rounded-xl border border-navy-800 bg-navy-900 p-4"
+              className="rounded-md border border-navy-800 bg-navy-900 p-4"
             >
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold text-ivory">{r.name}</p>

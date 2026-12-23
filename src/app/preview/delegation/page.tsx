@@ -22,10 +22,9 @@ const SAMPLE: DelegationRow[] = [
 export default function DelegationPreview() {
   if (process.env.NODE_ENV === "production") notFound();
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="hub wrap max-w-5xl py-10">
       <PreviewBanner what="E-Board › Delegation (owner/admin view)" />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">DELEGATION</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="font-display text-3xl text-ivory">Delegation</h1>
       <p className="mt-4 text-sm text-steel-light">Who owns what, in priority order.</p>
       <div className="mt-8">
         <DelegationBoard initialRows={SAMPLE} canEdit />

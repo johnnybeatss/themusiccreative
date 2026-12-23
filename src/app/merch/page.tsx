@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Instagram } from "lucide-react";
-import CharmScatter from "@/components/CharmScatter";
 import { pageOpenGraph } from "@/lib/pageMetadata";
+import ChromeToy from "@/components/play/ChromeToy";
 
 const TITLE = "Merch";
 const DESCRIPTION =
@@ -20,34 +20,23 @@ const INSTAGRAM_URL = "https://instagram.com/themusiccreativefiu";
 
 export default function MerchPage() {
   return (
-    <div className="relative">
-      <CharmScatter
-        items={[
-          { name: "cd", className: "right-[4%] top-0 w-16 rotate-12" },
-          {
-            name: "guitar-les-paul",
-            className: "left-[2%] bottom-0 w-14 -rotate-6",
-          },
-        ]}
-      />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        MERCH
-      </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-      <p className="mt-4 text-sm text-steel-light">
-        The merch line is still in the works — drops are coming soon.
-        Follow us on Instagram to be the first to know when it goes live.
-      </p>
-
-      <a
-        href={INSTAGRAM_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-accent transition-colors hover:bg-gold hover:text-white"
-      >
-        <Instagram size={18} />
-        Follow @themusiccreativefiu
-      </a>
-    </div>
+    <section className="blue relative overflow-hidden">
+      <div className="wrap grid min-h-[70svh] items-center gap-12 py-16 md:grid-cols-[7fr_5fr]">
+        <div>
+          <h1 className="title-xl">The first drop is on the way</h1>
+          <p className="lede mt-6">
+            We&apos;re still working on the merch. It gets announced on Instagram first, so follow us there
+            to hear when it goes live.
+          </p>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="key key-ivory mt-8">
+            <Instagram size={20} />
+            Follow @themusiccreativefiu
+          </a>
+        </div>
+        <div className="flex justify-center">
+          <ChromeToy name="guitar" height={430} tilt={14} />
+        </div>
+      </div>
+    </section>
   );
 }

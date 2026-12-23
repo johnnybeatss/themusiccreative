@@ -15,7 +15,6 @@ const ROUTES = [
   "/join-team",
   "/dj-booking",
   "/feedback",
-  "/spotlights",
   "/battles",
   "/collab",
   "/leaderboard",

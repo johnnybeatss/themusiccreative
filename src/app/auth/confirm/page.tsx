@@ -16,7 +16,7 @@ export default async function ConfirmPage({
   const { token_hash = "", type = "email", next = "/eboard" } = await searchParams;
 
   return (
-    <div className="mx-auto max-w-sm py-10">
+    <div className="mx-auto max-w-md px-5 py-16">
       <h1 className="font-display text-2xl tracking-wide text-ivory">E-BOARD SIGN IN</h1>
       <div className="mt-2 h-1 w-16 bg-gold" />
       {token_hash ? (

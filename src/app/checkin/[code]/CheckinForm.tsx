@@ -9,8 +9,7 @@ import { checkIn } from "./actions";
 const STORAGE_KEY = "tmc_checkin_profile";
 type Saved = { firstName: string; lastName: string; email: string; showOnLeaderboard: boolean };
 
-const inputClass =
-  "mt-1 w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2.5 text-base text-ivory placeholder:text-steel-light/60 focus:border-gold focus:outline-none";
+const inputClass = "field";
 
 export default function CheckinForm({ code, eventName }: { code: string; eventName: string }) {
   const [form, setForm] = useState<Saved>({ firstName: "", lastName: "", email: "", showOnLeaderboard: true });
@@ -58,15 +57,13 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
 
   if (result) {
     return (
-      <div className="rounded-xl border border-gold/50 bg-navy-900 p-6 text-center">
-        <p className="font-display text-3xl tracking-wide text-ivory">
-          {result.already ? "ALREADY IN" : "YOU'RE CHECKED IN"}
+      <div role="status" className="blue sheet">
+        <p className="title-lg">{result.already ? "You already checked in." : "You're checked in."}</p>
+        <p className="mt-3 text-lg">
+          That&apos;s {result.total} event{result.total === 1 ? "" : "s"} for you this school year. Enjoy {eventName}.
         </p>
-        <p className="mt-2 text-steel-light">
-          {eventName} · {result.total} event{result.total === 1 ? "" : "s"} this school year.
-        </p>
-        <Link href="/leaderboard" className="mt-4 inline-block text-sm font-semibold text-accent hover:underline">
-          See the leaderboard &rarr;
+        <Link href="/leaderboard" className="key key-ivory mt-6">
+          See the leaderboard
         </Link>
       </div>
     );
@@ -76,27 +73,27 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
     setForm((f) => ({ ...f, [k]: k === "showOnLeaderboard" ? e.target.checked : e.target.value }));
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-navy-800 bg-navy-900 p-5">
+    <form onSubmit={handleSubmit} className="paper sheet relative space-y-5">
       {remembered && (
         <p className="text-sm text-steel-light">
           Welcome back, {form.firstName}.{" "}
-          <button type="button" onClick={forget} className="text-accent hover:underline">
+          <button type="button" onClick={forget} className="link">
             Not you?
           </button>
         </p>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <label className="block text-sm">
-          <span className="text-steel-light">First name</span>
+        <label className="label">
+          <span>First name</span>
           <input value={form.firstName} onChange={set("firstName")} required maxLength={50} autoComplete="given-name" className={inputClass} />
         </label>
-        <label className="block text-sm">
-          <span className="text-steel-light">Last name</span>
+        <label className="label">
+          <span>Last name</span>
           <input value={form.lastName} onChange={set("lastName")} required maxLength={50} autoComplete="family-name" className={inputClass} />
         </label>
       </div>
-      <label className="block text-sm">
-        <span className="text-steel-light">FIU email (skip if you don&apos;t have one)</span>
+      <label className="label">
+        <span>FIU email (skip if you don&apos;t have one)</span>
         <input
           type="email"
           value={form.email}
@@ -106,15 +103,15 @@ export default function CheckinForm({ code, eventName }: { code: string; eventNa
           className={inputClass}
         />
       </label>
-      <label className="flex items-center gap-2 text-sm text-steel-light">
-        <input type="checkbox" checked={form.showOnLeaderboard} onChange={set("showOnLeaderboard")} className="h-4 w-4 accent-[#2436db]" />
+      <label className="flex items-center gap-3 py-1">
+        <input type="checkbox" checked={form.showOnLeaderboard} onChange={set("showOnLeaderboard")} className="h-5 w-5 shrink-0 accent-[#2436db]" />
         Show me on the leaderboard (first name + last initial only)
       </label>
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p role="alert" className="font-medium text-red-400">{error}</p>}
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-lg bg-gold px-5 py-3 text-base font-semibold text-white hover:bg-gold-light disabled:opacity-50"
+        className="key w-full !min-h-14 text-lg"
       >
         {pending ? "Checking in..." : "Check in"}
       </button>

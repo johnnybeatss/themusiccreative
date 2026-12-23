@@ -4,32 +4,27 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Instagram, Menu, X } from "lucide-react";
 
 const links = [
-  { href: "/", label: "Home" },
   { href: "/events", label: "Events" },
+  { href: "/battles", label: "Battles" },
   { href: "/opportunities", label: "Opportunities" },
   { href: "/calendar", label: "Calendar" },
   { href: "/team", label: "Team" },
   { href: "/merch", label: "Merch" },
-  { href: "/feedback", label: "Feedback" },
 ];
 
-// Secondary pages behind a "More" dropdown on desktop — the top bar
-// already holds 7 links and more would overflow on laptop widths.
 const moreLinks = [
-  { href: "/battles", label: "Spotlight Battles" },
-  { href: "/collab", label: "Collab Board" },
+  { href: "/collab", label: "Collab board" },
   { href: "/leaderboard", label: "Leaderboard" },
-  { href: "/spotlights", label: "Spotlights" },
+  { href: "/dj-booking", label: "DJ sign-up" },
+  { href: "/feedback", label: "Feedback" },
 ];
 
 const INSTAGRAM_URL = "https://instagram.com/themusiccreativefiu";
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLLIElement>(null);
@@ -37,16 +32,21 @@ export default function Nav() {
   const moreActive = moreLinks.some((l) => pathname.startsWith(l.href));
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     setMenuOpen(false);
     setMoreOpen(false);
   }, [pathname]);
+
+  // The menu covers the page, so the page behind it shouldn't scroll.
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menuOpen]);
 
   // Close the "More" dropdown on outside click or Escape.
   useEffect(() => {
@@ -65,43 +65,29 @@ export default function Nav() {
     };
   }, [moreOpen]);
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const item =
+    "rounded-[5px] px-3 py-2 font-medium text-ivory transition-colors hover:bg-navy-800 data-[active=true]:bg-ivory data-[active=true]:text-abyss";
+
   return (
     <>
-      <header
-        className={`sticky top-0 z-50 border-b transition-all duration-500 ${
-          scrolled
-            ? "border-navy-800 bg-abyss/95 backdrop-blur-lg"
-            : "border-navy-800/50 bg-abyss/70 backdrop-blur-md"
-        }`}
-      >
-        <nav className="mx-auto flex max-w-6xl items-center px-4 py-3">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            {/* PNG with real transparency (see public/charms and this file's
-                sibling assets) -- the source graphic is already a circle
-                inscribed in its own bounding box, so no rounded-* class is
-                needed to clip it. */}
-            <Image
-              src="/logo-rebrand.png"
-              alt="The Music Creative @ FIU"
-              width={40}
-              height={40}
-            />
-            <span className="hidden whitespace-nowrap font-display text-lg tracking-wide text-ivory sm:inline lg:hidden xl:inline">
-              THE MUSIC CREATIVE
+      <header className="sticky top-0 z-50 bg-abyss">
+        <nav aria-label="Main" className="wrap flex h-16 items-center gap-2 sm:gap-4">
+          <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3" aria-label="The Music Creative, home">
+            <Image src="/logo-rebrand.png" alt="" width={44} height={44} priority />
+            <span className="font-display text-[0.82rem] leading-none sm:text-base tracking-tight text-ivory lg:hidden xl:inline">
+              The Music Creative
             </span>
           </Link>
 
-          {/* Desktop bar starts at lg, not sm: measured at ~975px wide even
-              before "More", so 640–1024px (tablets) used to overflow. Those
-              widths get the hamburger menu instead. The wordmark hides
-              between lg and xl to make room. */}
-          <ul className="ml-10 hidden gap-6 text-sm font-medium lg:flex xl:gap-8">
+          <ul className="ml-auto hidden items-center gap-1 lg:flex">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  data-active={pathname === l.href}
-                  className="nav-link-underline text-steel-light transition-colors hover:text-accent data-[active=true]:text-accent"
+                  data-active={isActive(l.href)}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  className={`block ${item}`}
                 >
                   {l.label}
                 </Link>
@@ -112,21 +98,20 @@ export default function Nav() {
                 type="button"
                 onClick={() => setMoreOpen((v) => !v)}
                 aria-expanded={moreOpen}
-                aria-haspopup="true"
                 data-active={moreActive}
-                className="inline-flex items-center gap-1 text-steel-light transition-colors hover:text-accent data-[active=true]:text-accent"
+                className={`inline-flex items-center gap-1 ${item}`}
               >
                 More
-                <ChevronDown size={14} className={`transition-transform ${moreOpen ? "rotate-180" : ""}`} />
+                <ChevronDown size={16} className={`transition-transform ${moreOpen ? "rotate-180" : ""}`} />
               </button>
               {moreOpen && (
-                <ul className="absolute right-0 top-full z-50 mt-3 w-48 overflow-hidden rounded-xl border border-navy-800 bg-navy-950 py-1 shadow-lg">
+                <ul className="paper absolute right-0 top-full z-50 mt-2 w-52 rounded-md p-1.5 shadow-xl">
                   {moreLinks.map((l) => (
                     <li key={l.href}>
                       <Link
                         href={l.href}
-                        data-active={pathname.startsWith(l.href)}
-                        className="block px-4 py-2 text-steel-light transition-colors hover:bg-navy-900 hover:text-accent data-[active=true]:text-accent"
+                        aria-current={isActive(l.href) ? "page" : undefined}
+                        className="block rounded-[5px] px-3 py-2.5 font-medium hover:bg-navy-800 aria-[current=page]:bg-gold aria-[current=page]:text-white"
                       >
                         {l.label}
                       </Link>
@@ -135,116 +120,65 @@ export default function Nav() {
                 </ul>
               )}
             </li>
+            <li>
+              <Link href="/eboard" data-active={pathname.startsWith("/eboard")} className={`block ${item}`}>
+                E-Board
+              </Link>
+            </li>
+            <li>
+              <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className={`block ${item} !px-2.5`}>
+                <Instagram size={20} />
+              </a>
+            </li>
           </ul>
-
-          {/* ml-auto absorbs the leftover header width, pinning E-Board +
-              Instagram to the right edge regardless of viewport. */}
-          <div className="ml-auto hidden items-center gap-4 lg:flex">
-            <Link
-              href="/eboard"
-              className="rounded-full border border-gold px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent transition-colors hover:bg-gold hover:text-white"
-            >
-              E-Board
-            </Link>
-            <div className="h-4 w-px bg-navy-800" />
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="text-steel-light transition-colors hover:text-accent"
-            >
-              <Instagram size={18} />
-            </a>
-          </div>
-
+          <Link href="/join" className="key key-sm ml-auto mt-1 lg:ml-2">
+            Join
+          </Link>
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className="ml-auto text-ivory lg:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="-mr-2 p-2 text-ivory lg:hidden"
           >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </nav>
       </header>
 
-      {/* Rendered as a sibling of <header>, not nested inside it — a fixed
-          full-screen overlay nested inside a sticky-positioned ancestor has
-          had rendering quirks on iOS Safari. Fades in/out via opacity only
-          (no slide transform): animating `transform` on a `position: fixed`
-          element is a known WebKit gotcha where the backdrop can fail to
-          composite correctly, which was letting page content underneath
-          show through the menu instead of being covered by bg-navy-950. */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="fixed inset-0 top-[57px] z-40 overflow-y-auto bg-navy-950 lg:hidden"
-          >
-            <ul className="flex flex-col gap-2 px-4 py-8">
-              {links.map((l, i) => (
-                <motion.li
-                  key={l.href}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: i * 0.06 }}
-                >
-                  <Link
-                    href={l.href}
-                    className="block py-3 font-display text-3xl tracking-wide text-ivory"
-                  >
+      {/* Sibling of <header>, not nested: a fixed overlay inside a sticky
+          parent has rendering quirks on iOS Safari. */}
+      {menuOpen && (
+        <div className="blue fixed inset-0 top-16 z-40 overflow-y-auto lg:hidden">
+          <nav aria-label="Menu" className="wrap flex min-h-full flex-col justify-between gap-10 py-8">
+            <ul>
+              {links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className="title-lg block py-2 aria-[current=page]:underline">
                     {l.label}
                   </Link>
-                </motion.li>
+                </li>
               ))}
-              <motion.li
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: links.length * 0.06 }}
-                className="mt-2 flex flex-wrap gap-x-5 gap-y-2"
-              >
-                {moreLinks.map((l) => (
-                  <Link key={l.href} href={l.href} className="py-1 text-lg font-semibold text-steel-light hover:text-accent">
-                    {l.label}
-                  </Link>
-                ))}
-              </motion.li>
-              <motion.li
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: (links.length + 1) * 0.06 }}
-                className="mt-4 flex flex-wrap items-center gap-3 border-t border-navy-800 pt-4"
-              >
-                <Link
-                  href="/join"
-                  className="inline-block rounded-full bg-gold px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-white"
-                >
-                  Join
-                </Link>
-                <Link
-                  href="/eboard"
-                  className="inline-block rounded-full border border-gold px-4 py-1.5 text-sm font-semibold uppercase tracking-wide text-accent"
-                >
-                  E-Board
-                </Link>
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                  className="text-steel-light transition-colors hover:text-accent"
-                >
-                  <Instagram size={22} />
-                </a>
-              </motion.li>
             </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div>
+              <ul className="grid grid-cols-2 gap-x-6">
+                {[...moreLinks, { href: "/eboard", label: "E-Board" }].map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="block py-2.5 text-lg font-semibold">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="block py-2.5 text-lg font-semibold">
+                    Instagram
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      )}
     </>
   );
 }

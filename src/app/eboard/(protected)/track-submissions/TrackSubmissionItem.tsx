@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { markTrackSubmissionRead, addSubmissionToBattle } from "./actions";
 import DeleteSubmissionButton from "./DeleteSubmissionButton";
-import FeatureButton from "./FeatureButton";
 import StreamingEmbedButtons from "@/components/StreamingEmbedButtons";
 import { Instagram } from "lucide-react";
 
@@ -30,12 +29,10 @@ export type OpenBattle = { id: string; title: string; status: string };
 // for every owner/admin.
 export default function TrackSubmissionItem({
   submission: s,
-  isOwnerView,
   openBattles,
   inBattleIds,
 }: {
   submission: TrackSubmission;
-  isOwnerView: boolean;
   openBattles: OpenBattle[];
   inBattleIds: string[];
 }) {
@@ -66,7 +63,7 @@ export default function TrackSubmissionItem({
   return (
     <li
       ref={ref}
-      className={`rounded-xl border p-4 transition-colors hover:border-gold ${
+      className={`rounded-md border p-4 transition-colors hover:border-gold ${
         read ? "border-navy-800 bg-navy-900" : "border-gold/50 bg-navy-900"
       }`}
     >
@@ -79,17 +76,17 @@ export default function TrackSubmissionItem({
             </span>
           </p>
           {s.kind && (
-            <span className="inline-block rounded-full border border-navy-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-steel-light">
+            <span className="inline-block rounded-full border border-navy-800 px-2 py-0.5 text-[10px] font-bold text-steel-light">
               {s.kind}
             </span>
           )}
           {!read && (
-            <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
               New
             </span>
           )}
           {s.featured_at && (
-            <span className="inline-block rounded-full border border-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent">
+            <span className="inline-block rounded-full border border-gold px-2 py-0.5 text-[10px] font-bold text-accent">
               Featured
             </span>
           )}
@@ -146,22 +143,11 @@ export default function TrackSubmissionItem({
             </select>
             <button
               type="submit"
-              className="rounded-full bg-gold px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gold-light"
+              className="rounded-full bg-gold px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-gold-light"
             >
               Add to battle
             </button>
           </form>
-        )}
-        {isOwnerView && (
-          <FeatureButton
-            id={s.id}
-            trackTitle={s.track_title}
-            artistName={s.artist_name}
-            artistInstagramUrl={s.artist_instagram_url}
-            appleMusicUrl={s.apple_music_url}
-            spotifyUrl={s.spotify_url}
-            storagePath={s.storage_path}
-          />
         )}
         <DeleteSubmissionButton
           id={s.id}

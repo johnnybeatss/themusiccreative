@@ -49,14 +49,14 @@ export default function FeedbackItem({ feedback }: { feedback: Feedback }) {
   return (
     <li
       ref={ref}
-      className={`rounded-xl border p-4 transition-colors hover:border-gold ${
+      className={`rounded-md border p-4 transition-colors hover:border-gold ${
         read ? "border-navy-800 bg-navy-900" : "border-gold/50 bg-navy-900"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <span
-            className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium uppercase tracking-wide ${
+            className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${
               CATEGORY_STYLES[feedback.category] ??
               "border-steel text-steel-light"
             }`}
@@ -64,7 +64,7 @@ export default function FeedbackItem({ feedback }: { feedback: Feedback }) {
             {feedback.category}
           </span>
           {!read && (
-            <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            <span className="inline-block rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-white">
               New
             </span>
           )}

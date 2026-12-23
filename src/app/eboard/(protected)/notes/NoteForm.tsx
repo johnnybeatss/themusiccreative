@@ -27,10 +27,10 @@ export default function NoteForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="mt-6 space-y-3 rounded-xl border border-navy-800 bg-navy-900 p-4"
+      className="mt-6 space-y-3 rounded-md border border-navy-800 bg-navy-900 p-4"
     >
-      <h2 className="font-display text-lg tracking-wide text-ivory">
-        ADD A NOTE
+      <h2 className="font-display text-lg text-ivory">
+        Add a note
       </h2>
       <label className="block text-sm">
         <span className="text-steel-light">Title</span>

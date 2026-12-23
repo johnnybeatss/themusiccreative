@@ -1,8 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import { Instagram, Linkedin } from "lucide-react";
-import Reveal from "@/components/Reveal";
+import Laminate from "./play/Laminate";
 
 export type TeamMember = {
   id: string;
@@ -14,76 +12,67 @@ export type TeamMember = {
   linkedin_url?: string | null;
 };
 
+// Names are stored as: Johnny Sanford — "johnnybeatss"
+function splitName(raw: string) {
+  const [name, alias] = raw.split(/\s+[—–-]\s+/, 2);
+  return { name: name.trim(), alias: alias?.replace(/["“”]/g, "").trim() };
+}
+
 export default function TeamGrid({ members }: { members: TeamMember[] }) {
   return (
-    <div className="flex flex-col gap-6">
-      {members.map((m, i) => (
-        <Reveal key={m.id} delay={i * 0.05}>
-          <div className="flex flex-col overflow-hidden rounded-2xl border border-navy-800 bg-navy-900 transition-colors hover:border-gold sm:flex-row">
-            <div className="aspect-[3/4] w-full shrink-0 bg-navy-950 sm:w-56">
-              {m.photo_url ? (
-                // unoptimized: see TeamGrid/TeamTabs history — the Next.js
-                // image optimizer intermittently served stale/unrelated
-                // cached content for these paths; bypassing it serves the
-                // raw file directly.
-                <Image
-                  src={m.photo_url}
-                  alt={m.name}
-                  width={800}
-                  height={1214}
-                  unoptimized
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center">
-                  <span className="font-display text-4xl text-steel-light">
-                    {m.name.charAt(0)}
-                  </span>
+    <ul className="grid gap-x-14 gap-y-14 lg:grid-cols-2">
+      {members.map((m) => {
+        const { name, alias } = splitName(m.name);
+        return (
+          <li key={m.id} className="grid gap-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
+            <div className="mx-auto w-52 sm:w-full">
+              <Laminate>
+                <div className="paper rounded-md p-2.5 shadow-lg">
+                  <div className="aspect-[4/5] overflow-hidden rounded-[3px] bg-navy-800">
+                    {m.photo_url ? (
+                      // unoptimized: the image optimizer intermittently served
+                      // stale photos for these paths, so use the raw file.
+                      <Image
+                        src={m.photo_url}
+                        alt={name}
+                        width={800}
+                        height={1000}
+                        unoptimized
+                        draggable={false}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="flex h-full items-center justify-center font-display text-6xl">{name.charAt(0)}</div>
+                    )}
+                  </div>
+                  <p className="font-display px-1 pb-1 pt-2.5 text-center text-lg leading-tight tracking-tight">
+                    {alias ?? name.split(" ")[0]}
+                  </p>
                 </div>
-              )}
+              </Laminate>
             </div>
-            <div className="flex flex-1 flex-col justify-center p-6">
-              <p className="font-display text-xl tracking-wide text-ivory">
-                {m.name}
-              </p>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-accent">
-                {m.role}
-              </p>
+            <div className="sm:pt-[4.5rem]">
+              <h2 className="title-md">{name}</h2>
+              <p className="mt-1.5 font-semibold text-accent">{m.role}</p>
+              {m.bio && <p className="mt-4 leading-relaxed text-steel-light">{m.bio}</p>}
               {(m.instagram_url || m.linkedin_url) && (
-                <div className="mt-2 flex items-center gap-3">
+                <div className="mt-3 flex gap-1">
                   {m.instagram_url && (
-                    <a
-                      href={m.instagram_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${m.name} on Instagram`}
-                      className="text-steel-light transition-colors hover:text-accent"
-                    >
-                      <Instagram size={16} />
+                    <a href={m.instagram_url} target="_blank" rel="noreferrer" aria-label={`${name} on Instagram`} className="-ml-2 p-2 hover:text-accent">
+                      <Instagram size={20} />
                     </a>
                   )}
                   {m.linkedin_url && (
-                    <a
-                      href={m.linkedin_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${m.name} on LinkedIn`}
-                      className="text-steel-light transition-colors hover:text-accent"
-                    >
-                      <Linkedin size={16} />
+                    <a href={m.linkedin_url} target="_blank" rel="noreferrer" aria-label={`${name} on LinkedIn`} className={`p-2 hover:text-accent ${m.instagram_url ? "" : "-ml-2"}`}>
+                      <Linkedin size={20} />
                     </a>
                   )}
                 </div>
               )}
-              {m.bio && (
-                <p className="mt-3 text-sm leading-relaxed text-ivory">
-                  {m.bio}
-                </p>
-              )}
             </div>
-          </div>
-        </Reveal>
-      ))}
-    </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

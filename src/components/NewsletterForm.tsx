@@ -48,35 +48,36 @@ export default function NewsletterForm() {
 
   if (status === "sent") {
     return (
-      <p className="text-sm text-accent">You&apos;re on the list — thanks!</p>
+      <p role="status" className="text-lg font-semibold">
+        You&apos;re on the list.
+      </p>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="relative w-full max-w-xs">
+    <form onSubmit={handleSubmit} className="relative w-full max-w-md">
       <HoneypotFields />
-      <p className="mb-2 text-xs uppercase tracking-wide text-steel-light">
-        Weekly updates
-      </p>
-      <div className="flex gap-2">
+      <label htmlFor="newsletter-email" className="label">
+        Get the week&apos;s events by email
+      </label>
+      <div className="mt-1 flex items-end gap-2">
         <input
+          id="newsletter-email"
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@email.com"
-          className="w-full rounded-lg border border-navy-800 bg-navy-900 px-3 py-2 text-sm text-ivory placeholder:text-steel-light transition-colors focus:border-gold focus:outline-none"
+          className="field"
         />
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="shrink-0 rounded-lg bg-gold px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-gold-light disabled:opacity-50"
-        >
-          {status === "sending" ? "..." : "Join"}
+        <button type="submit" disabled={status === "sending"} className="key shrink-0 !mb-0 -translate-y-[5px] hover:!-translate-y-1 active:!translate-y-0">
+          {status === "sending" ? "Adding..." : "Sign up"}
         </button>
       </div>
       {status === "error" && (
-        <p className="mt-2 text-xs text-red-400">{error}</p>
+        <p role="alert" className="mt-2 text-sm text-red-400">
+          {error}
+        </p>
       )}
     </form>
   );

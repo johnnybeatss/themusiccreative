@@ -1,86 +1,74 @@
 import Link from "next/link";
 import { Instagram } from "lucide-react";
 import NewsletterForm from "./NewsletterForm";
-import CharmScatter from "./CharmScatter";
+import StretchWord from "./play/StretchWord";
 
 const INSTAGRAM_URL = "https://instagram.com/themusiccreativefiu";
 
+const groups = [
+  [
+    { href: "/events", label: "Events" },
+    { href: "/calendar", label: "Calendar" },
+    { href: "/battles", label: "Spotlight Battles" },
+    { href: "/leaderboard", label: "Leaderboard" },
+  ],
+  [
+    { href: "/opportunities", label: "Opportunities" },
+    { href: "/collab", label: "Collab board" },
+    { href: "/dj-booking", label: "DJ sign-up" },
+    { href: "/merch", label: "Merch" },
+  ],
+  [
+    { href: "/join", label: "Join the club" },
+    { href: "/join-team", label: "Join the team" },
+    { href: "/team", label: "Meet the E-Board" },
+    { href: "/feedback", label: "Feedback" },
+  ],
+];
+
 export default function Footer() {
   return (
-    <footer className="relative border-t border-navy-800">
-      <CharmScatter
-        items={[
-          { name: "star", className: "left-[4%] top-[15%] w-10 rotate-6" },
-          {
-            name: "cd",
-            className: "right-[4%] top-[20%] w-12 -rotate-12",
-          },
-        ]}
-      />
-      <div className="mx-auto max-w-4xl px-4 py-8 text-sm text-steel-light">
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-between">
-          <Link href="/" className="font-display tracking-wide text-ivory">
-            THE MUSIC CREATIVE
-          </Link>
+    <footer className="overflow-hidden bg-abyss">
+      <div className="wrap grid gap-12 py-14 lg:grid-cols-[5fr_7fr]">
+        <div>
           <NewsletterForm />
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex items-center gap-2 py-1 font-semibold hover:text-accent"
+          >
+            <Instagram size={20} />
+            @themusiccreativefiu
+          </a>
         </div>
-        <nav className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:justify-start">
-          <Link href="/events" className="transition-colors hover:text-accent">
-            Events
-          </Link>
-          <Link href="/merch" className="transition-colors hover:text-accent">
-            Merch
-          </Link>
-          <Link href="/spotlights" className="transition-colors hover:text-accent">
-            Spotlights
-          </Link>
-          <Link href="/battles" className="transition-colors hover:text-accent">
-            Spotlight Battles
-          </Link>
-          <Link href="/collab" className="transition-colors hover:text-accent">
-            Collab Board
-          </Link>
-          <Link href="/leaderboard" className="transition-colors hover:text-accent">
-            Leaderboard
-          </Link>
-          <Link href="/dj-booking" className="transition-colors hover:text-accent">
-            DJ Booking
-          </Link>
-          <Link href="/join-team" className="transition-colors hover:text-accent">
-            Join the Team
-          </Link>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+          {groups.map((g, i) => (
+            <ul key={i}>
+              {g.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="block py-1.5 font-medium text-ivory hover:text-accent">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ))}
         </nav>
-        <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col items-center gap-1 sm:items-start">
-            <p>&copy; {new Date().getFullYear()} The Music Creative @ FIU.</p>
-            <p className="flex gap-4 text-xs">
-              <Link href="/privacy" className="transition-colors hover:text-accent">
-                Privacy
-              </Link>
-              <Link href="/terms" className="transition-colors hover:text-accent">
-                Terms
-              </Link>
-            </p>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link
-              href="/join"
-              className="font-semibold text-accent transition-colors hover:text-accent"
-            >
-              Join the club →
-            </Link>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="flex items-center gap-2 text-steel-light transition-colors hover:text-accent"
-            >
-              <Instagram size={18} />
-              <span>@themusiccreativefiu</span>
-            </a>
-          </div>
-        </div>
+      </div>
+      <div className="wrap">
+        <StretchWord text="The Music Creative" className="cursor-ew-resize text-[clamp(1.6rem,8.1vw,6.9rem)] leading-none tracking-[-0.04em] text-gold-light" />
+      </div>
+      <div className="wrap flex flex-wrap justify-between gap-x-6 gap-y-2 py-7 text-sm text-steel-light">
+        <p>&copy; {new Date().getFullYear()} The Music Creative @ FIU</p>
+        <p className="flex gap-5">
+          <Link href="/privacy" className="hover:text-ivory">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-ivory">
+            Terms
+          </Link>
+        </p>
       </div>
     </footer>
   );

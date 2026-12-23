@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import CharmScatter from "@/components/CharmScatter";
 import { pageOpenGraph } from "@/lib/pageMetadata";
+import PageHead from "@/components/PageHead";
 
 const TITLE = "Calendar";
 const DESCRIPTION =
@@ -25,53 +25,21 @@ const CALENDAR_EMBED_URL =
 
 export default function CalendarPage() {
   return (
-    <div className="relative">
-      {/* Both charms anchored near the top -- the calendar embed below is
-          wrapped in its own opaque bg-navy-900 card, which would hide
-          anything scattered lower on the page (same reason
-          TrackSubmitSection on the homepage doesn't get a scatter layer). */}
-      <CharmScatter
-        items={[
-          {
-            name: "headphones",
-            className: "right-[2%] top-0 w-14 rotate-6",
-          },
-          {
-            name: "guitar-flying-v",
-            className: "left-[3%] top-[6%] w-16 -rotate-12",
-          },
-        ]}
-      />
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        CLUB CALENDAR
-      </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
-
-      {/* Google renders the day grid itself, in a fixed white/light
-          theme — there's no embed parameter or CSS that can recolor it
-          from our side, that's a real platform limit, not something
-          skipped here. What IS themed is everything around it: the gold
-          top border, header bar, and card treatment, so it reads as an
-          intentional light panel inset into the page rather than a
-          foreign block. */}
-      <div className="mt-6 overflow-hidden rounded-xl border border-gold/40 bg-navy-900 shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
-        <div className="border-b border-navy-800 px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">
-            Meetings &amp; Events
-          </p>
+    <>
+      <PageHead title="Calendar" gear="cd" gearHeight={210}>
+        <p>Every meeting and event, in one place.</p>
+      </PageHead>
+      <div className="wrap pb-20">
+        {/* Google renders the grid in its own light theme and can't be
+            recolored, so it sits on an ivory sheet instead of navy. */}
+        <div className="paper overflow-hidden rounded-md p-3 sm:p-5">
+          <iframe
+            src={CALENDAR_EMBED_URL}
+            className="block h-[600px] w-full rounded-[4px] border-0"
+            title="The Music Creative @ FIU calendar"
+          />
         </div>
-        <iframe
-          src={CALENDAR_EMBED_URL}
-          style={{ border: 0 }}
-          width="100%"
-          height="600"
-          title="The Music Creative @ FIU calendar"
-        />
       </div>
-      <p className="mt-3 text-xs text-steel-light">
-        The calendar grid itself is rendered by Google and keeps its own
-        colors — only the frame around it is themed.
-      </p>
-    </div>
+    </>
   );
 }

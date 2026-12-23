@@ -3,152 +3,340 @@
 /*
  * The Music Creative @ FIU — design tokens.
  *
- * Repainted for the Aug 2026 rebrand. Token NAMES are kept as-is (gold,
- * navy-950, ivory, etc.) even though they no longer literally describe
- * their color — renaming would mean touching every `bg-gold`/`text-ivory`/
- * etc. class across the whole codebase for zero functional benefit. Only
- * the values below changed.
+ * Token NAMES are historical (gold is blue since the Aug 2026 rebrand);
+ * renaming means touching every class in the hub for no visible gain.
  *
- * ivory maps directly to the brand board's #F2E7DF. gold started as the
- * board's literal #1028FF accent (100% saturation) but that read as too
- * vibrant/neon across the whole site once it's on every button, link, and
- * hover state — dialed back to the same hue at ~72% saturation instead.
- * The dark scale (abyss/navy-950/900/800/700, steel, steel-light) is
- * derived, not given directly — tinted with that same blue hue at a
- * moderate saturation, same lightness levels the original theme used.
- * Earlier passes tried #343133's own near-neutral hue/saturation (S~3%)
- * both at its own lightness and at the original's — both read as flat gray,
- * since there was almost no saturation to carry through. Tinting with the
- * accent blue instead gives it the "navy" character the original had.
- *
- * abyss/navy-950/navy-900/navy-800 lightened +3-4 HSL points (same hue/
- * saturation) for a brighter overall page per Johnny's "brighten it up"
- * pass — navy-700/steel/steel-light left alone since they're already the
- * lighter end of the scale and didn't need it.
- *
- * Same four tokens then pushed +12 HSL saturation points (same hue/
- * lightness) — at S~25-30% they read as blue-GRAY rather than navy;
- * S~37-43% reads as a richer, more matte navy instead of washed-out.
+ * 2027 redesign: same brand colors, new system on top.
+ *   - One type family, Archivo. Display is its extended black cut, which
+ *     matches the lettering in the logo. Body is the normal width.
+ *   - Pages are built from solid color blocks (navy, blue, ivory), not cards.
+ *   - Buttons are physical keys: they have an edge and they press down.
+ *   - Chrome gear (public/charms) is always something you can grab, never
+ *     background decoration.
  */
 @theme {
-  --color-abyss: #0e1123;
-  --color-navy-950: #14172f;
-  --color-navy-900: #1f2547;
-  --color-navy-800: #282c56;
-  --color-navy-700: #383b57;
-  --color-steel: #424563;
-  --color-steel-light: #8f92ae;
+  --color-abyss: #0a0c1c;
+  --color-navy-950: #11142b;
+  --color-navy-900: #1b2042;
+  --color-navy-800: #2b3060;
+  --color-navy-700: #3b4078;
+  --color-steel: #4b4f78;
+  --color-steel-light: #a5a9c9;
   --color-ivory: #f2e7df;
   --color-gold: #2436db;
-  --color-gold-light: #616ee5;
-  /* Text-safe brand blue: #2436db is only 2.2:1 on navy (fails WCAG AA),
-     so any blue TEXT uses this lighter tint instead (4.8:1+ on every navy
-     surface). Keep --color-gold for fills, borders, and buttons. */
-  --color-accent: #8a94f2;
+  --color-gold-light: #3e50f0;
+  /* Text-safe blue on navy. --color-gold is for fills only. */
+  --color-accent: #97a1ff;
 
-  --font-display: var(--font-anton), sans-serif;
-  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-archivo), sans-serif;
+  --font-sans: var(--font-archivo), sans-serif;
 }
 
-/* Thin gold bar that grows in under a nav link on hover/active. */
-.nav-link-underline {
-  position: relative;
-}
-.nav-link-underline::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -4px;
-  height: 2px;
-  width: 0;
-  background-color: var(--color-gold);
-  transition: width 0.2s ease, left 0.2s ease;
-}
-.nav-link-underline:hover::after,
-.nav-link-underline[data-active="true"]::after {
-  width: 100%;
-  left: 0;
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: #fff;
+  }
 }
 
-/* Equalizer bars in the site-wide FeaturedTrackBar player. */
-@keyframes eq {
-  0%,
-  100% {
+@layer components {
+  .font-display {
+    font-weight: 850;
+    font-stretch: 125%;
+  }
+
+  /* The hub reuses font-display for dense headings and wants less width. */
+  .hub .font-display {
+    font-stretch: 108%;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .title-xl,
+  .title-lg,
+  .title-md {
+    font-family: var(--font-display);
+    font-weight: 850;
+    font-stretch: 125%;
+    text-wrap: balance;
+  }
+  .title-xl {
+    font-size: clamp(2.25rem, 7.2vw, 5.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  .title-lg {
+    font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .title-md {
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+  .lede {
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.5;
+    max-width: 38rem;
+    text-wrap: pretty;
+  }
+
+  /* Keys. The darker bottom edge is the side of the key; pressing it
+     travels the full height of that edge. */
+  .key {
+    --key-face: var(--color-gold);
+    --key-edge: #131e8c;
+    --key-text: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 5px;
+    background: var(--key-face);
+    color: var(--key-text);
+    font-weight: 650;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 5px 0 var(--key-edge);
+    margin-bottom: 5px;
+    transition: transform 90ms ease-out, box-shadow 90ms ease-out,
+      background-color 120ms;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .key:hover {
+    transform: translateY(1px);
+    box-shadow: 0 4px 0 var(--key-edge);
+  }
+  .key:active,
+  .key[aria-pressed="true"] {
+    transform: translateY(5px);
+    box-shadow: 0 0 0 var(--key-edge);
+  }
+  .key:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 5px 0 var(--key-edge);
+  }
+  .key-ivory {
+    --key-face: #f2e7df;
+    --key-edge: #b3a498;
+    --key-text: #11142b;
+  }
+  .key-navy {
+    --key-face: #2b3060;
+    --key-edge: #0a0c1c;
+    --key-text: #f2e7df;
+  }
+  .key-navy[aria-pressed="true"] {
+    --key-face: #f2e7df;
+    --key-text: #11142b;
+  }
+  .key-sm {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 0 var(--key-edge);
+    margin-bottom: 4px;
+  }
+
+  .link {
+    color: var(--color-accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 120ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Ivory surfaces. Re-pointing the tokens flips every utility inside,
+     so shared components work on both backgrounds. */
+  .paper {
+    --color-ivory: #11142b;
+    --color-steel-light: #565a7c;
+    --color-navy-950: #fffaf5;
+    --color-navy-900: #f2e7df;
+    --color-navy-800: #cdbfb4;
+    --color-navy-700: #b3a498;
+    --color-accent: #2436db;
+    --color-red-400: #b1221c;
+    background: #f2e7df;
+    color: #11142b;
+  }
+  .blue {
+    --color-steel-light: #d5d9ff;
+    --color-accent: #fff;
+    background: #2436db;
+    color: #f2e7df;
+  }
+
+  .sheet {
+    border-radius: 6px;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--color-ivory);
+  }
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 2.875rem;
+    margin-top: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 5px;
+    border: 2px solid var(--color-navy-800);
+    background: var(--color-navy-950);
+    color: var(--color-ivory);
+    font-size: 1rem;
+    font-weight: 400;
+    transition: border-color 120ms;
+  }
+  .field::placeholder {
+    color: var(--color-steel-light);
+    opacity: 0.85;
+  }
+  .field:focus {
+    outline: none;
+    border-color: #2436db;
+  }
+  .file {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--color-steel-light);
+  }
+  .file::file-selector-button {
+    margin-right: 0.8rem;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 5px;
+    background: #2b3060;
+    color: #f2e7df;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Radio/checkbox options drawn as pads that stay down when picked. */
+  .pad {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.95rem;
+    border-radius: 5px;
+    background: var(--color-navy-950);
+    color: var(--color-ivory);
+    font-size: 0.95rem;
+    font-weight: 550;
+    box-shadow: 0 4px 0 var(--color-navy-800);
+    margin-bottom: 4px;
+    cursor: pointer;
+    transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  }
+  .pad:has(:checked),
+  .pad[aria-current="page"] {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--color-navy-800);
+    background: #2436db;
+    color: #fff;
+  }
+  .pad:has(:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .grab {
+    cursor: grab;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  .grab:active {
+    cursor: grabbing;
+  }
+  /* Framer Motion sets touch-action:none on draggable elements, which traps
+     page scroll on phones. Vertical swipes should still scroll. */
+  .pan-y {
+    touch-action: pan-y !important;
+  }
+
+  .range {
+    appearance: none;
+    height: 1.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
     height: 4px;
-  }
-  50% {
-    height: 22px;
-  }
-}
-
-/* Gentle ambient bob for the scattered chrome charm icons (see
-   CharmScatter). Applied to an INNER element so it never fights the
-   OUTER wrapper's static position/rotation classes -- each element's
-   transform is independent, so the wrapper's rotate() and this
-   translateY() compose cleanly instead of one overwriting the other. */
-@keyframes charm-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-22px) rotate(6deg);
-  }
-}
-.animate-charm-float {
-  animation: charm-float 5s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-charm-float {
-    animation: none;
-  }
-}
-
-/* Old-CRT-TV framing — a fixed, full-viewport layer sitting on top of
-   every page (rendered once in layout.tsx). `pointer-events: none` means
-   it's purely decorative and can never intercept a click/tap, so nothing
-   underneath is affected functionally.
-   This doesn't actually distort the page's real content (a true pixel
-   warp needs an SVG displacement filter, which has real cross-browser/
-   performance/legibility risk — punted on that, see conversation).
-   Everything here is an illusion of curvature layered on top instead.
-   NOTE: no border-radius on this element — that was tried and reverted.
-   `border-radius` clips the element's OWN paint (its background-image
-   and box-shadow) to the rounded shape, which left the actual four
-   corners of the viewport completely unpainted — see-through to the
-   page underneath, the opposite of a dark corner. The radial-gradient
-   vignette below already curves on its own via its natural falloff; it
-   doesn't need the box itself clipped to look curved.
-   Layers, back to front:
-   1. Radial-gradient vignette (default farthest-corner sizing darkens the
-      full perimeter evenly, not just corners — see the box-shadow-only
-      attempt this replaced).
-   2. A thin bezel line, plus a faint red/cyan fringe offset on opposite
-      edges — approximates the RGB channel misconvergence classic CRTs
-      show right at the edge of the tube.
-   3. Scanlines for texture on top of all of it.
-   Dropped the two "glass glare" highlight layers (center radial glow +
-   diagonal streak) that used to sit on top — they read as a glossy
-   screen reflection, which fought the matte look Johnny wanted; the
-   vignette + scanlines alone still sell the CRT edge without the sheen. */
-.crt-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.55),
-    inset 3px 0 0 0 rgba(255, 30, 60, 0.12),
-    inset -3px 0 0 0 rgba(0, 200, 255, 0.12);
-  background-image: radial-gradient(
-      ellipse at center,
-      transparent 55%,
-      rgba(0, 0, 0, 0.55) 100%
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.12) 0px,
-      rgba(0, 0, 0, 0.12) 1px,
-      transparent 1px,
-      transparent 3px
+    border-radius: 2px;
+    background: linear-gradient(
+      to right,
+      currentColor var(--fill, 0%),
+      var(--color-navy-700) var(--fill, 0%)
     );
+  }
+  .range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-navy-700);
+  }
+  .range::-moz-range-progress {
+    height: 4px;
+    background: currentColor;
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 22px;
+    margin-top: -9px;
+    border-radius: 3px;
+    background: #f2e7df;
+    box-shadow: 0 2px 0 #b3a498;
+  }
+  .range::-moz-range-thumb {
+    width: 12px;
+    height: 22px;
+    border: 0;
+    border-radius: 3px;
+    background: #f2e7df;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

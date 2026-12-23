@@ -44,10 +44,9 @@ export default async function VideosAdminPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        FEED VIDEOS
+      <h1 className="font-display text-3xl text-ivory">
+        Feed videos
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         {editable
           ? "Manage the clips that autoplay in the homepage “Straight From The Feed” wheel."

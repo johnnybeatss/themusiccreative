@@ -1,16 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath, revalidateTag } from "next/cache";
-import { SITE_PLAYER_TAG } from "@/lib/sitePlayer";
+import { revalidatePath } from "next/cache";
 import { createServiceClient } from "@/lib/supabase/serviceClient";
 import { crownEntry, pickTopEntry } from "@/lib/crownBattle";
 
 // Sunday auto-crown (vercel.json). Each scheduled Spotlight Battle closes
 // Fri 11:59 PM ET (supabase/migrations/0042_weekday_battles.sql); this picks
-// the entry with the most votes (tie -> earliest submission) and makes it the
-// site-wide spotlight. Runs Sun 16:00 UTC = ~noon ET (11 AM EST / 12 PM EDT),
+// the entry with the most votes (tie -> earliest submission) and crowns it.
+// Runs Sun 16:00 UTC = ~noon ET (11 AM EST / 12 PM EDT),
 // well after the database closes the battle Sat 12 AM ET. Oldest first, so a
-// missed run catches up and the newest winner ends up live. Zero votes ->
-// current spotlight stays. Same CRON_SECRET lock as the weekly email cron.
+// missed run catches up. Zero votes -> no winner. Same CRON_SECRET lock as the weekly email cron.
 export async function GET(request: NextRequest) {
   const cronSecret = process.env.CRON_SECRET;
   if (!cronSecret || request.headers.get("authorization") !== `Bearer ${cronSecret}`) {
@@ -58,9 +56,6 @@ export async function GET(request: NextRequest) {
   if (results.length) {
     revalidatePath("/", "layout");
     revalidatePath("/battles");
-    // Route handlers can't use updateTag; expire: 0 = drop the cached
-    // player immediately so the new winner shows on the next page view.
-    revalidateTag(SITE_PLAYER_TAG, { expire: 0 });
   }
   return NextResponse.json({ ok: true, results });
 }

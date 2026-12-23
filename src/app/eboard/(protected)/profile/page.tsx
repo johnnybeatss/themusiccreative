@@ -6,10 +6,9 @@ export default async function ProfilePage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        MY PROFILE
+      <h1 className="font-display text-3xl text-ivory">
+        My profile
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm text-steel-light">
         Set the name other E-Board members see next to things you post.
       </p>

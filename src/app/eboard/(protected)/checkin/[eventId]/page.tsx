@@ -38,15 +38,14 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
       <Link href="/eboard/checkin" className="text-sm text-steel-light hover:text-accent">
         &larr; All events
       </Link>
-      <h1 className="mt-3 font-display text-3xl tracking-wide text-ivory">{event.name}</h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="mt-3 font-display text-3xl text-ivory">{event.name}</h1>
       <p className="mt-2 text-sm text-steel-light">{formatEventDateTime(event.date)}</p>
 
       <div className="mt-6 flex flex-wrap items-start gap-6">
         {svg && url ? (
           <div className="w-full max-w-sm">
             <div
-              className="rounded-xl bg-white p-3 [&>svg]:h-auto [&>svg]:w-full"
+              className="rounded-md bg-white p-3 [&>svg]:h-auto [&>svg]:w-full"
               // SVG generated server-side by `qrcode` from our own URL — no user input.
               dangerouslySetInnerHTML={{ __html: svg }}
             />
@@ -73,7 +72,7 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-2xl tracking-wide text-ivory">
+        <h2 className="font-display text-2xl text-ivory">
           ATTENDANCE <span className="text-steel-light">({list.length})</span>
         </h2>
         {list.length > 0 && (
@@ -88,7 +87,7 @@ export default async function EventCheckinPage({ params }: { params: Promise<{ e
       {list.length === 0 ? (
         <p className="mt-4 text-steel-light">Nobody checked in yet.</p>
       ) : (
-        <ul className="mt-4 divide-y divide-navy-800 rounded-xl border border-navy-800 bg-navy-900">
+        <ul className="mt-4 divide-y divide-navy-800 rounded-md border border-navy-800 bg-navy-900">
           {list.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-sm">
               <span className="text-ivory">

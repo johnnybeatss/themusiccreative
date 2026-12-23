@@ -15,10 +15,9 @@ export default async function ReportsPage() {
   if (!report) {
     return (
       <div>
-        <h1 className="font-display text-3xl tracking-wide text-ivory">
-          WEEKLY REPORT
+        <h1 className="font-display text-3xl text-ivory">
+          Weekly report
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-steel-light">
           Couldn&apos;t load this week&apos;s report — try refreshing.
         </p>
@@ -37,17 +36,16 @@ export default async function ReportsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-3xl tracking-wide text-ivory">
-        WEEKLY REPORT
+      <h1 className="font-display text-3xl text-ivory">
+        Weekly report
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-4 text-sm font-semibold text-accent">
         Week of {formatWeekRange(report.week_start, report.week_end)}
       </p>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          UPCOMING EVENTS
+        <h2 className="font-display text-lg text-ivory">
+          Upcoming events
         </h2>
         {upcomingEvents.length === 0 ? (
           <p className="mt-3 text-sm text-steel-light">
@@ -71,8 +69,8 @@ export default async function ReportsPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          TO-DO LIST
+        <h2 className="font-display text-lg text-ivory">
+          To-do list
         </h2>
         <ItemChecklist
           reportId={report.id}
@@ -83,8 +81,8 @@ export default async function ReportsPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          CONTENT IDEAS
+        <h2 className="font-display text-lg text-ivory">
+          Content ideas
         </h2>
         <ItemChecklist
           reportId={report.id}
@@ -95,8 +93,8 @@ export default async function ReportsPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="font-display text-lg tracking-wide text-ivory">
-          NOTES FROM LEADERSHIP
+        <h2 className="font-display text-lg text-ivory">
+          Notes from leadership
         </h2>
         {!editable && (
           <p className="mt-1 text-xs text-steel-light">
@@ -109,8 +107,8 @@ export default async function ReportsPage() {
 
       {pastReports.length > 0 && (
         <section className="mt-10 border-t border-navy-800 pt-6">
-          <h2 className="font-display text-lg tracking-wide text-ivory">
-            PAST WEEKS
+          <h2 className="font-display text-lg text-ivory">
+            Past weeks
           </h2>
           <ul className="mt-3 space-y-1">
             {pastReports.map((r) => (

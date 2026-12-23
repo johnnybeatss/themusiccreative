@@ -195,7 +195,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Sort tasks" className="inline-flex rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold uppercase tracking-wide">
+        <div role="group" aria-label="Sort tasks" className="inline-flex rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold">
           {(
             [
               ["manual", "Manual order"],
@@ -220,7 +220,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
           ))}
         </div>
         {showMine && (
-          <div role="group" aria-label="Show" className="inline-flex rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold uppercase tracking-wide">
+          <div role="group" aria-label="Show" className="inline-flex rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold">
             {(
               [
                 ["all", "All tasks"],
@@ -244,7 +244,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
             ))}
           </div>
         )}
-        <div role="group" aria-label="Role" className="inline-flex flex-wrap rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold uppercase tracking-wide">
+        <div role="group" aria-label="Role" className="inline-flex flex-wrap rounded-full border border-navy-800 bg-navy-950 p-1 text-xs font-semibold">
           {(["all", ...TEAM_AREAS] as const).map((a) => (
             <button
               key={a}
@@ -291,7 +291,7 @@ export default function DelegationBoard({ initialRows, canEdit, onSaveOrder, onS
       </p>
 
       {visible.length === 0 ? (
-        <p className="mt-6 rounded-[18px] border border-dashed border-navy-800 p-8 text-center text-sm text-steel-light">
+        <p className="mt-6 rounded-md border border-dashed border-navy-800 p-8 text-center text-sm text-steel-light">
           {filter === "mine"
             ? "Nothing assigned to you right now."
             : areaFilter !== "all"
@@ -429,7 +429,7 @@ function RowCard({
 
   return (
     <div
-      className={`group rounded-[18px] border bg-navy-900 transition-colors ${
+      className={`group rounded-md border bg-navy-900 transition-colors ${
         grabbed ? "border-gold ring-2 ring-gold/50" : "border-navy-800 hover:border-navy-700"
       }`}
     >
@@ -439,13 +439,13 @@ function RowCard({
         <img
           src={row.assignee.photo_url}
           alt=""
-          className="h-12 w-12 shrink-0 rounded-xl object-cover object-top sm:h-14 sm:w-14"
+          className="h-12 w-12 shrink-0 rounded-md object-cover object-top sm:h-14 sm:w-14"
           draggable={false}
         />
       ) : (
         <div
           aria-hidden
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-800 font-display text-lg text-steel-light sm:h-14 sm:w-14"
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-navy-800 font-display text-lg text-steel-light sm:h-14 sm:w-14"
         >
           {initials}
         </div>
@@ -466,20 +466,20 @@ function RowCard({
         {(kind || row.isPrivate || row.eventName || row.area || row.dueOn) && (
           <p className="mt-1 flex flex-wrap items-center gap-1.5">
             {row.area && row.kind !== "flyer_request" && (
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${AREA_META[row.area].badge}`}>
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${AREA_META[row.area].badge}`}>
                 {AREA_META[row.area].label}
               </span>
             )}
             {row.dueOn && (
-              <span className="rounded-full bg-navy-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ivory">
+              <span className="rounded-full bg-navy-800 px-2 py-0.5 text-[10px] font-semibold text-ivory">
                 Due {formatDueDate(row.dueOn)}
               </span>
             )}
             {kind && (
-              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${kind.badge}`}>{kind.label}</span>
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${kind.badge}`}>{kind.label}</span>
             )}
             {row.isPrivate && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-navy-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-steel-light">
+              <span className="inline-flex items-center gap-1 rounded-full bg-navy-800 px-2 py-0.5 text-[10px] font-semibold text-steel-light">
                 <Lock size={10} aria-hidden /> Private
               </span>
             )}
@@ -509,12 +509,12 @@ function RowCard({
           <button
             type="button"
             onClick={onClaim}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-gold px-3 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent transition-colors hover:bg-gold hover:text-white"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-gold px-3 py-1 text-[11px] font-semibold text-accent transition-colors hover:bg-gold hover:text-white"
           >
             <UserPlus size={12} aria-hidden /> I&apos;ll take it
           </button>
         )}
-        <p className={`mt-0.5 text-[11px] font-semibold uppercase tracking-wide sm:hidden ${s.text}`}>{s.label}</p>
+        <p className={`mt-0.5 text-[11px] font-semibold sm:hidden ${s.text}`}>{s.label}</p>
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
@@ -550,7 +550,7 @@ function RowCard({
             canChange ? "hover:bg-navy-800" : "cursor-default"
           }`}
         >
-          <span className={`hidden text-[11px] font-semibold uppercase tracking-wide sm:inline ${s.text}`}>{s.label}</span>
+          <span className={`hidden text-[11px] font-semibold sm:inline ${s.text}`}>{s.label}</span>
           <span aria-hidden className={`relative inline-flex h-3 w-3 rounded-full ${s.dot} ${s.glow}`} data-status={row.status}>
             {s.pulse && <span className={`absolute inset-0 rounded-full ${s.dot} opacity-60 motion-safe:animate-ping`} />}
           </span>
@@ -618,7 +618,7 @@ function DetailsPanel({
       className="grid gap-3 border-t border-navy-800 p-3 sm:p-4"
     >
       <input type="hidden" name="id" value={id} />
-      <label className="text-xs font-semibold uppercase tracking-wide text-steel-light">
+      <label className="text-xs font-semibold text-steel-light">
         Description, links or updates
         <textarea
           name="details"
@@ -629,7 +629,7 @@ function DetailsPanel({
           className="mt-1 block w-full rounded-lg border border-navy-800 bg-navy-950 px-3 py-2 text-sm font-normal normal-case tracking-normal text-ivory placeholder:text-steel focus:border-gold focus:outline-none"
         />
       </label>
-      <label className="text-xs font-semibold uppercase tracking-wide text-steel-light">
+      <label className="text-xs font-semibold text-steel-light">
         Add files (images or PDFs, up to 15MB each)
         <input
           type="file"
@@ -648,11 +648,11 @@ function DetailsPanel({
         <button
           type="submit"
           disabled={pending}
-          className="rounded-full bg-gold px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white hover:bg-gold-light disabled:opacity-60"
+          className="rounded-full bg-gold px-4 py-2 text-xs font-semibold text-white hover:bg-gold-light disabled:opacity-60"
         >
           {pending ? "Saving…" : "Save"}
         </button>
-        <button type="button" onClick={onDone} className="rounded-full border border-navy-700 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-steel-light hover:text-ivory">
+        <button type="button" onClick={onDone} className="rounded-full border border-navy-700 px-4 py-2 text-xs font-semibold text-steel-light hover:text-ivory">
           Cancel
         </button>
       </div>

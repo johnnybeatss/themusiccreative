@@ -8,7 +8,6 @@ import {
   PartyPopper,
   MessageSquare,
   Video,
-  Music,
   Briefcase,
   UserPlus,
   Disc3,
@@ -44,7 +43,6 @@ const NAV_GROUPS = [
       { href: "/eboard/team", label: "Team", icon: Users },
       { href: "/eboard/opportunities", label: "Opportunities", icon: Briefcase },
       { href: "/eboard/videos", label: "Feed Videos", icon: Video },
-      { href: "/eboard/track", label: "Weekly Spotlight", icon: Music },
       { href: "/eboard/battles", label: "Spotlight Battles", icon: Swords },
       { href: "/eboard/checkin", label: "Check-in", icon: QrCode },
     ],
@@ -136,7 +134,6 @@ export default function EboardNav({
     "/eboard/team-applications",
     "/eboard/weekly-email",
     "/eboard/videos",
-    "/eboard/track",
     "/eboard/track-submissions",
     // 0033/0034/0035 — all owner/admin-only at the RLS level.
     "/eboard/battles",

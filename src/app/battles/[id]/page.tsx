@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
-import { Instagram } from "lucide-react";
 import {
   getPublicBattle,
   getApprovedEntriesWithVotes,
@@ -14,6 +13,7 @@ import {
 } from "@/lib/battles";
 import BattleSubmit from "./BattleSubmit";
 import VoteButton from "./VoteButton";
+import TrackPlayer from "@/components/play/TrackPlayer";
 
 export async function generateMetadata({
   params,
@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!battle) return { title: "Spotlight Battle" };
   return {
     title: battle.title,
-    description: battle.description ?? "Vote for the weekly spotlight — The Music Creative @ FIU.",
+    description: battle.description ?? "Listen and vote in this week's Spotlight Battle at The Music Creative @ FIU.",
     alternates: { canonical: `/battles/${id}` },
   };
 }
@@ -56,33 +56,26 @@ export default async function BattlePage({
   const ordered = closed ? [...entries].sort((a, b) => b.votes - a.votes) : entries;
 
   return (
-    <div>
-      <Link href="/battles" className="text-sm text-steel-light hover:text-accent">
-        &larr; All battles
+    <div className="wrap max-w-5xl pb-20 pt-8 sm:pt-12">
+      <Link href="/battles" className="link inline-block py-2">
+        All battles
       </Link>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <h1 className="font-display text-3xl tracking-wide text-ivory">{battle.title}</h1>
-        <span className="rounded-full border border-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent">
-          {STATUS_LABEL[battle.status]}
-        </span>
-      </div>
-      <div className="mt-2 h-1 w-16 bg-gold" />
+      <h1 className="title-xl mt-4 !text-[clamp(2rem,5.4vw,4.25rem)]">{battle.title.replace(/\s+—\s+/, ", ")}</h1>
+      <p className="mt-5 text-xl font-semibold">{STATUS_LABEL[battle.status]}</p>
       {battle.week_start && battle.status !== "closed" && (
-        <p className="mt-4 text-sm font-semibold text-accent">
-          {`Submitting + voting close ${battleDeadlines(battle.week_start).closes} · winner revealed Sunday`}
+        <p className="mt-1 text-lg text-steel-light">
+          Submissions and voting close {battleDeadlines(battle.week_start).closes}. The winner is revealed on
+          Sunday.
         </p>
       )}
       {battle.description && (
-        <p className="mt-4 max-w-2xl whitespace-pre-line text-sm text-steel-light">
-          {battle.description}
-        </p>
+        <p className="mt-4 max-w-[65ch] whitespace-pre-line text-lg text-steel-light">{battle.description}</p>
       )}
 
       {battle.status === "submissions" && !battle.week_start && (
-        <div className="mt-8">
-          <p className="mb-4 text-sm text-steel-light">
-            Submissions are open. Voting starts once E-Board closes
-            submissions — check back here to vote.
+        <div className="mt-10">
+          <p className="mb-6 text-lg">
+            Submissions are open. Voting starts once E-Board closes them, so check back here to vote.
           </p>
           <BattleSubmit battleId={battle.id} />
         </div>
@@ -91,86 +84,70 @@ export default async function BattlePage({
       {showEntries && (
         <>
           {pending && (
-            <p className="mt-6 text-sm font-semibold text-accent">
-              Voting&apos;s closed. Winner gets revealed Sunday and takes over the
-              site player. New battle opens Monday at 12 AM.
+            <p className="mt-6 text-lg font-semibold text-accent">
+              Voting is closed. The winner is revealed Sunday, and a new battle opens Monday at 12 AM.
             </p>
           )}
-          {battle.status === "voting" && (
-            <p className="mt-6 text-sm text-steel-light">
+          {battle.status === "voting" && ordered.length > 0 && (
+            <p className="mt-6 text-lg">
               {myVote
-                ? "Vote locked in. Results drop when voting closes."
-                : "Listen to every track, then vote for your favorite. One vote per person. Winner becomes the weekly spotlight."}
+                ? "Your vote is in. Results come out after voting closes."
+                : "Listen to every track, then vote for your favorite. One vote per person."}
             </p>
           )}
           {ordered.length === 0 ? (
-            <p className="mt-6 text-steel-light">No tracks in this battle yet.</p>
+            <p className="mt-10 text-lg">
+              {battle.status === "voting" ? "No tracks yet. Yours could be the first." : "Nobody entered this one."}
+            </p>
           ) : (
-            <ul className="mt-6 space-y-4">
+            <ul className="mt-10 space-y-3">
               {ordered.map((e) => {
                 const isWinner = closed && battle.winner_entry_id === e.id;
                 const isMine = myVote === e.id;
+                const title = e.beat_title || "Untitled";
+                const outside = [
+                  [e.producer_instagram_url, "Instagram"],
+                  [e.spotify_url, "Spotify"],
+                  [e.apple_music_url, "Apple Music"],
+                ].filter((l): l is [string, string] => !!l[0]);
                 return (
-                  <li
-                    key={e.id}
-                    className={`rounded-xl border bg-navy-900 p-4 ${
-                      isWinner ? "border-gold" : "border-navy-800"
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <p className="font-semibold text-ivory">
-                          {e.beat_title || "Untitled"}{" "}
-                          <span className="font-normal text-steel-light">— {e.producer_name}</span>
+                  <li key={e.id} className={`rounded-md p-5 sm:p-6 ${isWinner ? "blue" : "bg-navy-900"}`}>
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <h2 className="title-md break-words">{title}</h2>
+                        <p className="mt-1.5 text-lg text-steel-light">
+                          {e.producer_name}
+                          {e.kind ? ` (${e.kind})` : ""}
                         </p>
-                        <div className="mt-1 flex flex-wrap items-center gap-2">
-                          {e.kind && (
-                            <span className="rounded-full border border-navy-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-steel-light">
-                              {e.kind}
-                            </span>
-                          )}
-                          {isWinner && (
-                            <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-                              Winner
-                            </span>
-                          )}
-                          {isMine && (
-                            <span className="rounded-full border border-gold px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-accent">
-                              Your vote
-                            </span>
-                          )}
-                          {e.producer_instagram_url && (
-                            <a
-                              href={e.producer_instagram_url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-xs text-steel-light hover:text-accent"
-                            >
-                              <Instagram size={12} /> Instagram
-                            </a>
-                          )}
-                          {e.spotify_url && (
-                            <a href={e.spotify_url} target="_blank" rel="noreferrer" className="text-xs text-steel-light hover:text-accent">
-                              Spotify
-                            </a>
-                          )}
-                          {e.apple_music_url && (
-                            <a href={e.apple_music_url} target="_blank" rel="noreferrer" className="text-xs text-steel-light hover:text-accent">
-                              Apple Music
-                            </a>
-                          )}
-                        </div>
+                        {(isWinner || isMine) && (
+                          <p className="mt-1.5 font-bold">
+                            {isWinner ? "Winner" : ""}
+                            {isWinner && isMine ? ", and you called it" : isMine ? "Your vote" : ""}
+                          </p>
+                        )}
                       </div>
                       {pending ? null : closed ? (
-                        <p className="font-display text-2xl text-ivory">
-                          {e.votes} <span className="text-sm text-steel-light">vote{e.votes === 1 ? "" : "s"}</span>
+                        <p className="leading-none">
+                          <span className="font-display text-4xl tabular-nums">{e.votes}</span>{" "}
+                          <span className="text-steel-light">vote{e.votes === 1 ? "" : "s"}</span>
                         </p>
                       ) : (
                         <VoteButton battleId={battle.id} entryId={e.id} disabled={!!myVote} />
                       )}
                     </div>
                     {e.audio_url && (
-                      <audio controls src={e.audio_url} preload="none" className="mt-3 w-full" />
+                      <div className="mt-5">
+                        <TrackPlayer src={e.audio_url} title={title} />
+                      </div>
+                    )}
+                    {outside.length > 0 && (
+                      <p className="mt-3 flex flex-wrap gap-x-5">
+                        {outside.map(([href, label]) => (
+                          <a key={label} href={href} target="_blank" rel="noreferrer" className="link py-1 text-sm">
+                            {label}
+                          </a>
+                        ))}
+                      </p>
                     )}
                   </li>
                 );
@@ -180,7 +157,7 @@ export default async function BattlePage({
         </>
       )}
       {battle.week_start && battle.status !== "closed" && (
-        <div className="mt-10">
+        <div className="mt-14">
           <BattleSubmit battleId={battle.id} />
         </div>
       )}

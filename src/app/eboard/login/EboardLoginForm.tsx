@@ -86,11 +86,10 @@ export default function EboardLoginForm() {
 
   if (status === "sent") {
     return (
-      <div className="mx-auto max-w-sm py-10">
-        <h1 className="font-display text-2xl tracking-wide text-ivory">
-          CHECK YOUR EMAIL
+      <div className="mx-auto max-w-md px-5 py-16">
+        <h1 className="font-display text-2xl text-ivory">
+          Check your email
         </h1>
-        <div className="mt-2 h-1 w-16 bg-gold" />
         <p className="mt-6 text-sm text-steel-light">
           We sent a sign-in link to{" "}
           <span className="font-medium text-ivory">{email}</span>. Click it
@@ -123,11 +122,10 @@ export default function EboardLoginForm() {
   }
 
   return (
-    <div className="mx-auto max-w-sm py-10">
-      <h1 className="font-display text-2xl tracking-wide text-ivory">
-        E-BOARD LOGIN
+    <div className="mx-auto max-w-md px-5 py-16">
+      <h1 className="font-display text-2xl text-ivory">
+        E-Board login
       </h1>
-      <div className="mt-2 h-1 w-16 bg-gold" />
       <p className="mt-6 text-sm text-steel-light">
         Access is invite-only. Enter the email your account was created
         with and we&apos;ll send you a sign-in link — no password needed.
